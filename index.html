@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<style>
+:root{--bg:#f6f3ee;--ink:#17151a;--mute:#6b6470;--line:#d9d2c7;--gold:#a8822f;--red:#b3261e;--ok:#1f7a4a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:640px;margin:0 auto;padding:16px 16px 60px}
+h1{font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:30px;margin:6px 0 2px}
+h2{font-size:17px;margin:24px 0 8px;padding:6px 10px;background:var(--ink);color:#fff;border-radius:8px}
+.mute{color:var(--mute);font-size:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+.kv{display:grid;grid-template-columns:9em 1fr;gap:4px 10px;font-size:15px}.kv b{font-weight:600}
+label{display:block;font-size:15px;color:var(--mute);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=date]{-webkit-appearance:none;appearance:none;min-height:48px;display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.q.err{border-color:var(--red);box-shadow:0 0 0 2px #b3261e33}
+.yn{display:flex;gap:8px;margin-top:8px}.yn label{flex:1;margin:0;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink);font-weight:600;background:#faf8f5}
+.yn input{width:auto;margin:0}
+.yn label.on-si{background:#fde8e6;border-color:var(--red);color:var(--red)}.yn label.on-no{background:#e5f4ec;border-color:var(--ok);color:var(--ok)}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:16px;margin:12px 0}.chk input{width:24px;height:24px;flex:none;margin-top:2px}
+p{margin:6px 0}.txt{font-size:15px;text-align:left}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}summary{font-weight:600;cursor:pointer}
+.pad{position:relative;background:#fff;border:2px dashed var(--gold);border-radius:12px;height:190px;touch-action:none;margin-top:6px}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:10px}
+.pad .ph{position:absolute;left:12px;bottom:10px;color:#bbb;pointer-events:none;font-size:15px}
+.padbar{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:14px 18px;background:var(--ink);color:#fff;width:100%;margin-top:14px}
+.btn.light{background:#fff;color:var(--ink);border:1px solid var(--line);width:auto;padding:8px 14px;margin:0;font-size:15px}
+.btn:disabled{opacity:.5}
+.lang{display:grid;gap:10px;margin-top:20px}
+.alert{border-radius:12px;padding:12px;margin:10px 0}.alert.red{background:#fde8e6;color:#7d1a14}.alert.blue{background:#e7eefc;color:#1d3a7a}
+.errbox{position:sticky;bottom:10px;background:var(--red);color:#fff;border-radius:12px;padding:12px;margin-top:12px;display:none}
+.center{text-align:center;padding-top:60px}
+</style>
+</head>
+<body>
+<main id="app"><p class="mute center">Caricamento…</p></main>
+<script>
+const Q=new URLSearchParams(location.search);
+const TPL='<?= tok ?>';
+const ESTERNA=TPL.indexOf('?')===0||!/^[A-Za-z0-9]{40,}$/.test(TPL); // pagina ospitata fuori da Google
+const TOK=ESTERNA?(Q.get('c')||'').replace(/[^A-Za-z0-9]/g,''):TPL;
+const DEP=(Q.get('s')||'').replace(/[^A-Za-z0-9_-]/g,'');
+function api(fn,args,ok,ko){
+  if(!ESTERNA){const r=google.script.run.withSuccessHandler(ok).withFailureHandler(ko);r[fn].apply(r,args);return}
+  if(!DEP){ko(new Error('LINK_NON_VALIDO'));return}
+  fetch('https://script.google.com/macros/s/'+DEP+'/exec',{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,tok:args[0],p:args[1]})})
+   .then(r=>r.json()).then(j=>j.ok?ok(j.data):ko(new Error(j.error))).catch(()=>ko(new Error('Connessione non riuscita: controlla internet e riprova. / Connection failed: check internet and retry.')));
+}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const itDate=s=>/^\d{4}-\d{2}-\d{2}/.test(s||'')?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
+let D=null,lang='it';
+const UI={
+ it:{hi:'Ciao',intro:'Compila e firma il consenso per il tuo appuntamento. Ci vogliono circa 3 minuti.',scegli:'Scegli la lingua',
+  a:'A. I tuoi dati',aMin:'A. Dati del minore e del genitore/tutore',pre:'Già compilati dallo studio. Se qualcosa è sbagliato, dillo allo staff.',
+  nome:'Nome e cognome',cf:'Codice fiscale',nascita:'Data di nascita',tel:'Telefono',mail:'Email',luogo:'Luogo di nascita',res:'Residenza (via, numero, città)',
+  doc:'Documento d\'identità',docTipo:'Tipo',docNum:'Numero',docScad:'Scadenza',tipi:['Carta d\'identità','Patente','Passaporto','Altro'],
+  minAlert:'Il cliente è minorenne: compila e firma il genitore o il tutore, presente in studio.',
+  gNome:'Nome e cognome del genitore/tutore',gCf:'Codice fiscale del genitore/tutore (facoltativo)',gTit:'Sei',gGen:'Genitore con responsabilità genitoriale',gTut:'Tutore',gTel:'Telefono del genitore/tutore',gDoc:'Documento del genitore/tutore',
+  b:'B. Il trattamento',op:'Operatore',data:'Data',lav:'Lavoro',zona:'Zona del corpo',pt:'Tipo di piercing',lato:'Lato / punto esatto',latoPh:'es. orecchio sinistro, lobo',
+  c:'C. Informazioni sulla salute',cNote:'Rispondi SÌ o NO a ogni domanda. Se rispondi SÌ, scrivi i dettagli: l\'operatore li leggerà prima di iniziare.',si:'SÌ',no:'NO',det:'Dettagli',altro:'Altre informazioni, farmaci, allergie (facoltativo)',
+  d:'D. Rischi e cura',e:'E. Dichiarazioni e consenso',okT:'Acconsento al trattamento descritto.',okI:'Confermo di aver ricevuto le istruzioni post-trattamento.',okM:'Come genitore/tutore confermo la dichiarazione qui sopra.',
+  priv:'Privacy',leggi:'Leggi l\'informativa privacy',firma:'Firma qui con il dito',firmaMin:'Firma del genitore/tutore',firma2:'Firma del secondo genitore (facoltativa)',g2:'Nome e cognome del secondo genitore (facoltativo)',
+  canc:'Cancella',lib:'Liberatoria foto e video (facoltativa)',libQ:'Autorizzi lo studio a pubblicare foto e video del lavoro?',libSi:'SÌ',libNo:'NO',volto:'Le foto possono mostrare',senza:'Solo il lavoro, senza volto',con:'Anche il volto',firmaLib:'Firma per la liberatoria',
+  invia:'Firma e invia',invio:'Invio in corso…',fatto:'Grazie!',fattoT:'Il consenso è stato firmato e salvato. Restituisci il telefono allo staff.',fattoS:'Hai segnalato informazioni sulla salute: l\'operatore le leggerà prima di iniziare.',
+  scad:'Questo link è scaduto. Chiedi allo staff di generarne uno nuovo.',inval:'Questo link non è valido o è già stato usato.',err:'Controlla:',vuota:'Firma nel riquadro.',
+  manca:'Rispondi a tutte le domande sulla salute.',dett:'Scrivi i dettagli dove hai risposto SÌ.'},
+ en:{hi:'Hi',intro:'Please fill in and sign the consent form for your appointment. It takes about 3 minutes.',scegli:'Choose your language',
+  a:'A. Your details',aMin:'A. Details of the minor and the parent/guardian',pre:'Already filled in by the studio. If anything is wrong, tell the staff.',
+  nome:'Full name',cf:'Tax code',nascita:'Date of birth',tel:'Phone',mail:'Email',luogo:'Place of birth',res:'Home address (street, number, city)',
+  doc:'Identity document',docTipo:'Type',docNum:'Number',docScad:'Expiry date',tipi:['Identity card','Driving licence','Passport','Other'],
+  minAlert:'The customer is a minor: the parent or guardian, present in the studio, fills in and signs.',
+  gNome:'Parent/guardian full name',gCf:'Parent/guardian tax code (optional)',gTit:'You are',gGen:'Parent with parental responsibility',gTut:'Legal guardian',gTel:'Parent/guardian phone',gDoc:'Parent/guardian identity document',
+  b:'B. The procedure',op:'Operator',data:'Date',lav:'Work',zona:'Body area',pt:'Piercing type',lato:'Side / exact point',latoPh:'e.g. left ear, lobe',
+  c:'C. Health information',cNote:'Answer YES or NO to each question. If you answer YES, add details: the operator will read them before starting.',si:'YES',no:'NO',det:'Details',altro:'Other information, medicines, allergies (optional)',
+  d:'D. Risks and aftercare',e:'E. Declarations and consent',okT:'I consent to the procedure described.',okI:'I confirm I have received the aftercare instructions.',okM:'As parent/guardian I confirm the declaration above.',
+  priv:'Privacy',leggi:'Read the privacy notice',firma:'Sign here with your finger',firmaMin:'Parent/guardian signature',firma2:'Second parent signature (optional)',g2:'Second parent full name (optional)',
+  canc:'Clear',lib:'Photo and video release (optional)',libQ:'Do you allow the studio to publish photos and videos of the work?',libSi:'YES',libNo:'NO',volto:'Photos may show',senza:'The work only, no face',con:'My face too',firmaLib:'Signature for the release',
+  invia:'Sign and send',invio:'Sending…',fatto:'Thank you!',fattoT:'Your consent has been signed and saved. Please give the phone back to the staff.',fattoS:'You reported health information: the operator will read it before starting.',
+  scad:'This link has expired. Ask the staff to create a new one.',inval:'This link is not valid or has already been used.',err:'Please check:',vuota:'Sign in the box.',
+  manca:'Answer all the health questions.',dett:'Add details where you answered YES.'}
+};
+const t=k=>UI[lang][k];
+
+function fail(m){const it=m==='LINK_SCADUTO'?UI.it.scad:m==='LINK_NON_VALIDO'?UI.it.inval:m;const en=m==='LINK_SCADUTO'?UI.en.scad:m==='LINK_NON_VALIDO'?UI.en.inval:'';
+  $('#app').innerHTML=`<h1>Tendenze Tattoo</h1><div class="alert red center" style="padding:20px"><b>${esc(it)}</b>${en?'<br><br>'+esc(en):''}</div>`}
+
+api('datiConsenso',[TOK],d=>{D=d;lang=d.lang==='en'?'en':'it';scelta()},e=>fail(e.message));
+
+function scelta(){
+  $('#app').innerHTML=`<h1>Tendenze Tattoo</h1><p>${esc(UI[lang].hi)} <b>${esc(D.rec.nome)}</b>!</p><p class="mute">${esc(UI.it.scegli)} · ${esc(UI.en.scegli)}</p>
+  <div class="lang"><button class="btn" data-l="it">Italiano</button><button class="btn" data-l="en">English</button></div>`;
+  document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;modulo()});
+}
+
+function pad(id){
+  const box=$('#'+id),c=box.querySelector('canvas'),x=c.getContext('2d');let pts=0,draw=false,last=null;
+  const fit=()=>{const r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0);x.lineWidth=2.6;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#111';pts=0;box.querySelector('.ph').style.display=''};
+  fit();
+  const pos=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  c.addEventListener('pointerdown',e=>{e.preventDefault();c.setPointerCapture(e.pointerId);draw=true;last=pos(e);box.querySelector('.ph').style.display='none'});
+  c.addEventListener('pointermove',e=>{if(!draw)return;e.preventDefault();const p=pos(e);x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(p[0],p[1]);x.stroke();last=p;pts++});
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>c.addEventListener(ev,()=>{draw=false}));
+  box.nextElementSibling.querySelector('button').onclick=fit;
+  return{ok:()=>pts>=15,png:()=>{const o=document.createElement('canvas'),s=Math.min(1,700/c.width);o.width=c.width*s;o.height=c.height*s;const ox=o.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,o.width,o.height);ox.drawImage(c,0,0,o.width,o.height);return o.toDataURL('image/png')}};
+}
+const padHtml=(id,label)=>`<label>${esc(label)}</label><div class="pad" id="${id}"><canvas></canvas><span class="ph">✍︎ ${esc(t('firma'))}</span></div><div class="padbar"><span></span><button type="button" class="btn light">${esc(t('canc'))}</button></div>`;
+
+function modulo(){
+  const r=D.rec,T=D.testi[lang],P=r.tipo==='Piercing',M=r.minore;
+  document.documentElement.lang=lang;
+  const docFields=(p)=>`<div class="row2"><div><label for="${p}dt">${esc(t('docTipo'))}</label><select id="${p}dt"><option value=""></option>${t('tipi').map(x=>`<option>${esc(x)}</option>`).join('')}</select></div><div><label for="${p}dn">${esc(t('docNum'))}</label><input id="${p}dn" autocomplete="off" autocapitalize="characters"></div></div><label for="${p}ds">${esc(t('docScad'))}</label><input id="${p}ds" type="date">`;
+  $('#app').innerHTML=`<h1>Tendenze Tattoo</h1><p class="mute">${esc(t('intro'))}</p>
+  <h2>${esc(M?t('aMin'):t('a'))}</h2>
+  ${M?`<div class="alert blue">${esc(t('minAlert'))}</div>`:''}
+  <div class="card"><div class="kv"><span class="mute">${esc(t('nome'))}</span><b>${esc(r.nome+' '+r.cognome)}</b>${r.cf?`<span class="mute">${esc(t('cf'))}</span><b>${esc(r.cf)}</b>`:''}<span class="mute">${esc(t('nascita'))}</span><b>${itDate(r.nascita)}</b><span class="mute">${esc(t('tel'))}</span><b>${esc(r.tel)}</b><span class="mute">${esc(t('mail'))}</span><b>${esc(r.mail)}</b></div><p class="mute" style="margin-top:8px">${esc(t('pre'))}</p></div>
+  <label for="luogo">${esc(t('luogo'))}${M?' ('+esc(r.nome)+')':''}</label><input id="luogo" autocomplete="off">
+  <label for="res">${esc(t('res'))}${M?' ('+esc(r.nome)+')':''}</label><input id="res" autocomplete="street-address">
+  ${M?`<label for="gn">${esc(t('gNome'))}</label><input id="gn" autocomplete="name">
+   <label for="gt">${esc(t('gTit'))}</label><select id="gt"><option value=""></option><option value="genitore">${esc(t('gGen'))}</option><option value="tutore">${esc(t('gTut'))}</option></select>
+   <label for="gcf">${esc(t('gCf'))}</label><input id="gcf" maxlength="16" autocapitalize="characters" autocomplete="off">
+   <label for="gtel">${esc(t('gTel'))}</label><input id="gtel" inputmode="tel" autocomplete="tel">
+   <label style="margin-top:14px"><b>${esc(t('gDoc'))}</b></label>${docFields('g')}`
+  :`<label style="margin-top:14px"><b>${esc(t('doc'))}</b></label>${docFields('')}`}
+  <h2>${esc(t('b'))}</h2>
+  <div class="card"><div class="kv"><span class="mute">${esc(t('data'))}</span><b>${itDate(r.data)}</b><span class="mute">${esc(t('lav'))}</span><b>${esc(r.desc)}</b><span class="mute">${esc(P?t('pt'):t('zona'))}</span><b>${esc(r.zona)}</b></div></div>
+  <label for="op">${esc(t('op'))}</label><select id="op">${D.operatori.map(o=>`<option ${o===r.operatore?'selected':''}>${esc(o)}</option>`).join('')}</select>
+  ${P?`<label for="lato">${esc(t('lato'))}</label><input id="lato" placeholder="${esc(t('latoPh'))}">`:''}
+  <h2>${esc(t('c'))}</h2><p class="mute">${esc(t('cNote'))}</p>
+  ${D.domande.map((q,i)=>`<div class="q" id="q${i}"><div>${i+1}. ${esc(q[lang==='en'?1:0])}</div><div class="yn"><label><input type="radio" name="r${i}" value="SI"> ${esc(t('si'))}</label><label><input type="radio" name="r${i}" value="NO"> ${esc(t('no'))}</label></div><div class="det" hidden><label for="n${i}">${esc(t('det'))}</label><input id="n${i}"></div></div>`).join('')}
+  <label for="altro">${esc(t('altro'))}</label><textarea id="altro" rows="2"></textarea>
+  <h2>${esc(t('d'))}</h2><p class="txt">${esc(P?T.rischiPiercing:T.rischiTattoo)}</p><p class="txt">${esc(T.comprensione)}</p>
+  <h2>${esc(t('e'))}</h2><p class="txt">${esc(T.dichiarazioni)}</p>
+  ${M?`<p class="txt">${esc(T.minore)}</p><label class="chk"><input type="checkbox" id="okM"> <span>${esc(t('okM'))}</span></label>`:''}
+  <label class="chk"><input type="checkbox" id="okT"> <span><b>${esc(t('okT'))}</b></span></label>
+  <label class="chk"><input type="checkbox" id="okI"> <span>${esc(t('okI'))}</span></label>
+  <h2>${esc(t('priv'))}</h2>
+  <details><summary>${esc(t('leggi'))}</summary>${T.privacy.map((x,i)=>`<p class="txt">${i?esc(x):'<b>'+esc(x)+'</b>'}</p>`).join('')}</details>
+  <label class="chk"><input type="checkbox" id="okP"> <span><b>${esc(T.consensoPrivacy)}</b></span></label>
+  ${padHtml('pad1',M?t('firmaMin'):t('firma'))}
+  ${M?`<label for="g2">${esc(t('g2'))}</label><input id="g2">${padHtml('pad2',t('firma2'))}`:''}
+  <h2>${esc(t('lib'))}</h2>
+  <details><summary>${esc(T.liberatoria[0])}</summary>${T.liberatoria.slice(1).map(x=>`<p class="txt">${esc(x)}</p>`).join('')}</details>
+  <div class="q" id="qlib"><div><b>${esc(t('libQ'))}</b></div><div class="yn"><label><input type="radio" name="lib" value="SI"> ${esc(t('libSi'))}</label><label><input type="radio" name="lib" value="NO"> ${esc(t('libNo'))}</label></div>
+   <div id="libsi" hidden>${padHtml('pad3',t('firmaLib'))}</div></div>
+  <div class="errbox" id="errbox"></div>
+  <button class="btn" id="invia">${esc(t('invia'))}</button>`;
+  const p1=pad('pad1'),p2=M?pad('pad2'):null;let p3=null;
+  document.querySelectorAll('.yn input').forEach(inp=>inp.onchange=()=>{
+    const q=inp.closest('.q');q.classList.remove('err');q.querySelectorAll('.yn label').forEach(l=>l.className='');inp.parentElement.className=inp.value==='SI'?'on-si':'on-no';
+    if(q.id==='qlib'){$('#libsi').hidden=inp.value!=='SI';if(inp.value==='SI'&&!p3)p3=pad('pad3');return}
+    q.querySelector('.det').hidden=inp.value!=='SI';if(inp.value==='SI')q.querySelector('.det input').focus()});
+  $('#invia').onclick=()=>invia(p1,p2,()=>p3);
+}
+
+function invia(p1,p2,p3f){
+  const v=id=>{const e=$('#'+id);return e?e.value.trim():''};const M=D.rec.minore,errs=[];
+  const risposte=D.domande.map((q,i)=>{const c=document.querySelector(`input[name=r${i}]:checked`);return{v:c?c.value:'',n:v('n'+i)}});
+  risposte.forEach((r,i)=>{if(!r.v||(r.v==='SI'&&r.n.length<2))$('#q'+i).classList.add('err')});
+  if(risposte.some(r=>!r.v))errs.push(t('manca'));else if(risposte.some(r=>r.v==='SI'&&r.n.length<2))errs.push(t('dett'));
+  if(!p1.ok())errs.push(t('vuota'));
+  const libC=document.querySelector('input[name=lib]:checked'),p3=p3f();
+  const p={lang,operatore:v('op'),luogo:v('luogo'),residenza:v('res'),lato:v('lato'),risposte,altro:v('altro'),
+    okTrattamento:$('#okT').checked,okIstruzioni:$('#okI').checked,okPrivacy:$('#okP').checked,okMinore:M?$('#okM').checked:true,
+    firma:p1.ok()?p1.png():'',lib:libC?libC.value:'',firmaLib:p3&&p3.ok()?p3.png():''};
+  if(M){Object.assign(p,{gNome:v('gn'),gTitolo:v('gt'),gCf:v('gcf'),gTel:v('gtel'),gDocTipo:v('gdt'),gDocNumero:v('gdn'),gDocScad:v('gds'),g2Nome:v('g2'),firma2:p2&&p2.ok()?p2.png():''})}
+  else Object.assign(p,{docTipo:v('dt'),docNumero:v('dn'),docScad:v('ds')});
+  const box=$('#errbox');
+  if(errs.length){box.style.display='block';box.textContent=t('err')+' '+errs.join(' ');const f=document.querySelector('.q.err');(f||$('#pad1')).scrollIntoView({behavior:'smooth',block:'center'});return}
+  const b=$('#invia');b.disabled=true;b.textContent=t('invio');box.style.display='none';
+  api('firmaConsenso',[TOK,p],r=>{window.scrollTo(0,0);$('#app').innerHTML=`<div class="center"><h1>${esc(t('fatto'))}</h1><p>${esc(t('fattoT'))}</p>${r.salute?`<div class="alert blue">${esc(t('fattoS'))}</div>`:''}</div>`},
+   e=>{const m=e.message;if(m==='LINK_SCADUTO'||m==='LINK_NON_VALIDO'){fail(m);return}box.style.display='block';box.textContent=m;b.disabled=false;b.textContent=t('invia')});
+}
+</script>
+</body>
+</html>

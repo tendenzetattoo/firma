@@ -47,13 +47,17 @@ const TPL='<?= tok ?>';
 const ESTERNA=TPL.indexOf('?')===0||!/^[A-Za-z0-9]{40,}$/.test(TPL); // pagina ospitata fuori da Google
 const ANAG=(Q.get('a')||'').replace(/[^A-Za-z0-9]/g,''); // modalità QR anagrafica
 const TOK=ANAG||(ESTERNA?(Q.get('c')||'').replace(/[^A-Za-z0-9]/g,''):TPL);
+const SCUDO='https://tt-api.info-tendenzetattoo.workers.dev';
 const DEP_FISSO='AKfycbynXK3sMnizAreXgYTiUf2fqiAtNEHyxn00YXWrB6Jo8_6ZDGiAA9T9KzDtzQINsTHNDQ',DEP_VECCHI=['AKfycbyuOgGRtDH0O7py4cUdBmd_-dawcFYIt8TRJGTHSaXK1KWqUv2zzvlGpxYn9qQguJDyNQ'];
 const DEP=(function(d){return !d||DEP_VECCHI.indexOf(d)>=0?DEP_FISSO:d})((Q.get('s')||'').replace(/[^A-Za-z0-9_-]/g,''));
 function api(fn,args,ok,ko){
   if(!ESTERNA){const r=google.script.run.withSuccessHandler(ok).withFailureHandler(ko);r[fn].apply(r,args);return}
   if(!DEP){ko(new Error('LINK_NON_VALIDO'));return}
-  fetch('https://script.google.com/macros/s/'+DEP+'/exec',{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,tok:args[0],p:args[1]})})
-   .then(r=>r.json()).then(j=>j.ok?ok(j.data):ko(new Error(j.error))).catch(()=>ko(new Error('Connessione non riuscita: controlla internet e riprova. / Connection failed: check internet and retry.')));
+  const body=JSON.stringify({fn,tok:args[0],p:args[1]}),opt={method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body};
+  const prova=u=>fetch(u,opt).then(r=>{if(r.status>=500)throw new Error('rete');return r.json()});
+  // prima lo scudo Cloudflare; se non risponde, direttamente lo script
+  prova(SCUDO).catch(()=>prova('https://script.google.com/macros/s/'+DEP+'/exec'))
+   .then(j=>j.ok?ok(j.data):ko(new Error(j.error))).catch(()=>ko(new Error('Connessione non riuscita: controlla internet e riprova. / Connection failed: check internet and retry.')));
 }
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

@@ -45,8 +45,10 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
 const Q=new URLSearchParams(location.search);
 const TPL='<?= tok ?>';
 const ESTERNA=TPL.indexOf('?')===0||!/^[A-Za-z0-9]{40,}$/.test(TPL); // pagina ospitata fuori da Google
-const TOK=ESTERNA?(Q.get('c')||'').replace(/[^A-Za-z0-9]/g,''):TPL;
-const DEP=(Q.get('s')||'').replace(/[^A-Za-z0-9_-]/g,'');
+const ANAG=(Q.get('a')||'').replace(/[^A-Za-z0-9]/g,''); // modalità QR anagrafica
+const TOK=ANAG||(ESTERNA?(Q.get('c')||'').replace(/[^A-Za-z0-9]/g,''):TPL);
+const DEP_FISSO='AKfycbynXK3sMnizAreXgYTiUf2fqiAtNEHyxn00YXWrB6Jo8_6ZDGiAA9T9KzDtzQINsTHNDQ',DEP_VECCHI=['AKfycbyuOgGRtDH0O7py4cUdBmd_-dawcFYIt8TRJGTHSaXK1KWqUv2zzvlGpxYn9qQguJDyNQ'];
+const DEP=(function(d){return !d||DEP_VECCHI.indexOf(d)>=0?DEP_FISSO:d})((Q.get('s')||'').replace(/[^A-Za-z0-9_-]/g,''));
 function api(fn,args,ok,ko){
   if(!ESTERNA){const r=google.script.run.withSuccessHandler(ok).withFailureHandler(ko);r[fn].apply(r,args);return}
   if(!DEP){ko(new Error('LINK_NON_VALIDO'));return}
@@ -92,7 +94,43 @@ const t=k=>UI[lang][k];
 function fail(m){const it=m==='LINK_SCADUTO'?UI.it.scad:m==='LINK_NON_VALIDO'?UI.it.inval:m;const en=m==='LINK_SCADUTO'?UI.en.scad:m==='LINK_NON_VALIDO'?UI.en.inval:'';
   $('#app').innerHTML=`<h1>Tendenze Tattoo</h1><div class="alert red center" style="padding:20px"><b>${esc(it)}</b>${en?'<br><br>'+esc(en):''}</div>`}
 
-api('datiConsenso',[TOK],d=>{D=d;lang=d.lang==='en'?'en':'it';scelta()},e=>fail(e.message));
+/* ---------- QR anagrafica: il cliente scrive i suoi dati ---------- */
+const AN={
+ it:{t:'I tuoi dati',intro:'Compila i tuoi dati per lo studio. Servono per gli appuntamenti e per il consenso. Ci vuole un minuto.',nome:'Nome',cog:'Cognome',pref:'Prefisso',tel:'Telefono',mail:'Email',
+  str:'Non ho il codice fiscale italiano',cf:'Codice fiscale',cfN:'Facoltativo: se lo scrivi ora, il giorno dell\'appuntamento fai prima.',nasc:'Data di nascita',
+  priv:'Ho letto l\'informativa privacy e acconsento al trattamento dei miei dati per gestire appuntamenti e consensi.',promo:'Voglio ricevere promozioni e novità dello studio (facoltativo, puoi revocarlo quando vuoi).',
+  invia:'Invia',fatto:'Grazie!',fattoT:'I tuoi dati sono arrivati allo studio.',err:'Controlla:'},
+ en:{t:'Your details',intro:'Please enter your details for the studio. They are used for appointments and consent forms. It takes a minute.',nome:'First name',cog:'Last name',pref:'Country code',tel:'Phone',mail:'Email',
+  str:'I don\'t have an Italian tax code',cf:'Italian tax code',cfN:'Optional.',nasc:'Date of birth',
+  priv:'I have read the privacy notice and agree to the processing of my data to manage appointments and consent forms.',promo:'I want to receive offers and news from the studio (optional, you can withdraw at any time).',
+  invia:'Send',fatto:'Thank you!',fattoT:'Your details have reached the studio.',err:'Please check:'}
+};
+function anagrafica(d){const a=k=>AN[lang][k],P=d.testi[lang].privacy;
+  $('#app').innerHTML=`<h1>Tendenze Tattoo</h1><div style="text-align:right"><button class="btn light" id="lg">${lang==='it'?'English':'Italiano'}</button></div>
+  <h2>${esc(a('t'))}</h2><p class="mute">${esc(a('intro'))}</p>
+  <div class="row2"><div><label for="an">${esc(a('nome'))}</label><input id="an" autocomplete="given-name"></div><div><label for="ac">${esc(a('cog'))}</label><input id="ac" autocomplete="family-name"></div></div>
+  <div class="row2" style="grid-template-columns:7em 1fr"><div><label for="ap">${esc(a('pref'))}</label><input id="ap" value="+39" inputmode="tel"></div><div><label for="at">${esc(a('tel'))}</label><input id="at" inputmode="tel" autocomplete="tel-national"></div></div>
+  <label for="am">${esc(a('mail'))}</label><input id="am" type="email" autocomplete="email">
+  <label class="chk"><input type="checkbox" id="as"> ${esc(a('str'))}</label>
+  <div id="acfw"><label for="acf">${esc(a('cf'))}</label><input id="acf" maxlength="16" style="text-transform:uppercase" autocomplete="off"><p class="mute">${esc(a('cfN'))}</p></div>
+  <div id="anw" hidden><label for="and">${esc(a('nasc'))}</label><input id="and" type="date"></div>
+  <details><summary>${esc(t('leggi'))}</summary>${P.map((x,i)=>`<p class="txt">${i?esc(x):'<b>'+esc(x)+'</b>'}</p>`).join('')}</details>
+  <label class="chk"><input type="checkbox" id="apr"> ${esc(a('priv'))}</label>
+  <label class="chk"><input type="checkbox" id="apm"> ${esc(a('promo'))}</label>
+  <button class="btn" id="ago">${esc(a('invia'))}</button><div class="errbox" id="aerr"></div>`;
+  $('#lg').onclick=()=>{lang=lang==='it'?'en':'it';anagrafica(d)};
+  $('#as').onchange=e=>{$('#acfw').hidden=e.target.checked;$('#anw').hidden=!e.target.checked};
+  $('#ago').onclick=()=>{const er=$('#aerr'),b=$('#ago'),m=[];er.style.display='none';
+    const p={lang,nome:$('#an').value.trim(),cognome:$('#ac').value.trim(),pref:$('#ap').value,tel:$('#at').value,mail:$('#am').value.trim(),str:$('#as').checked,cf:$('#acf').value.trim(),nasc:$('#and').value,privacy:$('#apr').checked,promo:$('#apm').checked};
+    if(!p.nome||!p.cognome)m.push(a('nome')+' / '+a('cog'));if(String(p.tel).replace(/\D/g,'').length<6)m.push(a('tel'));
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.mail))m.push(a('mail'));if(p.str&&!p.nasc)m.push(a('nasc'));if(!p.privacy)m.push('Privacy');
+    if(m.length){er.textContent=a('err')+' '+m.join(', ');er.style.display='block';return}
+    b.disabled=true;b.textContent='…';
+    api('inviaAnagrafica',[TOK,p],()=>{window.scrollTo(0,0);$('#app').innerHTML=`<div class="center"><h1>${esc(a('fatto'))}</h1><p>${esc(a('fattoT'))}</p></div>`},
+      e=>{b.disabled=false;b.textContent=a('invia');if(e.message==='LINK_SCADUTO'||e.message==='LINK_NON_VALIDO'){fail(e.message);return}er.textContent=e.message;er.style.display='block'})};
+}
+if(ANAG)api('datiAnagrafica',[TOK],d=>{lang=(navigator.language||'it').slice(0,2)==='it'?'it':'en';anagrafica(d)},e=>fail(e.message));
+else api('datiConsenso',[TOK],d=>{D=d;lang=d.lang==='en'?'en':'it';scelta()},e=>fail(e.message));
 
 function scelta(){
   $('#app').innerHTML=`<h1>Tendenze Tattoo</h1><p>${esc(UI[lang].hi)} <b>${esc(D.rec.nome)}</b>!</p><p class="mute">${esc(UI.it.scegli)} · ${esc(UI.en.scegli)}</p>

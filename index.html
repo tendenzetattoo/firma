@@ -4,221 +4,1165 @@
 <base target="_top">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f3ee;--ink:#17151a;--mute:#6b6470;--line:#d9d2c7;--gold:#a8822f;--red:#b3261e;--ok:#1f7a4a}
+:root{color-scheme:dark;--bg:#111012;--panel:#1c1a1e;--panel2:#242227;--line:#34313a;--ink:#f3efe8;--mute:#aaa3ad;--gold:#d8b15f;--red:#ff7a7a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-main{max-width:640px;margin:0 auto;padding:16px 16px 60px}
-h1{font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:30px;margin:6px 0 2px}
-h2{font-size:17px;margin:24px 0 8px;padding:6px 10px;background:var(--ink);color:#fff;border-radius:8px}
-.mute{color:var(--mute);font-size:15px}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
-.kv{display:grid;grid-template-columns:9em 1fr;gap:4px 10px;font-size:15px}.kv b{font-weight:600}
-label{display:block;font-size:15px;color:var(--mute);margin:10px 0 4px}
-input,select,textarea{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
-input[type=date]{-webkit-appearance:none;appearance:none;min-height:48px;display:block}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
-.q.err{border-color:var(--red);box-shadow:0 0 0 2px #b3261e33}
-.yn{display:flex;gap:8px;margin-top:8px}.yn label{flex:1;margin:0;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink);font-weight:600;background:#faf8f5}
-.yn input{width:auto;margin:0}
-.yn label.on-si{background:#fde8e6;border-color:var(--red);color:var(--red)}.yn label.on-no{background:#e5f4ec;border-color:var(--ok);color:var(--ok)}
-.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:16px;margin:12px 0}.chk input{width:24px;height:24px;flex:none;margin-top:2px}
-p{margin:6px 0}.txt{font-size:15px;text-align:left}
-details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}summary{font-weight:600;cursor:pointer}
-.pad{position:relative;background:#fff;border:2px dashed var(--gold);border-radius:12px;height:190px;touch-action:none;margin-top:6px}
-.pad canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:10px}
-.pad .ph{position:absolute;left:12px;bottom:10px;color:#bbb;pointer-events:none;font-size:15px}
-.padbar{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
-.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:14px 18px;background:var(--ink);color:#fff;width:100%;margin-top:14px}
-.btn.light{background:#fff;color:var(--ink);border:1px solid var(--line);width:auto;padding:8px 14px;margin:0;font-size:15px}
-.btn:disabled{opacity:.5}
-.lang{display:grid;gap:10px;margin-top:20px}
-.alert{border-radius:12px;padding:12px;margin:10px 0}.alert.red{background:#fde8e6;color:#7d1a14}.alert.blue{background:#e7eefc;color:#1d3a7a}
-.errbox{position:sticky;bottom:10px;background:var(--red);color:#fff;border-radius:12px;padding:12px;margin-top:12px;display:none}
-.center{text-align:center;padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;background:#0b0a0c;border-bottom:1px solid var(--line)}
+.brand{font-family:"Pinyon Script",cursive;font-size:30px;line-height:1;white-space:nowrap;flex-shrink:0}
+.role{font-size:13px;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:2px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.top .ib{flex-shrink:0}
+@media (max-width:480px){.top{gap:6px;padding:10px 10px}.top .brand{font-size:22px}.top .ib{width:40px;min-width:40px;height:40px;font-size:19px;border-radius:10px}.top .role{font-size:12px;padding:2px 8px;flex-shrink:0}}@media (max-width:400px){.top .brand{font-size:19px}}
+.ib{background:var(--panel2);border:1px solid var(--line);border-radius:12px;min-width:44px;height:44px;display:grid;place-items:center}
+.sp{margin-left:auto}
+main{padding:12px 16px 110px;max-width:1100px;margin:0 auto}
+h2{font-size:24px;line-height:1.15;margin:4px 0 12px}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;text-decoration:none}
+.btn.gold{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:600}
+.btn.wa{background:#1f3b2b;border-color:#2f5c42;color:#b9f0cf}
+.btn.red{background:#3a1d1f;border-color:#6b2f33;color:#ffc9c9}
+.btn:disabled{opacity:.45}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.gl{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute,#9aa0b4);margin:14px 0 -2px}.gl:first-of-type{margin-top:4px}.gl.danger{border-top:1px dashed var(--line);padding-top:12px;margin-top:18px}
+.lbl{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}.pcs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.pc{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px}.pc button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;line-height:1}.pc b{min-width:14px;text-align:center}
+.forza{margin:10px 0 4px;padding:10px;border:1px dashed #6b2f33;border-radius:10px}
+.btn.del{background:transparent;border:1px dashed #6b2f33;color:#ff9b9b;min-height:38px;font-size:14px}
+.mute{color:var(--mute);font-size:14px}
+.p{font-size:12px;border-radius:99px;padding:1px 8px;white-space:nowrap;border:1px solid transparent}
+.p.ok{background:#173326;color:#9eeec1}.p.orange{background:#3b2a16;color:#ffd1a1}.p.red{background:#3d1a1c;color:#ffc4c4}
+.p.grey{background:#2c2a30;color:#cfc9d1}.p.blue{background:#1c2740;color:#bcd0ff}.p.out{border-color:#8f86a0;color:#ddd5e8}
+.pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.dnav{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.dnav .lbl{font-weight:600;font-size:18px;margin-right:auto}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.chips button{flex:none;background:var(--panel2);border:1px solid var(--line);border-radius:99px;min-height:40px;padding:0 16px}
+.chips button[aria-pressed=true]{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:600}
+.cn{display:inline-block;min-width:1.6em;margin-left:4px;padding:0 6px;border-radius:99px;background:#0006;font-size:13px}
+.day{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:10px;background:var(--panel)}
+.dh{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;background:var(--panel2);font-weight:600}
+.dh .mute{font-weight:400;font-size:13px}
+.day.today .dh{box-shadow:inset 4px 0 0 var(--gold)}
+.day.off .dh{background:#5a1c1f;color:#ffd9d9}.day.off .dh .mute{color:#f3bcbc}
+.ah{display:flex;justify-content:space-between;gap:8px;padding:7px 12px;border-top:1px solid var(--line);background:#221f26;font-weight:600;color:var(--gold);font-size:15px}
+.rw{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:4px 10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:9px 12px}
+.ah+.rw{border-top:0}
+.rw .h{font-weight:700}.rw .nm{font-weight:600}.rw .wk{color:var(--mute);font-size:14px}
+.rw .pr{text-align:right;white-space:nowrap}
+.rw .ln,.rw .pills{grid-column:2/4}
+.rw.done{opacity:.55}.rw.ns{opacity:.4;text-decoration:line-through}
+.ds{color:var(--ink);font-weight:600}
+.free{padding:8px 12px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.add{width:100%;background:none;border:0;border-top:1px dashed var(--line);min-height:44px;color:var(--mute);text-align:left;padding:0 12px}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);background:#0b0a0c;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav button{background:none;border:0;min-height:58px;font-size:14px;color:var(--mute)}
+.nav button[aria-current=page]{color:var(--gold);font-weight:600}
+.scrim{position:fixed;inset:0;background:#000a;z-index:40;display:none}.scrim.on{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:92vh;overflow:auto;background:var(--panel);border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:12px 16px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .2s;max-width:760px;margin:0 auto}
+.sheet.on{transform:none}
+.sheet{overflow-x:hidden;overscroll-behavior:contain}.sheet input,.sheet select,.sheet textarea{max-width:100%}
+.qr{display:flex;justify-content:center;background:#fff;padding:14px;border-radius:12px;margin:10px auto;width:max-content}.qr img,.qr canvas{display:block}
+.shead{display:flex;align-items:flex-start;gap:10px;position:sticky;top:-12px;z-index:5;background:var(--panel);margin:-12px -16px 8px;padding:12px 16px 10px;border-bottom:1px solid var(--line)}.shead .ib{flex:none;width:48px;height:48px;font-size:22px}.shead h3{margin:0;font-size:21px;line-height:1.2;flex:1}
+.sec{border-top:1px solid var(--line);padding:12px 0}.sec h4{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.kv{display:grid;grid-template-columns:8em 1fr;gap:4px 10px;font-size:15px;margin:0}.kv dt{color:var(--mute)}.kv dd{margin:0}
+.alert{border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}.alert b{display:block}
+.alert.red{background:#3a1b1d;border:1px solid #74333a}.alert.orange{background:#3a2a17;border:1px solid #6e4b24}.alert.blue{background:#1b2540;border:1px solid #33467a}
+.box{border:1px solid var(--line);border-radius:14px;padding:10px 12px 4px;margin:0 0 12px;background:#18161a}.box legend{padding:0 6px;color:var(--gold);font-weight:600}
+[hidden]{display:none!important}
+.f{display:grid;gap:4px;margin-bottom:10px;min-width:0}
+.f input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left}.f label{font-size:14px;color:var(--mute)}
+.f input,.f select,.f textarea,.search{background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 10px;font-size:16px;width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rowtel{display:grid;grid-template-columns:6.5em 1fr;gap:10px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--gold)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.err{color:var(--red);font-size:14px;min-height:1.2em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:6px;text-align:left;width:100%}
+.card .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.list{display:grid;gap:8px}
+.sgi{background:var(--panel2);border-radius:10px;padding:10px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:60;background:#f3efe8;color:#141216;border-radius:12px;padding:10px 16px;font-size:15px;max-width:90vw;display:none}.toast.on{display:block}
+.login{max-width:380px;margin:12vh auto 0;padding:0 16px}
+.login .brand{font-size:44px;text-align:center;margin-bottom:24px}
+.pin{letter-spacing:.4em;text-align:center;font-size:24px!important}
+.busy{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:70;background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:13px;display:none}.busy.on{display:block}
+.empty{color:var(--mute);padding:20px 0;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== Aspetto v3 — solo grafica, nessuna modifica alle funzioni ===== */
+:root{--bg:#0d0b09;--panel:#1a1511;--panel2:#241d17;--line:#382f26;--ink:#f6efe4;--mute:#a99c8c;--gold:#d9b45f;--gold2:#f0d48a;--red:#ff8a8a}
+html{background:#0d0b09}
+body{background:radial-gradient(800px 420px at 92% -10%,rgba(217,180,95,.10),transparent 60%),var(--bg);background-attachment:fixed}
+.top{background:rgba(13,11,9,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:rgba(217,180,95,.18)}
+.brand{color:var(--gold2)}
+.role{background:rgba(217,180,95,.08);font-weight:600}
+.ib{background:#221c16;border-color:#3d3329}
+h2{font-size:26px;letter-spacing:-.02em}
+.btn{border-radius:999px;background:#261f18;border-color:#41362a;padding:0 16px}
+.btn.gold{background:linear-gradient(135deg,#f0d48a,#c99f45);border-color:#e2c274;color:#1d1505;font-weight:700}
+.btn.wa{background:#15372a;border-color:#27684a;color:#aef0c9}
+.btn.red{background:#3b1d1f;border-color:#753a3f}
+/* barra in alto: su telefono ci stanno tutte le icone (il nome resta nel menu ☰) */
+@media (max-width:430px){.top{gap:5px;padding:9px 8px}.top .role{display:none}.top .ib{width:38px;min-width:38px;height:38px;font-size:18px}}
+/* filtri tatuatori */
+.chips{scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{background:#1d1813;border-color:#3d3329}
+.chips button[style]::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ac);margin-right:7px;vertical-align:0}
+.chips button[aria-pressed=true]{background:linear-gradient(135deg,#f0d48a,#c99f45);border-color:#e2c274;color:#1d1505}
+/* agenda: giorno leggero, appuntamenti in card compatte con il colore del tatuatore */
+.day{border:0;background:transparent;overflow:visible;border-radius:0;margin:0 0 22px}
+.dh{background:transparent;padding:6px 2px 8px;border-bottom:1px solid var(--line);font-size:17px}
+.day.today .dh{box-shadow:none;color:var(--gold2)}
+.day.today .dh>span:first-child::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:2px}
+.day.off .dh{background:transparent;color:#ff9e9e}.day.off .dh .mute{color:#d99}
+.ah{background:transparent;border:0;padding:12px 2px 6px;color:var(--ac,var(--gold));font-size:16px}
+.ah .mute{font-weight:400}
+.rw{background:linear-gradient(180deg,#1e1813,#19140f);border:1px solid var(--line);border-left:4px solid var(--ac,var(--gold));border-radius:16px;margin:0 0 8px;padding:11px 12px;grid-template-columns:3.5em minmax(0,1fr) auto;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.ah+.rw{border-top:1px solid var(--line)}
+.rw:active{border-color:rgba(217,180,95,.5)}
+.rw .h{font-size:19px;line-height:1.15;color:#fff6e8}
+.rw .nm{font-size:16.5px}
+.rw .pr{color:var(--gold2);font-weight:700}
+.rw .pills{margin-top:6px}
+.free{border-top:0;padding:4px 2px 8px}
+.add{border:1px dashed #4a3d2f;border-radius:14px;margin-top:2px;text-align:center;color:#cdb98a;font-weight:600}
+/* bollini: compatti, stanno anche 3-4 su una riga */
+.p{display:inline-block;font-size:12.5px;line-height:1.4;padding:3px 9px;font-weight:600}
+.p.ok{background:rgba(30,110,70,.35);color:#86efb5;border-color:rgba(80,200,130,.3)}
+.p.orange{background:rgba(130,85,15,.35);color:#ffcd72;border-color:rgba(255,190,80,.3)}
+.p.red{background:rgba(140,40,46,.38);color:#ffb2b2;border-color:rgba(255,120,120,.3)}
+.p.grey{background:rgba(255,255,255,.04);color:#cbbfab;border-color:#4a3f33}
+.p.blue{background:rgba(45,75,135,.38);color:#bcd0ff;border-color:rgba(120,160,255,.28)}
+/* card, schede, campi */
+.card{background:linear-gradient(180deg,#1e1813,#19140f);border-color:var(--line);border-radius:16px}
+.card.ac{border-left:4px solid var(--ac)}
+.sheet{background:#1a1511;border-top-color:rgba(217,180,95,.3);border-radius:22px 22px 0 0}
+.shead{background:#1a1511;border-bottom-color:var(--line)}
+.box{background:rgba(255,255,255,.02);border-color:var(--line);border-radius:16px}
+.f input,.f select,.f textarea,.search{background:#110e0b;border-color:#40352a;border-radius:12px}
+.f input:focus,.f select:focus,.f textarea:focus,.search:focus{outline:2px solid rgba(217,180,95,.5);outline-offset:1px}
+.seg label{background:#110e0b;border-color:#40352a;border-radius:12px}
+.alert{border-radius:14px}
+.toast{border-radius:999px;font-weight:600}
+.pierow{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-left:4px solid var(--ac,var(--gold));border-radius:14px;padding:12px;margin:6px 0 8px;color:var(--ink);text-align:left;font-weight:600}
+.pierow b{color:var(--ac,var(--gold));white-space:nowrap}
+.stick{position:sticky;top:var(--toph,62px);z-index:15;margin:0 -16px 6px;padding:8px 16px 2px;background:rgba(13,11,9,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(217,180,95,.18)}.stick .alert{margin:0 0 8px}.stick .chips{margin-bottom:6px}.stick .dnav{margin-bottom:6px}.alert.uno{display:flex;align-items:center;gap:8px;width:100%;text-align:left;cursor:pointer;padding:8px 12px;font-size:15px;color:inherit}.alert.uno b{display:inline}.alert.uno .mute{margin-left:auto;white-space:nowrap}.day{scroll-margin-top:calc(var(--toph,62px) + var(--stickh,120px) + 6px)}.pbt{flex:none;background:#1d1813;border:1px solid #3d3329;border-radius:99px;min-height:40px;padding:0 14px;color:inherit;font-size:15px;white-space:nowrap}.pbt.da{background:linear-gradient(135deg,#f0d48a,#c99f45);border-color:#e2c274;color:#1d1505;font-weight:600}@media (max-width:480px){.pbt .lg{display:none}.dnav .lbl{font-size:16px}.dnav{flex-wrap:nowrap;gap:6px}.pbt{padding:0 12px}}.stick .dnav .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.addrow{display:flex;gap:8px}.addrow .add:first-child{flex:1}.add.fbtn{flex:none;width:auto;padding:0 16px;color:#ffb0b0;border-color:#5a2f2f}.add.fbtn.on{background:#3a1b1d}
+.free.fer{color:#ff9e9e}.day.half .dh{color:#ffbf80}.rio{background:#3a2a17;border:1px solid #6e4b24}
+.rad{display:flex;align-items:center;gap:8px;cursor:pointer}.rad input{width:20px!important;height:20px!important;min-height:0!important;margin:0;padding:0;flex:none;accent-color:var(--gold)}.pbox{margin-bottom:14px}.pbox summary{cursor:pointer;list-style:none}.pbox summary::-webkit-details-marker{display:none}
+.inc{margin-top:6px;font-size:14px;color:#ffb2b2}.inc.ok{color:#86efb5}
+/* barra in basso con icone */
+.nav{background:rgba(13,11,9,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top-color:rgba(217,180,95,.18)}
+.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;font-size:12.5px;font-weight:600}
+.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav button[aria-current=page]{color:var(--gold2)}
 </style>
 </head>
 <body>
-<main id="app"><p class="mute center">Caricamento…</p></main>
+<div id="app"></div>
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true"><div id="sbody"></div></section>
+<div class="toast" id="toast" role="status"></div>
+<div class="busy" id="busy">Salvataggio…</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-const Q=new URLSearchParams(location.search);
-const TPL='<?= tok ?>';
-const ESTERNA=TPL.indexOf('?')===0||!/^[A-Za-z0-9]{40,}$/.test(TPL); // pagina ospitata fuori da Google
-const ANAG=(Q.get('a')||'').replace(/[^A-Za-z0-9]/g,''); // modalità QR anagrafica
-const TOK=ANAG||(ESTERNA?(Q.get('c')||'').replace(/[^A-Za-z0-9]/g,''):TPL);
-const SCUDO='https://tt-api.info-tendenzetattoo.workers.dev';
-const DEP_FISSO='AKfycbynXK3sMnizAreXgYTiUf2fqiAtNEHyxn00YXWrB6Jo8_6ZDGiAA9T9KzDtzQINsTHNDQ',DEP_VECCHI=['AKfycbyuOgGRtDH0O7py4cUdBmd_-dawcFYIt8TRJGTHSaXK1KWqUv2zzvlGpxYn9qQguJDyNQ'];
-const DEP=(function(d){return !d||DEP_VECCHI.indexOf(d)>=0?DEP_FISSO:d})((Q.get('s')||'').replace(/[^A-Za-z0-9_-]/g,''));
-function api(fn,args,ok,ko){
-  if(!ESTERNA){const r=google.script.run.withSuccessHandler(ok).withFailureHandler(ko);r[fn].apply(r,args);return}
-  if(!DEP){ko(new Error('LINK_NON_VALIDO'));return}
-  const body=JSON.stringify({fn,tok:args[0],p:args[1]}),opt={method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body};
-  const prova=u=>fetch(u,opt).then(r=>{if(r.status>=500)throw new Error('rete');return r.json()});
-  // prima lo scudo Cloudflare; se non risponde, direttamente lo script
-  prova(SCUDO).catch(()=>prova('https://script.google.com/macros/s/'+DEP+'/exec'))
-   .then(j=>j.ok?ok(j.data):ko(new Error(j.error))).catch(()=>ko(new Error('Connessione non riuscita: controlla internet e riprova. / Connection failed: check internet and retry.')));
-}
+/* Se qualcosa si rompe, mostra l'errore invece della schermata nera. */
+(function(){const mostra=m=>{const a=document.getElementById('app');if(!a||a.dataset.err)return;a.dataset.err=1;a.insertAdjacentHTML('afterbegin','<div style="margin:16px;padding:14px;border:1px solid #6b2f33;background:#3a1d1f;color:#ffc9c9;border-radius:12px;font:15px system-ui"><b>Errore del gestionale</b><br>'+String(m).replace(/[<>&]/g,'')+'<br><br>Fai uno screenshot e mandalo. <button onclick="location.reload()" style="margin-top:8px">Ricarica</button></div>')};
+window.addEventListener('error',e=>{const base=(e.message||'errore')+(e.lineno?' (riga '+e.lineno+', col '+e.colno+')':'');mostra(base);
+  if(!e.lineno||!window.TT_API)return;fetch(window.TT_API+'?ui=1',{credentials:'omit'}).then(r=>r.text()).then(t=>{const L=t.split('\n'),c=Math.max(0,(e.colno||1)-80);
+    const pz=n=>L[n-1]===undefined?'—':'['+n+'] '+L[n-1].slice(c,c+160);const box=document.querySelector('#app div');if(!box)return;
+    const p=document.createElement('pre');p.style.cssText='white-space:pre-wrap;font:12px monospace;margin-top:8px;color:#fff';
+    p.textContent='Pagina: '+pz(e.lineno)+'\n\nScript: '+pz(e.lineno+(L.map((x,i)=>x.trim()==='<script>'?i:-1).filter(i=>i>=0)[1]||0))+'\n\nRighe totali: '+L.length;box.appendChild(p)}).catch(()=>{})});
+window.addEventListener('unhandledrejection',e=>mostra(e.reason&&e.reason.message||e.reason||'errore'));})();
+</script>
+<script>
+
+{
 const $=s=>document.querySelector(s);
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const itDate=s=>/^\d{4}-\d{2}-\d{2}/.test(s||'')?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
-let D=null,lang='it';
-const UI={
- it:{hi:'Ciao',intro:'Compila e firma il consenso per il tuo appuntamento. Ci vogliono circa 3 minuti.',scegli:'Scegli la lingua',
-  a:'A. I tuoi dati',aMin:'A. Dati del minore e del genitore/tutore',pre:'Già compilati dallo studio. Se qualcosa è sbagliato, dillo allo staff.',
-  nome:'Nome e cognome',cf:'Codice fiscale',nascita:'Data di nascita',tel:'Telefono',mail:'Email',luogo:'Luogo di nascita',res:'Residenza (via, numero, città)',
-  doc:'Documento d\'identità',docTipo:'Tipo',docNum:'Numero',docScad:'Scadenza',tipi:['Carta d\'identità','Patente','Passaporto','Altro'],
-  minAlert:'Il cliente è minorenne: compila e firma il genitore o il tutore, presente in studio.',
-  gNome:'Nome e cognome del genitore/tutore',gCf:'Codice fiscale del genitore/tutore (facoltativo)',gTit:'Sei',gGen:'Genitore con responsabilità genitoriale',gTut:'Tutore',gTel:'Telefono del genitore/tutore',gDoc:'Documento del genitore/tutore',
-  b:'B. Il trattamento',op:'Operatore',data:'Data',lav:'Lavoro',zona:'Zona del corpo',pt:'Tipo di piercing',lato:'Lato / punto esatto',latoPh:'es. orecchio sinistro, lobo',
-  c:'C. Informazioni sulla salute',cNote:'Rispondi SÌ o NO a ogni domanda. Se rispondi SÌ, scrivi i dettagli: l\'operatore li leggerà prima di iniziare.',si:'SÌ',no:'NO',det:'Dettagli',altro:'Altre informazioni, farmaci, allergie (facoltativo)',
-  d:'D. Rischi e cura',e:'E. Dichiarazioni e consenso',okT:'Acconsento al trattamento descritto.',okI:'Confermo di aver ricevuto le istruzioni post-trattamento.',okM:'Come genitore/tutore confermo la dichiarazione qui sopra.',
-  priv:'Privacy',leggi:'Leggi l\'informativa privacy',firma:'Firma qui con il dito',firmaMin:'Firma del genitore/tutore',firma2:'Firma del secondo genitore (facoltativa)',g2:'Nome e cognome del secondo genitore (facoltativo)',
-  canc:'Cancella',lib:'Liberatoria foto e video (facoltativa)',libQ:'Autorizzi lo studio a pubblicare foto e video del lavoro?',libSi:'SÌ',libNo:'NO',volto:'Le foto possono mostrare',senza:'Solo il lavoro, senza volto',con:'Anche il volto',firmaLib:'Firma per la liberatoria',
-  invia:'Firma e invia',invio:'Invio in corso…',fatto:'Grazie!',fattoT:'Il consenso è stato firmato e salvato.',fattoS:'Hai segnalato informazioni sulla salute: l\'operatore le leggerà prima di iniziare.',
-  scad:'Questo link è scaduto. Chiedi allo staff di generarne uno nuovo.',inval:'Questo link non è valido o è già stato usato.',err:'Controlla:',vuota:'Firma nel riquadro.',
-  manca:'Rispondi a tutte le domande sulla salute.',dett:'Scrivi i dettagli dove hai risposto SÌ.'},
- en:{hi:'Hi',intro:'Please fill in and sign the consent form for your appointment. It takes about 3 minutes.',scegli:'Choose your language',
-  a:'A. Your details',aMin:'A. Details of the minor and the parent/guardian',pre:'Already filled in by the studio. If anything is wrong, tell the staff.',
-  nome:'Full name',cf:'Tax code',nascita:'Date of birth',tel:'Phone',mail:'Email',luogo:'Place of birth',res:'Home address (street, number, city)',
-  doc:'Identity document',docTipo:'Type',docNum:'Number',docScad:'Expiry date',tipi:['Identity card','Driving licence','Passport','Other'],
-  minAlert:'The customer is a minor: the parent or guardian, present in the studio, fills in and signs.',
-  gNome:'Parent/guardian full name',gCf:'Parent/guardian tax code (optional)',gTit:'You are',gGen:'Parent with parental responsibility',gTut:'Legal guardian',gTel:'Parent/guardian phone',gDoc:'Parent/guardian identity document',
-  b:'B. The procedure',op:'Operator',data:'Date',lav:'Work',zona:'Body area',pt:'Piercing type',lato:'Side / exact point',latoPh:'e.g. left ear, lobe',
-  c:'C. Health information',cNote:'Answer YES or NO to each question. If you answer YES, add details: the operator will read them before starting.',si:'YES',no:'NO',det:'Details',altro:'Other information, medicines, allergies (optional)',
-  d:'D. Risks and aftercare',e:'E. Declarations and consent',okT:'I consent to the procedure described.',okI:'I confirm I have received the aftercare instructions.',okM:'As parent/guardian I confirm the declaration above.',
-  priv:'Privacy',leggi:'Read the privacy notice',firma:'Sign here with your finger',firmaMin:'Parent/guardian signature',firma2:'Second parent signature (optional)',g2:'Second parent full name (optional)',
-  canc:'Clear',lib:'Photo and video release (optional)',libQ:'Do you allow the studio to publish photos and videos of the work?',libSi:'YES',libNo:'NO',volto:'Photos may show',senza:'The work only, no face',con:'My face too',firmaLib:'Signature for the release',
-  invia:'Sign and send',invio:'Sending…',fatto:'Thank you!',fattoT:'Your consent has been signed and saved.',fattoS:'You reported health information: the operator will read it before starting.',
-  scad:'This link has expired. Ask the staff to create a new one.',inval:'This link is not valid or has already been used.',err:'Please check:',vuota:'Sign in the box.',
-  manca:'Answer all the health questions.',dett:'Add details where you answered YES.'}
-};
-const t=k=>UI[lang][k];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const add=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return fmt(d)};
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const toM=t=>{const[h,m]=String(t).split(':').map(Number);return h*60+m};
+const toT=m=>`${pad(Math.floor(m/60))}:${pad(m%60)}`;
+const GG=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
+const MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const lungo=s=>{const d=parse(s);return `${GG[d.getDay()]} ${d.getDate()} ${MM[d.getMonth()]}`};
+const corto=s=>{const d=parse(s);return `${d.getDate()}/${d.getMonth()+1}`};
+const itDate=s=>s?s.split('-').reverse().join('/'):'?';
+const LIBERA=()=>!!(B&&B.anagDal&&B.oggi<B.anagDal);
+const facolt=()=>LIBERA()?` <span class="mute">(facoltativa fino al ${itDate(B.anagDal)})</span>`:'';
+const eta=(n,d)=>{const a=parse(n),b=parse(d);let e=b.getFullYear()-a.getFullYear();if(b.getMonth()<a.getMonth()||(b.getMonth()===a.getMonth()&&b.getDate()<a.getDate()))e--;return e};
+const SOCIAL=['Instagram','Facebook','TikTok'];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
-function fail(m){const it=m==='LINK_SCADUTO'?UI.it.scad:m==='LINK_NON_VALIDO'?UI.it.inval:m;const en=m==='LINK_SCADUTO'?UI.en.scad:m==='LINK_NON_VALIDO'?UI.en.inval:'';
-  $('#app').innerHTML=`<h1>Tendenze Tattoo</h1><div class="alert red center" style="padding:20px"><b>${esc(it)}</b>${en?'<br><br>'+esc(en):''}</div>`}
+let VAIOGGI=true,token=store.get('tt_token'),B=null,view='agenda',day=null,artSel='all',cache=[],cqText='';
+const app=$('#app'),sheet=$('#sheet'),sbody=$('#sbody'),scrim=$('#scrim');
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3500)};
+const open=h=>{sbody.innerHTML=h;sheet.classList.add('on');scrim.classList.add('on');sheet.scrollTop=0};
+const close=()=>{sheet.classList.remove('on');scrim.classList.remove('on');if(PENDENTE){PENDENTE=false;setTimeout(aggiornaVista,60)}};
+scrim.onclick=close;
 
-/* ---------- QR anagrafica: il cliente scrive i suoi dati ---------- */
-const AN={
- it:{t:'I tuoi dati',intro:'Compila i tuoi dati per lo studio. Servono per gli appuntamenti e per il consenso. Ci vuole un minuto.',nome:'Nome',cog:'Cognome',pref:'Prefisso',tel:'Telefono',mail:'Email',
-  str:'Non ho il codice fiscale italiano',cf:'Codice fiscale',cfN:'Facoltativo: se lo scrivi ora, il giorno dell\'appuntamento fai prima.',nasc:'Data di nascita',
-  priv:'Ho letto l\'informativa privacy e acconsento al trattamento dei miei dati per gestire appuntamenti e consensi.',promo:'Voglio ricevere promozioni e novità dello studio (facoltativo, puoi revocarlo quando vuoi).',
-  invia:'Invia',fatto:'Grazie!',fattoT:'I tuoi dati sono arrivati allo studio.',err:'Controlla:'},
- en:{t:'Your details',intro:'Please enter your details for the studio. They are used for appointments and consent forms. It takes a minute.',nome:'First name',cog:'Last name',pref:'Country code',tel:'Phone',mail:'Email',
-  str:'I don\'t have an Italian tax code',cf:'Italian tax code',cfN:'Optional.',nasc:'Date of birth',
-  priv:'I have read the privacy notice and agree to the processing of my data to manage appointments and consent forms.',promo:'I want to receive offers and news from the studio (optional, you can withdraw at any time).',
-  invia:'Send',fatto:'Thank you!',fattoT:'Your details have reached the studio.',err:'Please check:'}
-};
-function anagrafica(d){const a=k=>AN[lang][k],P=d.testi[lang].privacy;
-  $('#app').innerHTML=`<h1>Tendenze Tattoo</h1><div style="text-align:right"><button class="btn light" id="lg">${lang==='it'?'English':'Italiano'}</button></div>
-  <h2>${esc(a('t'))}</h2><p class="mute">${esc(a('intro'))}</p>
-  <div class="row2"><div><label for="an">${esc(a('nome'))}</label><input id="an" autocomplete="given-name"></div><div><label for="ac">${esc(a('cog'))}</label><input id="ac" autocomplete="family-name"></div></div>
-  <div class="row2" style="grid-template-columns:7em 1fr"><div><label for="ap">${esc(a('pref'))}</label><input id="ap" value="+39" inputmode="tel"></div><div><label for="at">${esc(a('tel'))}</label><input id="at" inputmode="tel" autocomplete="tel-national"></div></div>
-  <label for="am">${esc(a('mail'))}</label><input id="am" type="email" autocomplete="email">
-  <label class="chk"><input type="checkbox" id="as"> ${esc(a('str'))}</label>
-  <div id="acfw"><label for="acf">${esc(a('cf'))}</label><input id="acf" maxlength="16" style="text-transform:uppercase" autocomplete="off"><p class="mute">${esc(a('cfN'))}</p></div>
-  <div id="anw" hidden><label for="and">${esc(a('nasc'))}</label><input id="and" type="date"></div>
-  <details><summary>${esc(t('leggi'))}</summary>${P.map((x,i)=>`<p class="txt">${i?esc(x):'<b>'+esc(x)+'</b>'}</p>`).join('')}</details>
-  <label class="chk"><input type="checkbox" id="apr"> ${esc(a('priv'))}</label>
-  <label class="chk"><input type="checkbox" id="apm"> ${esc(a('promo'))}</label>
-  <button class="btn" id="ago">${esc(a('invia'))}</button><div class="errbox" id="aerr"></div>`;
-  $('#lg').onclick=()=>{lang=lang==='it'?'en':'it';anagrafica(d)};
-  $('#as').onchange=e=>{$('#acfw').hidden=e.target.checked;$('#anw').hidden=!e.target.checked};
-  $('#ago').onclick=()=>{const er=$('#aerr'),b=$('#ago'),m=[];er.style.display='none';
-    const p={lang,nome:$('#an').value.trim(),cognome:$('#ac').value.trim(),pref:$('#ap').value,tel:$('#at').value,mail:$('#am').value.trim(),str:$('#as').checked,cf:$('#acf').value.trim(),nasc:$('#and').value,privacy:$('#apr').checked,promo:$('#apm').checked};
-    if(!p.nome||!p.cognome)m.push(a('nome')+' / '+a('cog'));if(String(p.tel).replace(/\D/g,'').length<6)m.push(a('tel'));
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.mail))m.push(a('mail'));if(p.str&&!p.nasc)m.push(a('nasc'));if(!p.privacy)m.push('Privacy');
-    if(m.length){er.textContent=a('err')+' '+m.join(', ');er.style.display='block';return}
-    b.disabled=true;b.textContent='…';
-    api('inviaAnagrafica',[TOK,p],()=>{window.scrollTo(0,0);$('#app').innerHTML=`<div class="center"><h1>${esc(a('fatto'))}</h1><p>${esc(a('fattoT'))}</p></div>`},
-      e=>{b.disabled=false;b.textContent=a('invia');if(e.message==='LINK_SCADUTO'||e.message==='LINK_NON_VALIDO'){fail(e.message);return}er.textContent=e.message;er.style.display='block'})};
+// Dentro Google: google.script.run. Dalla pagina su GitHub (window.TT_API): chiamata diretta, senza account Google.
+function erroreCall(e){
+  const m=String(e&&e.message||e);
+  if(m.includes('SESSIONE_SCADUTA')){store.del('tt_token');token=null;close();login();return new Error('Sessione scaduta: rientra con il PIN.')}
+  return new Error(m.replace(/^Error:\s*/,''));
 }
-if(ANAG)api('datiAnagrafica',[TOK],d=>{lang=(navigator.language||'it').slice(0,2)==='it'?'it':'en';anagrafica(d)},e=>fail(e.message));
-else api('datiConsenso',[TOK],d=>{D=d;lang=d.lang==='en'?'en':'it';scelta()},e=>fail(e.message));
+function call(fn,...args){
+  if(window.TT_API){
+    return fetch(window.TT_API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args})})
+      .then(r=>r.text(),()=>{throw new Error('Connessione assente o lenta: riprova.')})
+      .then(t=>{try{return JSON.parse(t)}catch(e){throw new Error('Il gestionale non ha risposto bene: riprova tra poco.')}})
+      .then(j=>{if(j&&j.ok)return j.data;throw erroreCall(j&&j.error||'Errore del server')},e=>{throw erroreCall(e)});
+  }
+  return new Promise((ok,ko)=>{
+    google.script.run.withSuccessHandler(ok).withFailureHandler(e=>ko(erroreCall(e)))[fn](...args);
+  });
+}
+async function busy(p){$('#busy').classList.add('on');try{return await p}finally{$('#busy').classList.remove('on')}}
 
-function scelta(){
-  $('#app').innerHTML=`<h1>Tendenze Tattoo</h1><p>${esc(UI[lang].hi)} <b>${esc(D.rec.nome)}</b>!</p><p class="mute">${esc(UI.it.scegli)} · ${esc(UI.en.scegli)}</p>
-  <div class="lang"><button class="btn" data-l="it">Italiano</button><button class="btn" data-l="en">English</button></div>`;
-  document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;modulo()});
+/* ---------- login ---------- */
+async function login(){
+  app.innerHTML=`<div class="login"><div class="brand">Tendenze Tattoo</div><div class="f"><label for="lu">Chi sei</label><select id="lu"><option value="">Caricamento…</option></select></div><div class="f"><label for="lp">PIN</label><input id="lp" class="pin" inputmode="numeric" maxlength="6" autocomplete="off"></div><div class="err" id="le"></div><button class="btn gold" id="lb" style="width:100%;justify-content:center">Entra</button></div>`;
+  try{const l=await call('elencoAccesso');$('#lu').innerHTML='<option value="">Scegli…</option>'+l.map(x=>`<option value="${esc(x.id)}">${esc(x.nome)}</option>`).join('')}catch(e){$('#le').textContent=e.message}
+  const go=async()=>{const id=$('#lu').value,pin=$('#lp').value;if(!id||pin.length!==6){$('#le').textContent='Scegli il nome e scrivi il PIN di 6 cifre.';return}
+    $('#lb').disabled=true;try{const r=await call('accedi',id,pin);token=r.token;store.set('tt_token',token);avvia()}catch(e){$('#le').textContent=e.message}finally{const b=$('#lb');if(b)b.disabled=false}};
+  $('#lb').onclick=go;$('#lp').onkeydown=e=>{if(e.key==='Enter')go()};
 }
 
-function pad(id){
-  const box=$('#'+id),c=box.querySelector('canvas'),x=c.getContext('2d');let pts=0,draw=false,last=null;
-  const fit=()=>{const r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0);x.lineWidth=2.6;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#111';pts=0;box.querySelector('.ph').style.display=''};
-  fit();
-  const pos=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-  c.addEventListener('pointerdown',e=>{e.preventDefault();c.setPointerCapture(e.pointerId);draw=true;last=pos(e);box.querySelector('.ph').style.display='none'});
-  c.addEventListener('pointermove',e=>{if(!draw)return;e.preventDefault();const p=pos(e);x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(p[0],p[1]);x.stroke();last=p;pts++});
-  ['pointerup','pointercancel','pointerleave'].forEach(ev=>c.addEventListener(ev,()=>{draw=false}));
-  box.nextElementSibling.querySelector('button').onclick=fit;
-  return{ok:()=>pts>=15,png:()=>{const o=document.createElement('canvas'),s=Math.min(1,700/c.width);o.width=c.width*s;o.height=c.height*s;const ox=o.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,o.width,o.height);ox.drawImage(c,0,0,o.width,o.height);return o.toDataURL('image/png')}};
+/* ---------- avvio ---------- */
+async function avvia(){
+  app.innerHTML='<div class="login"><div class="brand">Tendenze Tattoo</div><p class="mute" style="text-align:center">Caricamento…</p></div>';
+  try{[B,VER]=await Promise.all([call('avvio',token),call('versione').catch(()=>null)])}catch(e){if(token)toast(e.message);return}
+  day=B.oggi;view='agenda';cqText='';close();
+  artSel=B.me.gestore?'all':B.me.id;
+  shell();render();
 }
-const padHtml=(id,label)=>`<label>${esc(label)}</label><div class="pad" id="${id}"><canvas></canvas><span class="ph">✍︎ ${esc(t('firma'))}</span></div><div class="padbar"><span></span><button type="button" class="btn light">${esc(t('canc'))}</button></div>`;
+function shell(){
+  app.innerHTML=`<header class="top"><span class="brand">Tendenze Tattoo</span><span class="role" title="${esc(B.me.ruolo)}">${esc(B.me.nome)}</span>
+  <span class="sp"></span>${B.me.gestore?'<button class="ib" id="gift" aria-label="Nuovo buono regalo">🎁</button>':''}<button class="ib" data-refresh="1" aria-label="Aggiorna">↻</button><button class="ib" id="menu" aria-label="Altro">☰</button>${B.me.ruolo==='Proprietario'?'<button class="ib" id="gear" aria-label="Staff">⚙︎</button>':''}<button class="ib" id="out" aria-label="Esci">⏻</button></header>
+  <main id="main"></main>
+  <nav class="nav" style="grid-template-columns:repeat(4,1fr)"><button data-v="agenda"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Agenda</button><button data-v="caparre"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M15 9.6a3.2 3.2 0 1 0 0 4.8M8.5 11h5M8.5 13h5"/></svg>Caparre</button><button data-v="contatti"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg>${B.me.gestore?'Da contattare':'Da richiamare'}</button><button data-v="clienti"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg>Clienti</button></nav>`;
+  $('#out').onclick=async()=>{try{await call('esci',token)}catch(e){}store.del('tt_token');token=null;login()};
+  if($('#gear'))$('#gear').onclick=oStaff;
+  $('#menu').onclick=oMenu;
+  if($('#gift'))$('#gift').onclick=()=>oNewBuono(true);
+}
+const act=()=>B.artisti.filter(a=>a.attivo);
+const artName=id=>(B.artisti.find(a=>a.id===id)||{}).nome||'?';
+const PAL=['#ef8fa8','#8fc3ef','#f0d48a','#8fe3c0','#c5a3ff','#ffb27a','#7fd6e0','#e3e38f','#ff9a9a','#a8e08f'];
+const artC=id=>{const i=B.artisti.findIndex(a=>a.id===id);return i<0?'#d9b45f':PAL[i%PAL.length]};
+const acS=id=>`style="--ac:${artC(id)}"`;
+const FEST={'01-01':'Capodanno','01-06':'Epifania','04-25':'Liberazione','05-01':'Festa del lavoro','06-02':'Festa della Repubblica','06-24':'San Giovanni, patrono','08-15':'Ferragosto','10-04':'San Francesco','11-01':'Ognissanti','12-08':'Immacolata','12-25':'Natale','12-26':'Santo Stefano'};
+const isoD=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+const pasqua=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return new Date(y,mo-1,da,12)};
+const festa=s=>{const md=s.slice(5);if(FEST[md])return FEST[md];const p=pasqua(+s.slice(0,4)),q=new Date(p);q.setDate(p.getDate()+1);
+  if(s===isoD(p))return 'Pasqua';if(s===isoD(q))return 'Pasquetta';if(B.imp.festivi.includes(md))return 'Festivo';if(parse(s).getDay()===0)return 'Domenica';return ''};
+function times(sel){let o='';for(let m=7*60;m<=23*60;m+=15)o+=`<option ${toT(m)===sel?'selected':''}>${toT(m)}</option>`;return o}
+const waNum=c=>String(c.pref||'39').replace(/\D/g,'')+String(c.tel||'').replace(/\D/g,'');
+const parsePT=t=>String(t||'').split(', ').filter(Boolean).map(x=>{const m=x.match(/^(.+?) ×(\d+)$/);return m?{nome:m[1],n:+m[2]}:{nome:x,n:1}});
+const pierPick=(el,init)=>{const v=init.map(x=>({...x}));const draw=()=>{el.innerHTML=`<div class="pcs">${v.map((x,i)=>`<span class="pc">${esc(x.nome)}<button type="button" data-pm="${i}" aria-label="Togli uno">−</button><b>${x.n}</b><button type="button" data-pp="${i}" aria-label="Aggiungi uno">+</button></span>`).join('')||'<span class="mute">Nessun piercing scelto</span>'}</div><select class="padd" aria-label="Aggiungi piercing"><option value="">+ Aggiungi piercing…</option>${B.pt.map(p=>`<option>${p}</option>`).join('')}</select>`;
+  el.querySelector('.padd').onchange=e=>{const n=e.target.value;if(!n)return;const f=v.find(x=>x.nome===n);f?f.n++:v.push({nome:n,n:1});draw()};
+  el.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{const i=+b.dataset.pm;if(--v[i].n<1)v.splice(i,1);draw()});
+  el.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{v[+b.dataset.pp].n++;draw()})};draw();return ()=>v.flatMap(x=>Array(x.n).fill(x.nome))};
+/* WhatsApp: sul telefono apre l'app; sul computer l'app WhatsApp Desktop (se scelta in ☰) oppure il sito di WhatsApp */
+const TELEFONO=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const waModo=()=>TELEFONO?'telefono':(store.get('tt_wa')==='app'?'app':'web');
+const wa=(c,msg,label)=>{const n=esc(waNum(c)),t=encodeURIComponent(msg);
+  return waModo()==='app'?`<a class="btn wa" href="whatsapp://send?phone=${n}&text=${t}">${label}</a>`
+    :`<a class="btn wa" href="https://wa.me/${n}?text=${t}" target="_blank" rel="noopener">${label}</a>`};
+function capS(a){if(a.cap===0)return{k:'grey',t:'Caparra 0'};if(a.ver)return{k:'ok',t:`Caparra ${a.cap}€ ✓`};const g=a.bk?diff(a.bk,B.oggi):0;return{k:g>=B.imp.giorniRossa?'red':'orange',t:`Caparra ${a.cap}€ · ${g}g`,g}}
+function pills(a){if(a.stato==='annullato')return '<span class="p grey">Annullato</span>';if(a.stato==='no-show')return '<span class="p red">No-show</span>';const c=capS(a),o=[[c.k,c.t]];const k=a.cons;
+  if(a.stato==='prenotato'||(a.stato==='completato'&&k&&k.stato!=='in attesa')){if(!k||k.stato==='in attesa')o.push(['grey','Consenso da firmare']);else if(k.salute&&!k.letto)o.push(['red','⚠︎ Salute: da leggere']);else o.push(['ok',k.salute?'Consenso ✓ · salute letta':'Consenso ✓'])}if(a.cli&&!a.cli.lib)o.push(['out','NO social']);if(a.cli&&a.cli.inc&&a.stato==='prenotato')o.push(['orange','Dati da completare']);if(a.cli&&a.cli.ns&&a.stato==='prenotato')o.push(['red',`${a.cli.ns} no-show in passato`]);if(a.rio&&a.stato==='prenotato')o.push(['orange','🏖 Da riorganizzare']);if(a.sp>=3)o.push(['orange',`${a.sp} spostamenti`]);if(a.gruppo)o.push(['blue',a.gruppo.sei?`Gruppo · ${a.gruppo.membri.length} persone`:`Gruppo di ${a.gruppo.ref}`]);return o.map(([k,t])=>`<span class="p ${k}">${esc(t)}</span>`).join('')}
+const msgConf=(a)=>{const acc=a.cli.prov&&a.gruppo,n=(acc?a.gruppo.ref:a.cli.nome).split(' ')[0],di=acc?(a.cli.lang==='en'?`${a.cli.nome}'s`:`di ${a.cli.nome}`):'';return a.cli.lang==='en'?`Hi ${n}! ${acc?di:'Your'} appointment at Tendenze Tattoo is confirmed for ${itDate(a.data)} at ${a.ora} with ${a.artistaNome}.`:`Ciao ${n}! Confermiamo ${acc?'l\'appuntamento '+di:'il tuo appuntamento'} da Tendenze Tattoo ${lungo(a.data).toLowerCase()} alle ${a.ora} con ${a.artistaNome}.`};
+const msgProm=(a)=>{const acc=a.cli.prov&&a.gruppo,n=(acc?a.gruppo.ref:a.cli.nome).split(' ')[0];if(acc)return `Ciao ${n}! Ti ricordiamo l'appuntamento di ${a.cli.nome} da Tendenze Tattoo ${lungo(a.data).toLowerCase()} alle ${a.ora} con ${a.artistaNome}. Deve portare un documento d'identità: firmerà il suo consenso in studio. A presto!`;return a.cli.lang==='en'?`Hi ${n}! Just a reminder of your appointment at Tendenze Tattoo on ${itDate(a.data)} at ${a.ora} with ${a.artistaNome}. Please bring an ID document. If you need to reschedule, reply to this message. See you soon!`:`Ciao ${n}! Ti ricordiamo il tuo appuntamento da Tendenze Tattoo ${lungo(a.data).toLowerCase()} alle ${a.ora} con ${a.artistaNome}. Porta un documento d'identità. Se hai bisogno di spostarlo rispondi a questo messaggio. A presto!`};
+const msgCap=(a)=>{const n=a.cli.nome.split(' ')[0];return a.cli.lang==='en'?`Hi ${n}! Kind reminder about the ${a.cap}€ deposit for your appointment on ${itDate(a.data)} at ${a.ora}. Thank you! Tendenze Tattoo`:`Ciao ${n}! Ti ricordiamo la caparra di ${a.cap}€ per l'appuntamento del ${corto(a.data)} alle ${a.ora}. Grazie! Tendenze Tattoo`};
 
-function modulo(){
-  const r=D.rec,T=D.testi[lang],P=r.tipo==='Piercing',M=r.minore;
-  document.documentElement.lang=lang;
-  const docFields=(p)=>`<div class="row2"><div><label for="${p}dt">${esc(t('docTipo'))}</label><select id="${p}dt"><option value=""></option>${t('tipi').map(x=>`<option>${esc(x)}</option>`).join('')}</select></div><div><label for="${p}dn">${esc(t('docNum'))}</label><input id="${p}dn" autocomplete="off" autocapitalize="characters"></div></div><label for="${p}ds">${esc(t('docScad'))}</label><input id="${p}ds" type="date">`;
-  $('#app').innerHTML=`<h1>Tendenze Tattoo</h1><p class="mute">${esc(t('intro'))}</p>
-  <h2>${esc(M?t('aMin'):t('a'))}</h2>
-  ${M?`<div class="alert blue">${esc(t('minAlert'))}</div>`:''}
-  <div class="card"><div class="kv"><span class="mute">${esc(t('nome'))}</span><b>${esc(r.nome+' '+r.cognome)}</b>${r.cf?`<span class="mute">${esc(t('cf'))}</span><b>${esc(r.cf)}</b>`:''}<span class="mute">${esc(t('nascita'))}</span><b>${itDate(r.nascita)}</b><span class="mute">${esc(t('tel'))}</span><b>${esc(r.tel)}</b><span class="mute">${esc(t('mail'))}</span><b>${esc(r.mail)}</b></div><p class="mute" style="margin-top:8px">${esc(t('pre'))}</p></div>
-  <label for="luogo">${esc(t('luogo'))}${M?' ('+esc(r.nome)+')':''}</label><input id="luogo" autocomplete="off">
-  <label for="res">${esc(t('res'))}${M?' ('+esc(r.nome)+')':''}</label><input id="res" autocomplete="street-address">
-  ${M?`<label for="gn">${esc(t('gNome'))}</label><input id="gn" autocomplete="name">
-   <label for="gt">${esc(t('gTit'))}</label><select id="gt"><option value=""></option><option value="genitore">${esc(t('gGen'))}</option><option value="tutore">${esc(t('gTut'))}</option></select>
-   <label for="gcf">${esc(t('gCf'))}</label><input id="gcf" maxlength="16" autocapitalize="characters" autocomplete="off">
-   <label for="gtel">${esc(t('gTel'))}</label><input id="gtel" inputmode="tel" autocomplete="tel">
-   <label style="margin-top:14px"><b>${esc(t('gDoc'))}</b></label>${docFields('g')}`
-  :`<label style="margin-top:14px"><b>${esc(t('doc'))}</b></label>${docFields('')}`}
-  <h2>${esc(t('b'))}</h2>
-  <div class="card"><div class="kv"><span class="mute">${esc(t('data'))}</span><b>${itDate(r.data)}</b><span class="mute">${esc(t('lav'))}</span><b>${esc(r.desc)}</b><span class="mute">${esc(P?t('pt'):t('zona'))}</span><b>${esc(r.zona)}</b></div></div>
-  <label for="op">${esc(t('op'))}</label><select id="op">${D.operatori.map(o=>`<option ${o===r.operatore?'selected':''}>${esc(o)}</option>`).join('')}</select>
-  ${P?`<label for="lato">${esc(t('lato'))}</label><input id="lato" placeholder="${esc(t('latoPh'))}">`:''}
-  <h2>${esc(t('c'))}</h2><p class="mute">${esc(t('cNote'))}</p>
-  ${D.domande.map((q,i)=>`<div class="q" id="q${i}"><div>${i+1}. ${esc(q[lang==='en'?1:0])}</div><div class="yn"><label><input type="radio" name="r${i}" value="SI"> ${esc(t('si'))}</label><label><input type="radio" name="r${i}" value="NO"> ${esc(t('no'))}</label></div><div class="det" hidden><label for="n${i}">${esc(t('det'))}</label><input id="n${i}"></div></div>`).join('')}
-  <label for="altro">${esc(t('altro'))}</label><textarea id="altro" rows="2"></textarea>
-  <h2>${esc(t('d'))}</h2><p class="txt">${esc(P?T.rischiPiercing:T.rischiTattoo)}</p><p class="txt">${esc(T.comprensione)}</p>
-  <h2>${esc(t('e'))}</h2><p class="txt">${esc(T.dichiarazioni)}</p>
-  ${M?`<p class="txt">${esc(T.minore)}</p><label class="chk"><input type="checkbox" id="okM"> <span>${esc(t('okM'))}</span></label>`:''}
-  <label class="chk"><input type="checkbox" id="okT"> <span><b>${esc(t('okT'))}</b></span></label>
-  <label class="chk"><input type="checkbox" id="okI"> <span>${esc(t('okI'))}</span></label>
-  <h2>${esc(t('priv'))}</h2>
-  <details><summary>${esc(t('leggi'))}</summary>${T.privacy.map((x,i)=>`<p class="txt">${i?esc(x):'<b>'+esc(x)+'</b>'}</p>`).join('')}</details>
-  <label class="chk"><input type="checkbox" id="okP"> <span><b>${esc(T.consensoPrivacy)}</b></span></label>
-  ${padHtml('pad1',M?t('firmaMin'):t('firma'))}
-  ${M?`<label for="g2">${esc(t('g2'))}</label><input id="g2">${padHtml('pad2',t('firma2'))}`:''}
-  <h2>${esc(t('lib'))}</h2>
-  <details><summary>${esc(T.liberatoria[0])}</summary>${T.liberatoria.slice(1).map(x=>`<p class="txt">${esc(x)}</p>`).join('')}</details>
-  <div class="q" id="qlib"><div><b>${esc(t('libQ'))}</b></div><div class="yn"><label><input type="radio" name="lib" value="SI"> ${esc(t('libSi'))}</label><label><input type="radio" name="lib" value="NO"> ${esc(t('libNo'))}</label></div>
-   <div id="libsi" hidden>${padHtml('pad3',t('firmaLib'))}</div></div>
-  <div class="errbox" id="errbox"></div>
-  <button class="btn" id="invia">${esc(t('invia'))}</button>`;
-  const p1=pad('pad1'),p2=M?pad('pad2'):null;let p3=null;
-  document.querySelectorAll('.yn input').forEach(inp=>inp.onchange=()=>{
-    const q=inp.closest('.q');q.classList.remove('err');q.querySelectorAll('.yn label').forEach(l=>l.className='');inp.parentElement.className=inp.value==='SI'?'on-si':'on-no';
-    if(q.id==='qlib'){$('#libsi').hidden=inp.value!=='SI';if(inp.value==='SI'&&!p3)p3=pad('pad3');return}
-    q.querySelector('.det').hidden=inp.value!=='SI';if(inp.value==='SI')q.querySelector('.det input').focus()});
-  $('#invia').onclick=()=>invia(p1,p2,()=>p3);
+/* ---------- aggiornamento automatico: controlla ogni 20 secondi se qualcuno ha salvato qualcosa ---------- */
+let VER=null,SILENTE=false,PENDENTE=false,AGG=false;
+const VISTE_AUTO={agenda:()=>rAgenda(),caparre:()=>rCaparre(),contatti:()=>rContatti()};
+async function aggiornaVista(){
+  if(AGG||!token||!VISTE_AUTO[view])return;
+  AGG=true;const y=window.scrollY;SILENTE=true;
+  try{await VISTE_AUTO[view]()}catch(e){}finally{SILENTE=false;AGG=false;window.scrollTo(0,y)}
+}
+async function controllaNovita(forza){
+  if(!token||!B||document.hidden||AGG)return;
+  let v;try{v=await call('versione')}catch(e){return}
+  const cambiato=VER!==null&&v!==VER;VER=v;
+  if(!cambiato&&!forza)return;
+  if(sheet.classList.contains('on')){PENDENTE=true;return} // non disturbare chi sta compilando: aggiorna alla chiusura
+  aggiornaVista();
+}
+setInterval(()=>controllaNovita(false),20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)controllaNovita(true)});
+
+function render(){
+  document.querySelectorAll('.nav button').forEach(b=>b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  ({agenda:rAgenda,caparre:rCaparre,clienti:rClienti,contatti:rContatti})[view]();
 }
 
-function invia(p1,p2,p3f){
-  const v=id=>{const e=$('#'+id);return e?e.value.trim():''};const M=D.rec.minore,errs=[];
-  const risposte=D.domande.map((q,i)=>{const c=document.querySelector(`input[name=r${i}]:checked`);return{v:c?c.value:'',n:v('n'+i)}});
-  risposte.forEach((r,i)=>{if(!r.v||(r.v==='SI'&&r.n.length<2))$('#q'+i).classList.add('err')});
-  if(risposte.some(r=>!r.v))errs.push(t('manca'));else if(risposte.some(r=>r.v==='SI'&&r.n.length<2))errs.push(t('dett'));
-  if(!p1.ok())errs.push(t('vuota'));
-  const libC=document.querySelector('input[name=lib]:checked'),p3=p3f();
-  const p={lang,operatore:v('op'),luogo:v('luogo'),residenza:v('res'),lato:v('lato'),risposte,altro:v('altro'),
-    okTrattamento:$('#okT').checked,okIstruzioni:$('#okI').checked,okPrivacy:$('#okP').checked,okMinore:M?$('#okM').checked:true,
-    firma:p1.ok()?p1.png():'',lib:libC?libC.value:'',firmaLib:p3&&p3.ok()?p3.png():''};
-  if(M){Object.assign(p,{gNome:v('gn'),gTitolo:v('gt'),gCf:v('gcf'),gTel:v('gtel'),gDocTipo:v('gdt'),gDocNumero:v('gdn'),gDocScad:v('gds'),g2Nome:v('g2'),firma2:p2&&p2.ok()?p2.png():''})}
-  else Object.assign(p,{docTipo:v('dt'),docNumero:v('dn'),docScad:v('ds')});
-  const box=$('#errbox');
-  if(errs.length){box.style.display='block';box.textContent=t('err')+' '+errs.join(' ');const f=document.querySelector('.q.err');(f||$('#pad1')).scrollIntoView({behavior:'smooth',block:'center'});return}
-  const b=$('#invia');b.disabled=true;b.textContent=t('invio');box.style.display='none';
-  api('firmaConsenso',[TOK,p],r=>{window.scrollTo(0,0);$('#app').innerHTML=`<div class="center"><h1>${esc(t('fatto'))}</h1><p>${esc(t('fattoT'))}</p>${r.salute?`<div class="alert blue">${esc(t('fattoS'))}</div>`:''}</div>`},
-   e=>{const m=e.message;if(m==='LINK_SCADUTO'||m==='LINK_NON_VALIDO'){fail(m);return}box.style.display='block';box.textContent=m;b.disabled=false;b.textContent=t('invia')});
+/* ---------- agenda ---------- */
+async function rAgenda(){
+  const m=$('#main');const m0=day.slice(0,8)+'01',nG=new Date(+day.slice(0,4),+day.slice(5,7),0).getDate();const span=[...Array(nG)].map((_,i)=>add(m0,i));
+  if(!SILENTE)m.innerHTML='<p class="mute">Caricamento agenda…</p>';
+  try{[cache,FER]=await Promise.all([call('agenda',token,span[0],span[span.length-1]),call('elencoFerie',token,span[0],span[span.length-1]).catch(()=>[])])}catch(e){m.innerHTML=`<p class="err">${esc(e.message)}</p>`;return}
+  const live=a=>a.stato!=='no-show'&&a.stato!=='annullato';
+  const pz=a=>isPierc(a.artista);
+  const cnt=id=>cache.filter(a=>live(a)&&(id==='all'?!pz(a):a.artista===id)).length;
+  const chips=B.me.gestore?`<div class="chips">${[{id:'all',nome:'Tutti'},...act()].map(x=>`<button data-art="${x.id}" ${x.id==="all"?"":acS(x.id)} aria-pressed="${artSel===x.id}">${esc(x.nome)} <span class="cn">${cnt(x.id)}</span></button>`).join('')}</div>`:'';
+  const MESI=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+  const nav=`<div class="dnav"><button class="btn" data-mese="-1" aria-label="Mese precedente">‹</button><span class="lbl">${MESI[+day.slice(5,7)-1]} ${day.slice(0,4)}</span><button class="btn" data-mese="0">Oggi</button><button class="btn" data-mese="1" aria-label="Mese successivo">›</button></div>`;
+  const row=a=>`<button class="rw ${a.stato==='completato'?'done':''} ${a.stato==='no-show'||a.stato==='annullato'?'ns':''}" ${acS(a.artista)} data-a="${a.id}"><span class="h">${a.ora}</span><span><span class="nm">${esc(a.cli?a.cli.nome:'?')}</span><br><span class="wk">${a.cli?'+'+esc(a.cli.pref)+' '+esc(a.cli.tel):''}</span></span><span class="pr">${a.stato==='completato'&&a.tot!=null?a.tot+'€':''}</span><span class="wk ln"><b class="ds">${esc(a.desc)}</b> · ${a.tipo==='Piercing'?'Piercing '+esc(a.zona):'Tattoo · '+esc(a.zona||'—')} · ${a.dur} min</span><div class="pills">${pills(a)}</div></button>`;
+  let h='';
+  for(const d of span){
+    const l=cache.filter(a=>a.data===d&&(artSel==='all'||a.artista===artSel)).sort((x,y)=>x.ora.localeCompare(y.ora));
+    const lv=artSel==='all'?l.filter(a=>!pz(a)):l;
+    const fe=festa(d),fd=FER.filter(f=>f.data===d),fa=artSel!=='all'&&fd.find(f=>f.art===artSel);h+=`<div class="day ${d===B.oggi?'today':''} ${fe||(fa&&fa.parte==='giorno')?'off':''} ${fa&&fa.parte!=='giorno'?'half':''}" data-d="${d}"><div class="dh"><span>${lungo(d)}${d===B.oggi?' · oggi':''}${fe&&fe!=='Domenica'?' · '+fe:''}${fa?' · 🏖 '+PARTE[fa.parte]:''}</span><span class="mute">${lv.filter(live).length} appunt.${(p=>p?` · ${p}€ pagati`:'')(l.filter(a=>a.stato==='completato'&&a.tot!=null).reduce((s,a)=>s+Number(a.tot),0))}</span></div>`;
+    if(artSel==='all'){const free=[];
+      const fn=fd.filter(f=>act().some(x=>x.id===f.art&&x.tipo!=='Piercing'));if(fn.length)h+=`<div class="free fer">🏖 In ferie: ${fn.map(f=>esc(f.nome)+(f.parte==='giorno'?'':' ('+(f.parte==='mattina'?'mattina':'pomeriggio')+')')).join(', ')}</div>`;
+      for(const ar of act()){if(ar.tipo==='Piercing')continue;const la=l.filter(a=>a.artista===ar.id);if(!la.length){if(!fn.some(f=>f.art===ar.id&&f.parte==='giorno'))free.push(ar.nome);continue}
+        h+=`<div class="ah" ${acS(ar.id)}><span>${esc(ar.nome)}</span><span class="mute">${la.filter(live).length} appunt.</span></div>`+la.map(row).join('')}
+      for(const ar of act().filter(x=>x.tipo==='Piercing')){const n=l.filter(a=>a.artista===ar.id&&live(a)).length;if(n)h+=`<button class="pierow" ${acS(ar.id)} data-art="${ar.id}" data-giorno="${d}"><span>💎 Piercing · ${esc(ar.nome)}</span><b>${n} appunt. ›</b></button>`}
+      if(free.length)h+=`<div class="free">Liberi: ${free.map(esc).join(', ')}</div>`;
+    }else h+=l.length?l.map(row).join(''):fa&&fa.parte==='giorno'?'<div class="free fer">🏖 In ferie</div>':'<div class="free">Libero</div>';
+    const puoFerie=artSel!=='all'&&d>=B.oggi&&(B.me.gestore||artSel===B.me.id);
+    h+=puoFerie?`<div class="addrow"><button class="add" data-add="${d}">+ Aggiungi appuntamento</button>${fa?`<button class="add fbtn on" data-fertogli="${esc(fa.id)}">🏖 Togli ferie</button>`:`<button class="add fbtn" data-fgiorno="${d}">🏖 Ferie</button>`}</div></div>`:`<button class="add" data-add="${d}">+ Aggiungi appuntamento</button></div>`;
+  }
+  const gg=B.anagDal?diff(B.oggi,B.anagDal):-1;
+  m.innerHTML=(gg>0&&gg<=7?`<div class="alert orange"><b>Dal ${itDate(B.anagDal)} email e codice fiscale diventano obbligatori</b>Per i clienti nuovi. Completate anche quelli segnati "Dati da completare".</div>`:'')+(B.me.gestore?'<div id="buoniwa"></div>':'')+'<div class="stick"><div id="dachiudere"></div>'+(B.me.gestore?'<div id="rior"></div>':'')+(B.me.gestore?chips:'')+nav.replace('<button class="btn" data-mese="0">',(isPierc(artSel)?'<span id="pbuoni"></span>':'')+'<button class="btn" data-mese="0">')+'</div>'+h+nav;
+  altezze();
+  bannerChiudere();if(B.me.gestore){bannerBuoniWa();bannerRior()}if(isPierc(artSel))caricaPBuoni();
+  if(VAIOGGI){VAIOGGI=false;const t=document.querySelector('.day.today');if(t)t.scrollIntoView({block:'start'})}
+  if(VAIG){const t=document.querySelector('.day[data-d="'+VAIG+'"]');VAIG=null;if(t)t.scrollIntoView({block:'start'})}
+}
+let VAIG=null,FER=[];
+const PARTE={giorno:'Ferie',mattina:'Ferie mattina',pomeriggio:'Ferie pomeriggio'};
+function altezze(){const t=document.querySelector('.top'),k=document.querySelector('.stick'),R=document.documentElement.style;if(t)R.setProperty('--toph',t.offsetHeight+'px');if(k)R.setProperty('--stickh',k.offsetHeight+'px')}
+window.addEventListener('resize',altezze);
+/* buoni senza mail di chi li riceve: WhatsApp con il messaggio pronto */
+const msgBuonoWa=x=>{const n=String(x.ben.nome||'').split(' ')[0],cosa=x.tipoBuono==='Piercing'?'un buono regalo piercing':'un buono regalo';
+  return x.tipo==='consegna'?`Ciao ${n}! 🎁 ${x.acq} ti ha regalato ${cosa} Tendenze Tattoo da ${EUR(x.importo)}.\nCodice: ${x.codice}\nValido fino al ${itDate(x.scadenza)}.\nIl buono è personale e va usato in un'unica soluzione: fissato l'appuntamento diventa la caparra.\nPer prenotare rispondi a questo messaggio. A presto!`
+   :`Ciao ${n}! Ti ricordiamo che ${cosa} da ${EUR(x.importo)} che ti ha fatto ${x.acq} scade il ${itDate(x.scadenza)} (codice ${x.codice}). Rispondi a questo messaggio per fissare l'appuntamento prima di quella data. Tendenze Tattoo`};
+async function bannerBuoniWa(){let l;try{l=await call('buoniWhatsApp',token)}catch(e){return}const box=$('#buoniwa');if(!box)return;
+  if(!l.length){box.innerHTML='';return}
+  box.innerHTML=`<div class="alert" style="background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.35)"><b>🎁 ${l.length} ${l.length===1?'buono da mandare':'buoni da mandare'} su WhatsApp</b><span class="mute">Chi lo riceve non ha la mail: manda il messaggio pronto, poi premi Fatto.</span>
+   ${l.map(x=>`<div class="sgi"><div class="t"><strong>${esc(x.ben.nome)}</strong><span class="p ${x.tipo==='consegna'?'ok':'orange'}">${x.tipo==='consegna'?'consegna':'scade il '+esc(itDate(x.scadenza))}</span></div><div class="mute">${EUR(x.importo)} · ${x.tipoBuono==='Piercing'?'piercing · ':''}regalo di ${esc(x.acq)}${x.tipo==='consegna'&&x.dal<B.oggi?' · <b style="color:var(--red)">doveva partire il '+esc(itDate(x.dal))+'</b>':''}</div>
+   <div class="acts">${x.ben.tel?wa(x.ben,msgBuonoWa(x),'WhatsApp'):'<span class="err">Manca il cellulare</span>'}<button class="btn" data-bwa="${x.id}" data-bwat="${x.tipo}">✓ Fatto</button></div></div>`).join('')}</div>`}
+const isPierc=id=>{const a=B&&B.artisti.find(x=>x.id===id);return !!a&&a.tipo==='Piercing'};
+/* buoni piercing: riquadro nell'agenda della piercer e spunta dell'incasso */
+function incassoHtml(x){if(x.tipo!=='Piercing'||x.stato==='annullato')return '';const u=x.storico.length?x.storico[x.storico.length-1]:null;
+  return `<div class="inc ${x.incassato?'ok':''}">${x.incassato?'✓ Incassato dalla piercer'+(u?' · segnato da '+esc(u.chi.replace(/ \(.*\)$/,''))+' il '+esc(quandoIt(u.q)):''):'Importo non ancora incassato dalla piercer'}${x.tolto?' <span class="p orange">⚠︎ spunta tolta in passato</span>':''}</div>
+  <div class="acts">${x.incassato?`<button class="btn" data-binc="${x.id}" data-binv="0">Togli spunta</button>`:`<button class="btn gold" data-binc="${x.id}" data-binv="1">✓ Segna incassato</button>`}</div>`}
+function storicoHtml(x){return x.storico&&x.storico.length?`<div class="mute" style="margin-top:6px"><b>Storico incasso</b>${x.storico.map(s=>`<div>${esc(quandoIt(s.q))} · ${esc(s.chi)} · ${s.az==='segnato'?'segnato incassato':'spunta tolta: '+esc(s.motivo)}</div>`).join('')}</div>`:''}
+let PBL=[];
+async function caricaPBuoni(){if(!$('#pbuoni'))return;let l;try{l=await call('buoniPiercer',token)}catch(e){$('#pbuoni')&&($('#pbuoni').innerHTML='');return}
+  PBL=l;const bx=$('#pbuoni');if(bx){const att=l.filter(x=>x.stato==='attivo'),daInc=l.filter(x=>!x.incassato);
+    bx.innerHTML=`<button class="pbt ${daInc.length?'da':''}" data-pbuoni="1" aria-label="Buoni piercing">🎁<span class="lg"> Buoni</span> ${daInc.length?daInc.length+'<span class="lg"> da incassare</span>':att.length+'<span class="lg"> · '+EUR(att.reduce((s,x)=>s+x.importo,0))+'</span>'}</button>`;altezze()}
+  if($('#pblist'))oPBuoni()}
+function oPBuoni(){const l=PBL,att=l.filter(x=>x.stato==='attivo'),altri=l.filter(x=>x.stato!=='attivo'),daInc=l.filter(x=>!x.incassato);
+  const riga=x=>`<div class="sgi"><div class="t"><strong>${esc(x.ben.nome)}</strong><span class="p ${x.stato==='attivo'?(x.giorni<=30?'orange':'ok'):(STB[x.stato]||['grey'])[0]}">${x.stato==='attivo'?(x.giorni<=30?'scade tra '+x.giorni+' gg':'attivo'):esc(x.stato)}</span></div><div class="mute">${EUR(x.importo)} · regalo di ${esc(x.acq.nome)} · scade il ${esc(itDate(x.scadenza))} · ${esc(x.codice)}</div>${incassoHtml(x)}<details><summary class="mute">Storico</summary>${storicoHtml(x)||'<div class="mute">Nessuna operazione di incasso.</div>'}</details></div>`;
+  const sc=$('#pblist')?sheet.scrollTop:0;
+  open(`<div class="shead"><h3>🎁 Buoni piercing</h3><button class="ib" data-close aria-label="Chiudi">✕</button></div><div id="pblist"><p class="mute">${att.length} attivi · ${EUR(att.reduce((s,x)=>s+x.importo,0))}${daInc.length?` · <span style="color:var(--red)">${daInc.length} da incassare</span>`:''}</p>${att.map(riga).join('')||'<div class="empty">Nessun buono attivo.</div>'}${altri.length?`<details style="margin-top:8px"><summary class="mute">Usati e scaduti (${altri.length})</summary>${altri.map(riga).join('')}</details>`:''}</div>`);
+  if(sc)sheet.scrollTop=sc}
+let RIOR=[];
+async function bannerRior(){try{RIOR=await call('daRiorganizzare',token)}catch(e){return}const box=$('#rior');if(!box)return;
+  box.innerHTML=RIOR.length?`<button class="alert orange uno" data-rior="1"><b>🏖 ${RIOR.length} da riorganizzare</b><span class="mute">tocca ›</span></button>`:'';altezze()}
+function oRior(){open(`<div class="shead"><h3>Da riorganizzare (ferie)</h3><button class="ib" data-close aria-label="Chiudi">✕</button></div>
+  <p class="mute">Il tatuatore ha scritto cosa ha concordato. Sposta o annulla l'appuntamento: sparisce da qui da solo. Il promemoria 48 ore è sospeso.</p>
+  ${RIOR.map(x=>`<div class="card"><div class="t"><strong>${esc(x.cliente)}</strong><span class="mute">${esc(itDate(x.data))} · ${esc(x.ora)} · ${esc(x.artista)}</span></div><div class="mute">${esc(x.desc)}</div><p style="margin:6px 0">${esc(x.nota)}</p>
+   <div class="acts"><button class="btn gold" data-goapp="${esc(x.id)}" data-day="${esc(x.data)}">Apri e sposta</button><button class="btn" data-rioend="${esc(x.id)}">Resta com'è</button></div></div>`).join('')||'<div class="empty">Tutto sistemato.</div>'}`)}
+
+/* ---------- ferie ---------- */
+async function oFerie(stato){const G=B.me.gestore,arts=act();let l=[];try{l=await busy(call('prossimeFerie',token))}catch(e){toast(e.message);return}
+  const st=stato||{};const nome=id=>(B.artisti.find(x=>x.id===id)||{}).nome||'';
+  open(`<div class="shead"><h3>🏖 Ferie</h3><button class="ib" data-close aria-label="Chiudi">✕</button></div>
+  <div class="card">${G?`<div class="f"><label for="fa">Chi</label><select id="fa">${arts.map(x=>`<option value="${esc(x.id)}" ${x.id===(st.art||(artSel!=='all'?artSel:''))?'selected':''}>${esc(x.nome)}</option>`).join('')}</select></div>`:''}
+   <div class="row2"><div class="f"><label for="fdal">Dal</label><input id="fdal" type="date" min="${B.oggi}" value="${st.dal||''}"></div><div class="f"><label for="fal">Al (se più giorni)</label><input id="fal" type="date" min="${B.oggi}" value="${st.al||''}"></div></div>
+   <div class="f"><label>Quanto <span class="mute">(la mezza giornata si divide alle 14:00)</span></label><div class="acts" style="margin:0">${[['giorno','Tutto il giorno'],['mattina','Mattina'],['pomeriggio','Pomeriggio']].map(([v,t])=>`<label class="btn rad" style="flex:1"><input type="radio" name="fparte" value="${v}" ${(st.parte||'giorno')===v?'checked':''}> ${t}</label>`).join('')}</div></div>
+   <div id="fapp">${st.app?`<div class="alert orange"><b>${st.app.length===1?'In questi giorni c\'è 1 cliente':'In questi giorni ci sono '+st.app.length+' clienti'}</b>${G?'Scrivi cosa è stato concordato, oppure lascia vuoto: li sistemate voi dall\'agenda.':'Per ognuno scrivi cosa hai concordato (es. "spostato a giovedì 20 alle 15", "lo richiamo io", "annulla"). L\'ufficio poi lo sistema.'}</div>
+     ${st.app.map(a=>`<div class="f"><label for="fn_${esc(a.id)}">${esc(itDate(a.data))} · ${esc(a.ora)} · ${esc(a.cliente)}<br><span class="mute">${esc(a.desc)}</span></label><textarea id="fn_${esc(a.id)}" data-fnota="${esc(a.id)}" rows="2"></textarea></div>`).join('')}`:''}</div>
+   <p class="err" id="ferr"></p><button class="btn gold" style="width:100%" id="fsave">${st.app?'Metti le ferie e avvisa l\'ufficio':'Metti le ferie'}</button></div>
+  <div class="sec"><h4>Prossime ferie</h4>${l.length?l.map(f=>`<div class="t"><span>${esc(itDate(f.data))} · ${esc(f.nome)} · ${esc(PARTE[f.parte])}</span><button class="btn" data-fertogli="${esc(f.id)}">Togli</button></div>`).join(''):'<div class="empty">Nessuna ferie in programma.</div>'}</div>`);
+  $('#fdal').onchange=()=>{if(!$('#fal').value||$('#fal').value<$('#fdal').value)$('#fal').value=$('#fdal').value};
+  $('#fsave').onclick=async()=>{const er=t=>$('#ferr').textContent=t;er('');
+    const art=G?$('#fa').value:B.me.id,dal=$('#fdal').value,parte=(document.querySelector('input[name=fparte]:checked')||{}).value,al=parte==='giorno'?($('#fal').value||dal):dal;
+    if(!dal){er('Scegli il giorno.');return}
+    const note={};document.querySelectorAll('[data-fnota]').forEach(t=>note[t.dataset.fnota]=t.value.trim());
+    if(st.app){if(!G&&st.app.some(a=>(note[a.id]||'').length<3)){er('Scrivi cosa hai concordato per ogni cliente.');return}note._visto=true}
+    if(st.app&&(st.art!==art||st.dal!==dal||st.al!==al||st.parte!==parte)){oFerie({art,dal,al,parte});return}
+    $('#fsave').disabled=true;
+    try{const r=await busy(call('impostaFerie',token,art,dal,al,parte,note));close();toast(r.riorganizzare?`Ferie messe: ${r.riorganizzare===1?'1 appuntamento passato':r.riorganizzare+' appuntamenti passati'} all'ufficio`:'Ferie messe');render()}
+    catch(e){if(/^APPUNTAMENTI:/.test(e.message)){oFerie({art,dal,al,parte,app:JSON.parse(e.message.slice(13))});return}er(e.message);$('#fsave').disabled=false}};
+}
+
+let CHIUDERE=[];
+async function bannerChiudere(){
+  try{CHIUDERE=await call('daChiudere',token)}catch(e){return}
+  const box=$('#dachiudere');if(!box)return;
+  if(!CHIUDERE.length){box.innerHTML='';altezze();return}
+  const t=CHIUDERE.filter(x=>x.tipo!=='Piercing').length,p=CHIUDERE.length-t;
+  box.innerHTML=`<button class="alert red uno" data-chiudi="1" title="${t?`${t} tattoo: scrivi il totale pagato. `:''}${p?`${p} piercing da segnare completat${p===1?'o':'i'}.`:''}"><b>⚠︎ ${CHIUDERE.length} ${CHIUDERE.length===1?'lavoro da chiudere':'lavori da chiudere'}</b><span class="mute">tocca ›</span></button>`;altezze();
+}
+function oChiudere(){
+  open(`<div class="shead"><h3>Lavori finiti da chiudere</h3><button class="ib" data-close aria-label="Chiudi">✕</button></div>
+  <p class="mute">Appuntamenti con l'orario passato e ancora "prenotato". Aprili e segna completato${B.me.gestore?' con il totale pagato':''}, oppure no-show.</p>
+  <div class="list">${CHIUDERE.map(x=>`<div class="card"><div class="t"><strong>${esc(x.cliente)}</strong><span class="p ${x.tipo==='Piercing'?'grey':'red'}">${x.tipo}</span></div>
+   <div class="mute">${esc(itDate(x.data))} ${esc(x.ora)} · ${esc(x.artista)} · ${esc(x.desc||'')}${x.tipo!=='Piercing'?` · preventivo ${x.prev}€ · caparra ${x.cap}€ ${x.ver?'versata':'non versata'}`:''}</div>
+   <div class="acts"><button class="btn gold" data-goapp="${esc(x.id)}" data-day="${esc(x.data)}">Apri e chiudi</button></div></div>`).join('')}</div>`);
+}
+
+/* ---------- caparre ---------- */
+/* ---------- da contattare ---------- */
+let contatti=[];
+async function rContatti(){
+  const m=$('#main');if(!SILENTE)m.innerHTML='<p class="mute">Caricamento…</p>';
+  try{contatti=await call('elencoContatti',token)}catch(e){m.innerHTML=`<p class="err">${esc(e.message)}</p>`;return}
+  const g=c=>diff(c.creato,B.oggi),G=B.me.gestore;
+  contatti.sort((x,y)=>(x.richiamare||'9999').localeCompare(y.richiamare||'9999')||x.creato.localeCompare(y.creato));
+  m.innerHTML=`<h2>${G?'Da contattare':'Da richiamare'}</h2><p class="mute">${G?'Chi ha chiesto un lavoro e non ha ancora un appuntamento. In alto chi va richiamato prima.':'I tuoi clienti indecisi sulla data: segna quando richiamarli e fissa l\'appuntamento quando confermano.'}</p><div class="acts" style="margin-bottom:10px"><button class="btn gold" data-lnew="1">+ Nuovo contatto</button></div><div class="list">`+
+  (contatti.length?contatti.map(c=>{const n=g(c);return `<div class="card"><div class="t"><strong>${esc((c.nome+' '+c.cognome).trim())}</strong>${c.richiamare?`<span class="p ${c.richiamare<=B.oggi?'red':'grey'}">${c.richiamare<B.oggi?'richiamare dal ':c.richiamare===B.oggi?'richiamare oggi':'richiamare il '}${c.richiamare===B.oggi?'':esc(itDate(c.richiamare))}</span>`:`<span class="p ${n>=7?'red':n>=3?'orange':'grey'}">${n} giorn${n===1?'o':'i'}</span>`}</div>
+   <div>${esc(c.progetto)}</div>
+   <div class="mute">+${esc(c.pref)} ${esc(c.tel)} · ${c.artistaNome?esc(c.artistaNome):'Tatuatore da decidere'}${c.prev!==''?' · preventivo '+c.prev+'€':''}${c.cap!==''?' · caparra '+c.cap+'€':''}${c.cliente?' · già cliente':''}</div>${c.note?`<div class="mute">${esc(c.note)}</div>`:''}
+   <div class="acts">${wa({pref:c.pref,tel:c.tel},msgLead(c),'WhatsApp')}<button class="btn gold" data-lfix="${c.id}">Fissa appuntamento</button><button class="btn" data-ledit="${c.id}">Modifica</button><button class="btn red" data-llost="${c.id}">Non interessato</button></div></div>`}).join(''):'<div class="empty">Nessuno da contattare.</div>')+'</div>';
+}
+const msgLead=c=>`Ciao ${c.nome}, ti scrivo da Tendenze Tattoo per il tuo progetto: ${c.progetto}.${c.artistaNome?' Lo seguirebbe '+c.artistaNome+'.':''}${c.prev!==''?' Il preventivo è di '+c.prev+'€':''}${c.cap!==''&&c.cap>0?(c.prev!==''?', con una caparra di '+c.cap+'€ per fissare la data.':' Per fissare la data serve una caparra di '+c.cap+'€.'):(c.prev!==''?'.':'')} Quando ti farebbe comodo?`;
+function oContatto(c){
+  c=c||{};let cliId=c.cliente||'',lt;
+  open(`<div class="shead"><h3>${c.id?'Modifica contatto':'Nuovo contatto'}</h3><button class="ib" data-close aria-label="Chiudi">✕</button></div>
+  <div class="rowtel"><div class="f"><label for="lpref">Prefisso</label><input id="lpref" inputmode="tel" value="+${esc(String(c.pref||'39').replace(/^\+/,''))}"></div><div class="f"><label for="ltel">Telefono</label><input id="ltel" inputmode="tel" autocomplete="off" value="${esc(c.tel||'')}"></div></div>
+  <div id="lsug"></div>
+  <div class="row2"><div class="f"><label for="lnome">Nome</label><input id="lnome" autocomplete="off" value="${esc(c.nome||'')}"></div><div class="f"><label for="lcog">Cognome</label><input id="lcog" autocomplete="off" value="${esc(c.cognome||'')}"></div></div>
+  <div class="f"><label for="lprog">Progetto</label><textarea id="lprog" rows="3" placeholder="es. manica giapponese, carpa e onde">${esc(c.progetto||'')}</textarea></div>
+  ${B.me.gestore?'':'<input type="hidden" id="lart" value="'+esc(B.me.id)+'">'}<div class="f" ${B.me.gestore?'':'hidden'}><label for="lart">Tatuatore richiesto</label><select ${B.me.gestore?'id="lart"':''}><option value="">Da decidere</option>${act().map(x=>`<option value="${x.id}" ${x.id===c.artista?'selected':''}>${esc(x.nome)}</option>`).join('')}</select></div>
+  <div class="row2"><div class="f"><label for="lprev">Preventivo €</label><input id="lprev" inputmode="decimal" value="${c.prev!==undefined?esc(c.prev):''}"></div><div class="f"><label for="lcap">Caparra €</label><input id="lcap" inputmode="decimal" value="${c.cap!==undefined?esc(c.cap):''}"></div></div>
+  <div class="f"><label for="lric">Richiamare il <span class="mute">(facoltativo)</span></label><input id="lric" type="date" value="${esc(c.richiamare||'')}"></div>
+  <div class="f"><label for="lnote">Note</label><textarea id="lnote" rows="2" placeholder="es. deve decidere tra sabato 12 e martedì 15">${esc(c.note||'')}</textarea></div>
+  <p class="err" id="lerr"></p><div class="acts"><button class="btn gold" id="lsave">Salva</button></div>`);
+  let forza=false;
+  const look=()=>{clearTimeout(lt);cliId='';forza=false;lt=setTimeout(async()=>{const tel=$('#ltel').value.replace(/\D/g,'');if(tel.length<6){$('#lsug').innerHTML='';return}
+    try{const l=(await call('cercaClienti',token,{tel})).filter(x=>String(x.tel).replace(/\D/g,'').endsWith(tel.slice(-9)));
+      $('#lsug').innerHTML=l.length?`<div class="alert blue" style="margin:0 0 10px"><b>In anagrafica</b>${l.slice(0,3).map(x=>`<div class="t" style="margin-top:6px"><span>${esc(x.nome+' '+x.cognome)} · ${x.tattoo} tattoo · ${x.piercing} piercing</span><button type="button" class="btn" data-use="${x.id}">Usa</button></div>`).join('')}</div>`:'';
+      $('#lsug').querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{const x=l.find(y=>y.id===b.dataset.use);$('#lnome').value=x.nome;$('#lcog').value=x.cognome;cliId=x.id;$('#lsug').innerHTML=`<div class="alert blue" style="margin:0 0 10px"><b>Collegato a ${esc(x.nome+' '+x.cognome)}</b></div>`});
+    }catch(e){}},400)};
+  $('#ltel').oninput=look;if(c.tel&&!c.cliente)look();
+  $('#lsave').onclick=async()=>{const b=$('#lsave');b.disabled=true;$('#lerr').textContent='';
+    const d={id:c.id||'',pref:$('#lpref').value,tel:$('#ltel').value,nome:$('#lnome').value,cognome:$('#lcog').value,cliente:cliId,progetto:$('#lprog').value,artista:$('#lart').value,prev:$('#lprev').value,cap:$('#lcap').value,note:$('#lnote').value,richiamare:$('#lric').value,forza};
+    try{await busy(call('salvaContatto',token,d));close();toast('Contatto salvato');view='contatti';render()}
+    catch(e){let m=e.message;if(m.startsWith('DOPPIONE:')){m=m.slice(9)+' Se è un altro progetto, premi di nuovo Salva.';forza=true}$('#lerr').textContent=m;b.disabled=false}};
+}
+
+async function rCaparre(){
+  const m=$('#main');if(!SILENTE)m.innerHTML='<p class="mute">Caricamento…</p>';
+  let l;try{l=await call('caparreDaIncassare',token)}catch(e){m.innerHTML=`<p class="err">${esc(e.message)}</p>`;return}
+  cache=l;
+  l.sort((x,y)=>(capS(y).k==='red')-(capS(x).k==='red')||(x.data+x.ora).localeCompare(y.data+y.ora));
+  m.innerHTML=`<h2>Caparre da incassare</h2><p class="mute">Prima le rosse (oltre ${B.imp.giorniRossa} giorni), poi l'appuntamento più vicino.</p><div class="list">`+
+  (l.length?l.map(a=>{const s=capS(a);return `<div class="card ac" ${acS(a.artista)}><div class="t"><strong>${esc(a.cli.nome)}</strong><span class="p ${s.k}">${s.g} giorn${s.g===1?'o':'i'}</span></div><div class="mute">${a.cap}€ · ${esc(a.artistaNome)} · ${lungo(a.data)} ${a.ora}</div><div class="acts">${wa(a.cli,msgCap(a),'Sollecito WhatsApp')}<button class="btn" data-pay="${a.id}">Segna versata</button><button class="btn" data-a="${a.id}">Apri</button></div></div>`}).join(''):'<div class="empty">Nessuna caparra in sospeso.</div>')+'</div>';
+}
+
+/* ---------- clienti ---------- */
+let cqT;
+function rClienti(){
+  const m=$('#main');
+  m.innerHTML=`<h2>Clienti</h2>${B.me.gestore?`<div class="acts" style="margin:0 0 10px"><button class="btn gold" data-cnew="1">+ Nuovo cliente</button><button class="btn" data-qranag="1">QR anagrafica</button></div>`:''}<input class="search" id="cq" placeholder="Cerca per nome, telefono${B.me.gestore?', CF, email o nick':''}" value="${esc(cqText)}" aria-label="Cerca cliente"><div class="list" id="cl" style="margin-top:10px"><div class="empty">Scrivi almeno 2 lettere.</div></div>`;
+  const vuota=async()=>{if(!B.me.gestore){$('#cl').innerHTML='<div class="empty">Scrivi almeno 2 lettere.</div>';return}
+    try{const l=await call('daVerificare',token);if($('#cq').value.trim().length>=2)return;
+      $('#cl').innerHTML=l.length?`<h4 style="margin:4px 0 8px">Da verificare (${l.length})</h4>`+l.map(c=>`<button class="card" data-c="${c.id}">${sugCard(c)}</button>`).join(''):'<div class="empty">Scrivi almeno 2 lettere.</div>'}catch(e){}};
+  const run=async()=>{const q=$('#cq').value.trim();cqText=q;if(q.length<2){vuota();return}
+    try{const l=await call('cercaClienti',token,{testo:q});if($('#cq').value.trim()!==q)return;
+      $('#cl').innerHTML=l.length?l.map(c=>`<button class="card" data-c="${c.id}">${sugCard(c)}</button>`).join(''):'<div class="empty">Nessun cliente trovato.</div>'}catch(e){$('#cl').innerHTML=`<p class="err">${esc(e.message)}</p>`}};
+  $('#cq').oninput=()=>{clearTimeout(cqT);cqT=setTimeout(run,350)};
+  if(cqText.length>=2)run();else vuota();
+}
+function sugCard(c){return `<div class="t"><strong>${esc(c.nome+' '+c.cognome)}</strong>${c.daVer?' <span class="p orange">Da verificare</span>':''} <span class="mute">${c.tattoo} tattoo · ${c.piercing} piercing</span></div><div class="mute">${c.nascita?'Nascita '+itDate(c.nascita):'Nascita ?'}${c.nascita?` (${eta(c.nascita,B.oggi)} anni)`:''} · +${esc(String(c.pref).replace(/^\+/,''))} ${esc(c.tel)}${c.mail?'<br>'+esc(c.mail):''}${c.ultimo?`<br>Ultimo: ${esc(c.ultimo.desc)} · ${itDate(c.ultimo.data)}`:''}</div><div class="pills">${c.fam?'<span class="p blue">Familiare collegato</span>':''}${c.lang==='en'?'<span class="p grey">English</span>':''}${!c.lib?'<span class="p out">NO social</span>':''}${c.noShow?`<span class="p orange">${c.noShow} no-show</span>`:''}</div>`}
+async function oClient(id){
+  open('<p class="mute">Caricamento…</p>');
+  let c;try{c=await call('schedaCliente',token,id)}catch(e){open(`<p class="err">${esc(e.message)}</p>`);return}
+  open(`<div class="shead"><h3>${esc(c.nome+' '+c.cognome)}<br><span class="mute">${esc(c.id)}</span></h3><button class="ib" data-close aria-label="Chiudi">✕</button></div>
+  ${c.daVer&&B.me.gestore?`<div class="alert orange"><b>${c.proposta?'Il cliente ha inviato dati nuovi':'Compilata dal cliente: da verificare'}</b>${c.proposta?`Dal QR anagrafica del ${esc(itDate(String(c.proposta.il||'').slice(0,10)))}. Differenze: ${[['nome','Nome'],['cognome','Cognome'],['tel','Telefono'],['mail','Email'],['cf','Codice fiscale']].filter(([k])=>String(c.proposta[k]||'')&&String(c.proposta[k]||'').toLowerCase()!==String(c[k]||'').toLowerCase()).map(([k,l])=>`${l}: <b>${esc(c.proposta[k])}</b> (ora ${esc(c[k]||'—')})`).join(' · ')||'nessuna'}.`:'Controlla il documento d\'identità e conferma.'}${c.promo?` Promozioni: <b>${c.promo==='SI'?'sì':'no'}</b>.`:''}<div class="acts">${c.proposta?`<button class="btn gold" data-applica="${esc(c.id)}">Rivedi e applica</button><button class="btn" data-verif="${esc(c.id)}">Ignora</button>`:`<button class="btn gold" data-verif="${esc(c.id)}">Dati verificati</button>`}</div></div>`:''}
+  ${c.inc?`<div class="alert orange"><b>Dati da completare</b>Mancano: ${[!c.cognome?'cognome':'',!c.tel?'telefono':'',!c.mail?'email':'',!c.nascita?'codice fiscale o data di nascita':''].filter(Boolean).join(', ')}. Senza codice fiscale o data di nascita il consenso non parte.</div>`:''}<div class="pills">${!c.lib?'<span class="p out">NO social: non pubblicare foto</span>':''}${c.noShow?`<span class="p orange">${c.noShow} no-show</span>`:''}</div>
+  <div class="sec"><dl class="kv">${c.cf?`<dt>Codice fiscale</dt><dd>${esc(c.cf)}</dd>`:''}<dt>Nascita</dt><dd>${c.nascita?itDate(c.nascita):'—'}</dd><dt>Telefono</dt><dd>+${esc(c.pref)} ${esc(c.tel)}</dd>${c.mail?`<dt>Email</dt><dd>${esc(c.mail)}</dd>`:''}<dt>Lingua</dt><dd>${c.lang==='en'?'English':'Italiano'}</dd>${c.famNome?`<dt>Familiare di</dt><dd>${esc(c.famNome)}</dd>`:''}<dt>Nick</dt><dd>${esc(c.nick)||'—'}</dd><dt>Fatti</dt><dd>${c.tattoo} tattoo · ${c.piercing} piercing</dd>${c.note?`<dt>Note</dt><dd>${esc(c.note)}</dd>`:''}</dl></div>
+  <div class="sec"><h4>Storico</h4><div class="list">${c.storia.length?c.storia.map(a=>`<div class="card"><div class="t"><strong>${esc(a.desc)}</strong><span class="mute">${itDate(a.data)}</span></div><div class="mute">${a.tipo==='Piercing'?'Piercing '+esc(a.zona):'Tattoo · '+esc(a.zona||'—')} · ${esc(a.artistaNome)} · ${esc(a.stato)}</div></div>`).join(''):'<div class="empty">Nessun appuntamento.</div>'}</div></div>
+  <div class="acts"><button class="btn gold" data-newfor="${esc(c.id)}">Nuovo appuntamento</button>${wa(c,'Ciao '+c.nome+', ','WhatsApp')}${B.me.gestore?`<button class="btn" data-edit="${esc(c.id)}">Modifica dati</button>`:''}${B.me.ruolo==='Proprietario'?`<button class="btn red" data-del="${esc(c.id)}" data-n="${c.storia.length}">Elimina cliente</button>`:''}</div>`);
+  sheet.dataset.cli=JSON.stringify(c);
+}
+
+function oNewCli(){
+  open(`<div class="shead"><h3>Nuovo cliente</h3><button class="ib" data-close aria-label="Chiudi">✕</button></div>
+  <div class="rowtel"><div class="f"><label for="npref2">Prefisso</label><input id="npref2" inputmode="tel" value="+39"></div><div class="f"><label for="ntel2">Telefono</label><input id="ntel2" inputmode="tel" autocomplete="off"></div></div>
+  <div class="row2"><div class="f"><label for="nnome2">Nome</label><input id="nnome2" autocomplete="off"></div><div class="f"><label for="ncog2">Cognome</label><input id="ncog2" autocomplete="off"></div></div>
+  <div class="f"><label for="nmail2">Email${LIBERA()?facolt():' (obbligatoria)'}</label><input id="nmail2" type="email" autocomplete="off"></div>
+  <label class="chk"><input type="checkbox" id="nstr2"> Cliente straniero senza CF</label>
+  <div id="ncfw2" class="f"><label for="ncf2">Codice fiscale <span class="mute">(facoltativo: serve per il consenso)</span></label><input id="ncf2" maxlength="16" style="text-transform:uppercase" autocomplete="off"></div>
+  <div id="nnw2" class="f" hidden><label for="nnasc2">Data di nascita</label><input id="nnasc2" type="date"></div>
+  <div class="row2"><div class="f"><label for="nlang2">Lingua</label><select id="nlang2"><option value="it">Italiano</option><option value="en">English</option></select></div><div class="f"><label for="nnick2">Nick social</label><input id="nnick2" placeholder="@" autocomplete="off"></div></div>
+  <div class="f"><label for="nnote2">Note</label><textarea id="nnote2" rows="2"></textarea></div>
+  <p class="err" id="nerr2"></p><div class="acts"><button class="btn gold" id="nsave2">Salva cliente</button></div>`);
+  let forza=false;
+  $('#nstr2').onchange=e=>{$('#ncfw2').hidden=e.target.checked;$('#nnw2').hidden=!e.target.checked};
+  ['npref2','ntel2','nnome2','ncog2','nmail2','ncf2'].forEach(i=>$('#'+i).oninput=()=>{forza=false});
+  $('#nsave2').onclick=async()=>{const b=$('#nsave2');b.disabled=true;$('#nerr2').textContent='';
+    const d={pref:$('#npref2').value,tel:$('#ntel2').value,nome:$('#nnome2').value,cognome:$('#ncog2').value,mail:$('#nmail2').value,str:$('#nstr2').checked,cf:$('#ncf2').value,nasc:$('#nnasc2').value,lang:$('#nlang2').value,nick:$('#nnick2').value,note:$('#nnote2').value,forza};
+    try{const r=await busy(call('nuovoClienteSolo',token,d));toast('Cliente salvato');oClient(r.id)}
+    catch(e){let m=e.message;if(m.startsWith('DOPPIONE:')){m=m.slice(9).replace(/Scegli.*$/,'')+' Se è un\'altra persona, premi di nuovo Salva.';forza=true}$('#nerr2').textContent=m;b.disabled=false}};
+}
+function oEdit(c,completa,prop){
+  open(`<div class="shead"><h3>${completa?'Completa scheda':'Modifica dati'}<br><span class="mute">${esc(c.nome+' '+c.cognome)}</span></h3><button class="ib" data-close aria-label="Chiudi">✕</button></div>
+  <div class="rowtel"><div class="f"><label for="epref">Prefisso</label><input id="epref" inputmode="tel" value="+${esc(String(c.pref).replace(/^\+/,''))}"></div><div class="f"><label for="etel">Telefono</label><input id="etel" inputmode="tel" value="${esc(c.tel)}" autocomplete="off"></div></div>
+  <div class="row2"><div class="f"><label for="enome">Nome</label><input id="enome" value="${esc(c.nome)}" autocomplete="off"></div><div class="f"><label for="ecog">Cognome</label><input id="ecog" value="${esc(c.cognome)}" autocomplete="off"></div></div>
+  <div class="f"><label for="email">Email${LIBERA()?facolt():' (obbligatoria)'}</label><input id="email" type="email" value="${esc(c.mail||'')}" autocomplete="off"></div>
+  <label class="chk"><input type="checkbox" id="estr" ${c.str?'checked':''}> Cliente straniero senza CF</label>
+  <div id="ecfw" class="f" ${c.str?'hidden':''}><label for="ecf">Codice fiscale <span class="mute">(facoltativo: serve per il consenso)</span></label><input id="ecf" maxlength="16" style="text-transform:uppercase" value="${esc(c.cf||'')}" autocomplete="off"></div>
+  <div id="enascw" class="f" ${c.str?'':'hidden'}><label for="enasc">Data di nascita</label><input id="enasc" type="date" value="${esc(c.nascita||'')}"></div>
+  <div class="row2"><div class="f"><label for="elang">Lingua</label><select id="elang"><option value="it">Italiano</option><option value="en" ${c.lang==='en'?'selected':''}>English</option></select></div><div class="f"><label for="enick">Nick social</label><input id="enick" placeholder="@" value="${esc(c.nick||'')}" autocomplete="off"></div></div>
+  <div class="f"><label for="enote">Note</label><textarea id="enote" rows="2">${esc(c.note||'')}</textarea></div>
+  <p class="err" id="eerr"></p>
+  <div class="acts"><button class="btn gold" id="esave">Salva modifiche</button><button class="btn" id="eback">Indietro</button></div>`);
+  let forza=false;
+  $('#estr').onchange=e=>{$('#ecfw').hidden=e.target.checked;$('#enascw').hidden=!e.target.checked};
+  ['epref','etel','enome','ecog','email','ecf','enasc'].forEach(i=>$('#'+i).oninput=()=>{forza=false});
+  $('#eback').onclick=()=>oClient(c.id);
+  $('#esave').onclick=async()=>{const b=$('#esave');b.disabled=true;$('#eerr').textContent='';
+    const d={pref:$('#epref').value,tel:$('#etel').value,nome:$('#enome').value,cognome:$('#ecog').value,mail:$('#email').value,str:$('#estr').checked,cf:$('#ecf').value,nasc:$('#enasc').value,lang:$('#elang').value,nick:$('#enick').value,note:$('#enote').value,forza,chiudiProposta:!!prop};
+    try{const r=await busy(call('modificaCliente',token,c.id,d));toast(r.cambiato?'Dati aggiornati':'Nessuna modifica');oClient(c.id);render()}
+    catch(e){let m=e.message;
+      if(m.startsWith('UNISCI:')){const [gid,gn]=m.slice(7).split('|');$('#eerr').innerHTML=`<b>${esc(gn)}</b> è già in archivio con questi dati. <div class="acts"><button type="button" class="btn gold" id="eunisci">È lei/lui: collega a ${esc(gn)}</button></div>Se invece è un'altra persona, premi di nuovo Salva.`;forza=true;b.disabled=false;
+        $('#eunisci').onclick=async()=>{try{const r=await busy(call('collegaCliente',token,c.id,gid));toast('Collegato a '+r.nome);await aggiornaVista();oClient(gid)}catch(er){$('#eerr').textContent=er.message}};return}
+      if(m.startsWith('DOPPIONE:')){m=m.slice(9).replace(/Scegli.*$/,'')+' Se sei sicuro, premi di nuovo Salva.';forza=true}$('#eerr').textContent=m;b.disabled=false}};
+}
+
+/* ---------- appuntamento ---------- */
+function consHtml(a){
+  const k=a.cons,G=B.me.gestore,fut=a.stato==='prenotato';
+  if(!k||k.stato==='in attesa'){
+    if(!fut)return '<p class="mute" style="margin:0">Nessun consenso.</p>';
+    return `${k&&!k.scaduto?`<p style="margin:0 0 8px">Link attivo fino alle ${esc(String(k.scade).slice(11,16))}.</p>`:''}<div class="acts"><button class="btn gold" data-clink="${a.id}">${k&&!k.scaduto?'Mostra QR / link':'Firma sul telefono del cliente'}</button><button class="btn" data-carta="${a.id}">Cartaceo</button>${k&&!k.scaduto?`<button class="btn red" data-cannul="${k.id}">Annulla link</button>`:''}</div><div id="consbox"></div>`}
+  let h=`<p style="margin:0 0 8px"><b>${k.stato==='cartaceo'?'Cartaceo caricato':'Firmato'}</b> il ${itDate(String(k.firmato).slice(0,10))} alle ${esc(String(k.firmato).slice(11,16))}${k.stato==='firmato'?' da '+esc(k.da):''}</p>`;
+  if(k.salute)h+=`<div class="alert red"><b>⚠︎ Problemi di salute segnalati</b>${esc(k.dettagli).replace(/ \| /g,'<br>')}${k.letto?`<br><br><i>Letto da ${esc(k.letto)}</i>`:`<div class="acts" style="margin-top:8px"><button class="btn red" data-letto="${k.id}">Ho letto</button></div>`}</div>`;
+  else h+=`<div class="alert" style="background:#173326;color:#9eeec1;margin:0 0 8px"><b>Nessun problema di salute segnalato</b></div>`;
+  if(k.stato==='firmato')h+=`<dl class="kv"><dt>Documento</dt><dd>${esc(k.doc)||'—'}</dd>${k.genitore?`<dt>Genitore/tutore</dt><dd>${esc(k.genitore)}</dd>`:''}<dt>Verificato</dt><dd>${k.docVer?esc(k.docVer):'<span style="color:var(--red)">da verificare</span>'}</dd><dt>Liberatoria</dt><dd>${k.lib==='SI'?'Sì':'<b>NO social</b>'}</dd></dl>`;
+  else h+=`<dl class="kv"><dt>Liberatoria</dt><dd>${k.lib==='SI'?'Sì':'<b>NO social</b>'}</dd></dl>`;
+  h+=`<div class="acts">${k.stato==='firmato'&&!k.docVer&&G?`<button class="btn gold" data-docver="${k.id}">Documento verificato</button>`:''}<button class="btn" data-apri="${k.id}">${k.stato==='cartaceo'?'Vedi foto':'Apri PDF'}</button>${k.stato==='firmato'&&G?`<button class="btn" data-copia="${k.id}">Invia copia al cliente</button>`:''}</div><div id="consbox"></div>`;
+  return h;
+}
+let pollT=null;
+async function riapri(id){if(view==='agenda')await rAgenda();else if(view==='caparre')await rCaparre();else render();oAppt(id)}
+function mostraLink(a,r){
+  const hh=String(r.scade).slice(11,16);const msg=a.cli.lang==='en'?`Hi ${a.cli.nome.split(' ')[0]}, here is the link to sign the consent form for your appointment (valid until ${hh}, one use only): ${r.url}`:`Ciao ${a.cli.nome.split(' ')[0]}, ecco il link per firmare il consenso del tuo appuntamento (valido fino alle ${hh}, una sola volta): ${r.url}`;
+  $('#consbox').innerHTML=`${r.minore?`<div class="alert orange"><b>Minorenne (${r.eta} anni)</b>Firma il genitore/tutore presente, con il suo documento.</div>`:''}<p class="mute" style="margin:8px 0 0">Fai inquadrare il QR al cliente oppure mandagli il link. Valido fino alle ${esc(String(r.scade).slice(11,16))}, una sola volta.</p><div class="qr" id="qrc"></div><div class="acts">${wa(a.cli,msg,'Invia link su WhatsApp')}</div><p class="mute" id="pollmsg">In attesa della firma…</p>`;
+  try{new QRCode($('#qrc'),{text:r.url,width:230,height:230,correctLevel:QRCode.CorrectLevel.M})}catch(e){$('#qrc').outerHTML='<p class="err">QR non disponibile: usa il link WhatsApp.</p>'}
+  clearInterval(pollT);const fine=Date.parse(String(r.scade).slice(0,19).replace(' ','T')),lim=isNaN(fine)?Date.now()+20*60000:Math.max(fine+60000,Date.now()+60000);
+  pollT=setInterval(async()=>{if(!sheet.classList.contains('on')||!$('#qrc')||Date.now()>lim){clearInterval(pollT);return}
+    try{const k=await call('statoConsenso',token,a.id);if(k&&k.stato==='firmato'){clearInterval(pollT);toast(k.salute?'Consenso firmato: ATTENZIONE salute':'Consenso firmato');riapri(a.id)}}catch(e){}},5000);
+}
+function mostraDoc(r,el){el=el||$('#consbox');
+  const bin=atob(r.b64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([u8],{type:r.tipo}));
+  el.innerHTML=r.tipo.startsWith('image/')?`<img src="${url}" style="width:100%;border-radius:10px;margin-top:8px" alt="Modulo cartaceo">`:`<div class="acts" style="margin-top:8px"><a class="btn gold" href="${url}" target="_blank" rel="noopener" download="${esc(r.nome)}">Tocca per aprire il PDF</a></div>`;
+}
+function comprimi(file){return new Promise((ok,ko)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.72))};im.onerror=()=>ko(new Error('Foto non leggibile'));im.src=u})}
+function datiCf(v,appId,btn){
+  const box=document.createElement('div');box.className='box';box.style.margin='8px 0';
+  box.innerHTML=`<p style="margin:0 0 8px"><b>Dati per il consenso di ${esc(v.nome)}</b></p>
+   <label class="chk"><input type="checkbox" id="kstr" ${v.str?'checked':''}> Cliente straniero senza codice fiscale</label>
+   <div class="f" id="kcfw" ${v.str?'hidden':''}><label for="kcf">Codice fiscale</label><input id="kcf" maxlength="16" style="text-transform:uppercase" autocomplete="off"></div>
+   <div class="f" id="knw" ${v.str?'':'hidden'}><label for="kn">Data di nascita</label><input id="kn" type="date"></div>
+   <p class="err" id="kerr2"></p><div class="acts"><button class="btn gold" id="kok">Salva e continua</button></div>`;
+  btn.closest('.acts').after(box);
+  $('#kstr').onchange=e=>{$('#kcfw').hidden=e.target.checked;$('#knw').hidden=!e.target.checked};
+  ($('#kcf')||{}).focus&&$('#kcf').focus();
+  $('#kok').onclick=async()=>{try{await busy(call('datiPerConsenso',token,appId,{str:$('#kstr').checked,cf:$('#kcf').value,nasc:$('#kn').value}));box.remove();btn.dataset.okcf=1;btn.click()}catch(e){$('#kerr2').textContent=e.message}};
+}
+function formCarta(a){
+  $('#consbox').innerHTML=`<div class="box" style="margin-top:10px"><p style="margin:0 0 6px"><b>Consenso cartaceo</b></p><p class="mute" style="margin:0 0 8px">1) Stampa il modulo già compilato. 2) Il cliente lo completa e firma. 3) Fotografalo e caricalo qui, riportando le risposte chiave.</p>
+  <div class="acts"><button type="button" class="btn" id="kstampa">Stampa modulo</button></div><div id="kpdf"></div>
+  <div class="f" style="margin-top:10px"><label for="kfoto">Foto del modulo firmato</label><input id="kfoto" type="file" accept="image/*" capture="environment"></div>
+  <div class="f"><span class="mute">Ha segnato almeno un SÌ sulla salute?</span><div class="seg"><label><input type="radio" name="ksal" value="NO"> No</label><label><input type="radio" name="ksal" value="SI"> Sì</label></div></div>
+  <div class="f" id="kdetw" hidden><label for="kdet">Quali (riporta cosa ha scritto)</label><textarea id="kdet" rows="2"></textarea></div>
+  <div class="f"><span class="mute">Liberatoria social firmata?</span><div class="seg"><label><input type="radio" name="klib" value="SI"> Sì</label><label><input type="radio" name="klib" value="NO"> No</label></div></div>
+  <p class="err" id="kerr"></p><div class="acts"><button type="button" class="btn gold" id="ksave">Carica consenso cartaceo</button></div></div>`;
+  document.querySelectorAll('input[name=ksal]').forEach(r=>r.onchange=()=>{$('#kdetw').hidden=r.value!=='SI'||!r.checked});
+  $('#kstampa').onclick=async()=>{try{mostraDoc(await busy(call('stampaModulo',token,a.id)),$('#kpdf'))}catch(e){$('#kerr').textContent=e.message}};
+  $('#ksave').onclick=async()=>{const er=m=>$('#kerr').textContent=m;er('');const f=$('#kfoto').files[0];if(!f){er('Scatta o scegli la foto del modulo.');return}
+    const sal=document.querySelector('input[name=ksal]:checked'),lib=document.querySelector('input[name=klib]:checked');if(!sal||!lib){er('Rispondi alle due domande.');return}
+    $('#ksave').disabled=true;try{const foto=await comprimi(f);await busy(call('caricaCartaceo',token,a.id,{foto,salute:sal.value,dettagli:$('#kdet').value,lib:lib.value}));toast('Consenso cartaceo caricato');riapri(a.id)}catch(e){er(e.message);$('#ksave').disabled=false}};
+}
+
+function oAppt(id){
+  const a=cache.find(x=>x.id===id);if(!a){toast('Appuntamento non trovato: aggiorna');return}
+  const fut=a.stato==='prenotato',s=capS(a);
+  let h=`<div class="shead"><h3>${esc(a.cli.nome)}<br><span class="mute">${esc(a.artistaNome)} · ${lungo(a.data)} · ${a.ora}–${toT(toM(a.ora)+a.dur)}</span></h3><button class="ib" data-close aria-label="Chiudi">✕</button></div>`;
+  if(a.cli&&a.cli.prov)h+=`<div class="alert blue"><b>Accompagnatore: scheda da completare quando arriva</b>Ha prenotato ${esc(a.gruppo?a.gruppo.ref:'un altro cliente')}. Prima del consenso servono i suoi dati.${B.me.gestore?`<div class="acts"><button class="btn gold" data-completa="${esc(a.cli.id)}">Completa scheda di ${esc(a.cli.nome)}</button></div>`:''}</div>`;
+  if(a.gruppo)h+=`<div class="sec"><h4>Gruppo di ${esc(a.gruppo.ref)}</h4><div class="list">${a.gruppo.membri.sort((x,y)=>(x.data+x.ora).localeCompare(y.data+y.ora)).map(m=>`<div class="t"><span>${esc(m.ora)} · ${esc(m.nome)} · ${esc(m.artista)}${m.stato!=='prenotato'?` · <i>${esc(m.stato)}</i>`:''}</span>${m.id!==a.id?`<button class="btn" data-goapp="${m.id}" data-day="${m.data}">Apri</button>`:'<span class="mute">questo</span>'}</div>`).join('')}</div></div>`;
+  if(a.rio&&fut)h+=`<div class="alert orange"><b>🏖 Da riorganizzare</b>${esc(a.rio)}<br><span class="mute">Spostalo o annullalo: l'avviso sparisce da solo. Il promemoria 48 ore è sospeso.</span>${B.me.gestore?`<div class="acts"><button class="btn" data-rioend="${esc(a.id)}">Resta com'è</button></div>`:''}</div>`;
+  if(a.sp>=3)h+=`<div class="alert orange"><b>Appuntamento spostato ${a.sp} volte</b></div>`;
+  if(s.k==='red'&&fut)h+=`<div class="alert red"><b>Caparra non versata da ${s.g} giorni</b>Contatta il cliente.</div>`;
+  h+=`<div class="pills">${pills(a)}</div>
+  <div class="sec"><h4>Lavoro</h4><dl class="kv"><dt>Lavoro</dt><dd><b>${esc(a.desc)}</b></dd><dt>Tipo</dt><dd>${a.tipo==='Piercing'?'Piercing · '+esc(a.zona):'Tattoo · '+esc(a.zona||'—')}</dd><dt>Durata</dt><dd>${a.dur} min</dd><dt>Preventivo</dt><dd>${a.prev}€</dd>${a.stato==='completato'&&a.tipo!=='Piercing'?`<dt>Pagato</dt><dd>${a.tot===null||a.tot===undefined?'<b style="color:var(--red)">totale da scrivere</b>':`<b>${a.tot}€</b>`}${a.rit?' · ritocco':''}${a.chiusoDa?` <span class="mute">· chiuso da ${esc(a.chiusoDa)}</span>`:''}</dd>`:''}<dt>Provenienza</dt><dd>${esc(a.prov)}${SOCIAL.includes(a.prov)&&a.cli.nick?' · '+esc(a.cli.nick):''}</dd><dt>Telefono</dt><dd>+${esc(a.cli.pref)} ${esc(a.cli.tel)}</dd>${a.note?`<dt>Note</dt><dd>${esc(a.note)}</dd>`:''}${a.senzaCons?`<dt>Senza consenso</dt><dd style="color:#ffb4b4">${esc(a.senzaCons)}</dd>`:''}</dl>
+  <div class="f" style="margin-top:10px"><label for="lotti">Lotti inchiostri / aghi</label><input id="lotti" value="${esc(a.lotti)}"></div><button class="btn" id="slotti">Salva lotti</button></div>
+  <div class="sec"><h4>Caparra</h4><p style="margin:0">${a.cap===0?'Nessuna caparra (importo 0).':`${a.cap}€ · ${a.ver?'versata':'non versata'}${a.bk?' · prenotato il '+itDate(a.bk):''}`}</p><div class="acts">${a.cap>0&&!a.ver?`<button class="btn" data-pay="${a.id}">Segna versata</button>`+wa(a.cli,msgCap(a),'Sollecito WhatsApp'):''}</div></div>
+  <div class="sec" id="consec"><h4>Consenso</h4>${consHtml(a)}</div>
+  <div class="sec"><h4>Azioni</h4>${fut?`<div class="gl">Messaggi al cliente</div><div class="acts">${wa(a.cli,msgProm(a),'Promemoria WhatsApp')+wa(a.cli,msgConf(a),'Conferma WhatsApp')}</div>`:''}<div class="gl">Appuntamento</div><div class="acts">${fut&&(a.tipo==='Piercing'||B.me.gestore)?`<button class="btn gold" data-done="${a.id}">✓ Segna completato</button>`:''}${((fut||B.me.ruolo==='Proprietario')&&B.me.gestore)||(fut&&!B.me.gestore)?`<button class="btn" data-move="${a.id}">Sposta</button>`:''}${a.stato!=='annullato'||B.me.ruolo==='Proprietario'?`<button class="btn" data-edita="${a.id}">Modifica</button>`:''}${!fut&&(B.me.gestore||a.stato==='no-show'||(a.stato==='completato'&&a.tipo==='Piercing'))?`<button class="btn" data-st="prenotato" data-id="${a.id}">Riporta a prenotato</button>`:''}<button class="btn" data-c="${esc(a.cliente)}">Scheda cliente</button></div>${fut?`<div class="gl">Se il cliente non viene o disdice</div><div class="acts"><button class="btn red" data-st="no-show" data-id="${a.id}">No-show</button>${a.stato==='prenotato'?`<button class="btn red" data-cancel="${a.id}">${B.me.gestore?'Annulla appuntamento':'Cliente ha disdetto'}</button>`:''}</div>`:''}${fut&&a.tipo!=='Piercing'&&!B.me.gestore?`<p class="mute" style="margin:8px 0 0">A fine lavoro il tattoo lo chiude l'ufficio o lo shop manager scrivendo il totale pagato.</p>`:''}${fut&&(a.tipo==='Piercing'||B.me.gestore)?`<div id="donebox" hidden style="margin-top:10px">${a.tipo==='Piercing'?`<p class="mute" style="margin:0 0 8px">Il piercing si chiude senza importi.</p>`:`<div class="f"><label for="dinc">Totale pagato dal cliente, caparra compresa € (0 se niente)</label><input id="dinc" inputmode="decimal" autocomplete="off"></div><label class="chk"><input type="checkbox" id="drit"> Ritocco</label>`}${B.me.ruolo==='Proprietario'&&(!a.cons||a.cons.stato==='in attesa'||a.cons.stato==='annullato'||a.cons.stato==='superato')?`<div class="forza"><label class="chk"><input type="checkbox" id="dfz"> Chiudi senza consenso firmato (solo proprietario)</label><div id="dfzbox" hidden><div class="f"><label for="dfzm">Motivo (obbligatorio, resta scritto)</label><select id="dfzm"><option value="">Scegli…</option><option>Consenso firmato su carta</option><option>Ritocco di un lavoro già con consenso</option><option value="altro">Altro (scrivi)</option></select></div><div class="f" id="dfzab" hidden><input id="dfza" maxlength="150" placeholder="scrivi il motivo"></div></div></div>`:''}<p class="err" id="derr"></p><div class="acts"><button class="btn gold" data-doneok="${a.id}">Conferma completato</button></div></div>`:''}${a.stato==='prenotato'?`<div id="cancelbox" hidden style="margin-top:10px"><div class="f"><label for="cmot">Motivo dell'annullamento (obbligatorio)</label><textarea id="cmot" rows="2" placeholder="es. il cliente ha disdetto su Instagram"></textarea></div>${a.ver&&+a.cap>0?`<div class="f"><label>Caparra di ${esc(a.cap)} € versata${/buono regalo/i.test(a.note||'')?' (buono regalo)':''}</label><div class="acts" style="margin:0"><label class="btn rad" style="flex:1"><input type="radio" name="crest" value="NO"> Trattenuta dallo studio</label><label class="btn rad" style="flex:1"><input type="radio" name="crest" value="SI"> Restituita al cliente</label></div><p class="mute" style="margin:4px 0 0">Se era un buono regalo e la restituisci, il buono torna attivo.</p></div>`:''}${a.gruppo&&a.gruppo.membri.some(m=>m.id!==a.id&&m.stato==='prenotato')?`<label class="chk"><input type="checkbox" id="cgrp"> Annulla anche gli altri del gruppo (${a.gruppo.membri.filter(m=>m.id!==a.id&&m.stato==='prenotato').map(m=>esc(m.nome)).join(', ')})</label>`:''}<p class="err" id="cerr"></p><div class="acts"><button class="btn red" data-cancelok="${a.id}">Conferma annullamento</button></div></div>`:''}${(B.me.ruolo==='Proprietario'||(B.me.ruolo==='Ufficio'&&a.stato!=='completato'))?`<div class="gl danger">Solo per doppioni o errori di inserimento</div><div class="acts"><button class="btn del" data-delapp="${a.id}">🗑 Elimina appuntamento</button></div>`:''}</div>`;
+  open(h);sheet.dataset.app=a.id;
+  if($('#drit')){$('#drit').onchange=e=>{if(e.target.checked&&$('#dinc').value.trim()==='')$('#dinc').value='0'}}
+  $('#slotti').onclick=async()=>{try{await busy(call('salvaLotti',token,a.id,$('#lotti').value));a.lotti=$('#lotti').value;toast('Lotti salvati')}catch(e){toast(e.message)}};
+}
+function oMove(id){
+  const a=cache.find(x=>x.id===id);
+  open(`<div class="shead"><h3>Sposta<br><span class="mute">${esc(a.cli.nome)}</span></h3><button class="ib" data-close aria-label="Chiudi">✕</button></div>
+  ${B.me.gestore?'':`<input type="hidden" id="ma" value="${esc(a.artista)}"><p class="mute" style="margin:0 0 8px">Lo sposti nella tua agenda: al cliente arriva da sola la mail con la nuova data. Per darlo a un altro tatuatore chiedi all'ufficio.</p>`}
+  <div class="f" ${B.me.gestore?'':'hidden'}><label for="ma">${a.tipo==='Piercing'?'Piercer':'Tatuatore'}</label><select ${B.me.gestore?'id="ma"':''}>${act().filter(x=>x.tipo===(a.tipo==='Piercing'?'Piercing':'Tattoo')||x.id===a.artista).map(x=>`<option value="${x.id}" ${x.id===a.artista?'selected':''}>${esc(x.nome)}</option>`).join('')}</select></div>
+  <div class="row2"><div class="f"><label for="md">Data</label><input id="md" type="date" value="${a.data}" ${B.me.gestore?'':`min="${B.oggi}"`}></div><div class="f"><label for="ms">Ora</label><select id="ms">${times(a.ora)}</select></div></div>
+  <div class="err" id="merr"></div><div class="acts"><button class="btn gold" id="msave">Salva spostamento</button><button class="btn" data-a="${a.id}">Indietro</button></div>`);
+  let forzaOra=false;['ma','md','ms'].forEach(i=>$('#'+i).addEventListener('change',()=>{forzaOra=false}));
+  $('#msave').onclick=async()=>{const na=$('#ma').value,nd=$('#md').value,ns=$('#ms').value;if(!nd){$('#merr').textContent='Scegli una data.';return}
+    $('#msave').disabled=true;
+    try{const r=await busy(call('spostaAppuntamento',token,a.id,na,nd,ns,forzaOra));close();if(r.cambiato){toast(r.rifirma?'Spostato: il consenso firmato non vale più, va rifirmato':r.spostamenti>=3?`Spostato. Attenzione: ${r.spostamenti} spostamenti`:'Spostato');}render()}catch(e){let m=e.message;if(m.startsWith('SOVRAPPOSTO:')){m=m.slice(12)+' La durata è indicativa: se va bene lo stesso, premi di nuovo Salva.';forzaOra=true}else if(m.startsWith('FERIE:')){m=m.slice(6)+' Se va bene lo stesso, premi di nuovo Salva.';forzaOra=true}$('#merr').textContent=m;$('#msave').disabled=false}};
+}
+
+function oEditAppt(id){
+  const a=cache.find(x=>x.id===id);if(!a)return;const G=B.me.gestore,P=B.me.ruolo==='Proprietario';
+  const durs=[30,60,90,120,150,180,240,300,360,420,480];if(!durs.includes(a.dur))durs.push(a.dur);durs.sort((x,y)=>x-y);
+  open(`<div class="shead"><h3>Modifica appuntamento<br><span class="mute">${esc(a.cli.nome)} · ${lungo(a.data)} ${a.ora}</span></h3><button class="ib" data-close aria-label="Chiudi">✕</button></div>
+  <p class="mute" style="margin:0 0 8px">Data, ora e tatuatore si cambiano con "Sposta".</p>
+  ${a.tipo==='Piercing'?`<div class="f"><span class="lbl">Piercing della seduta</span><div id="xpp"></div></div>`:''}
+  <div class="f"><label for="xdesc">Descrizione del lavoro</label><textarea id="xdesc" rows="2">${esc(a.desc)}</textarea></div>
+  <div class="row2"><div class="f"><label for="xdur">Durata (indicativa)</label><select id="xdur">${durs.map(m=>`<option value="${m}" ${m===a.dur?'selected':''}>${m} min</option>`).join('')}</select></div><div class="f" id="xfz" ${a.tipo==='Piercing'?'hidden':''}><label for="xz">Zona del corpo</label><input id="xz" value="${esc(a.tipo==='Piercing'?'':a.zona||'')}"></div></div>
+  <div class="row2"><div class="f"><label for="xprev">Preventivo €</label><input id="xprev" inputmode="decimal" value="${a.prev||''}"></div><div class="f"><label for="xprov">Provenienza</label><select id="xprov">${B.prov.includes(a.prov)?'':`<option value="${esc(a.prov||'')}" selected>${esc(a.prov||'— non indicata —')}</option>`}${B.prov.map(p=>`<option ${p===a.prov?'selected':''}>${p}</option>`).join('')}</select></div></div>
+  <div class="f"><label for="xnote">Note</label><textarea id="xnote" rows="3">${esc(a.note||'')}</textarea></div>
+  ${G?`<fieldset class="box"><legend>Caparra</legend><div class="f"><label for="xcap">Importo € (0 = nessuna)</label><input id="xcap" inputmode="decimal" value="${a.cap}"></div><label class="chk"><input type="checkbox" id="xver" ${a.ver?'checked':''}> Versata</label><p class="mute" style="margin:4px 0 0">Se l'hai restituita, togli la spunta e scrivilo nelle note.</p></fieldset>`:''}
+  ${G&&a.stato==='completato'&&a.tipo!=='Piercing'?`<fieldset class="box"><legend>Pagato</legend><div class="f"><label for="xsaldo">Totale pagato dal cliente, caparra compresa €</label><input id="xsaldo" inputmode="decimal" value="${a.tot!==null&&a.tot!==undefined?a.tot:''}"></div><label class="chk"><input type="checkbox" id="xrit" ${a.rit?'checked':''}> Ritocco</label></fieldset>`:''}
+  <p class="err" id="xerr"></p><div class="acts"><button class="btn gold" id="xsave">Salva modifiche</button><button class="btn" data-a="${a.id}">Indietro</button></div>`);
+  const xpts=a.tipo==='Piercing'?pierPick($('#xpp'),parsePT(a.pt)):()=>[];
+  $('#xsave').onclick=async()=>{const b=$('#xsave');b.disabled=true;$('#xerr').textContent='';
+    const d={pts:xpts(),desc:$('#xdesc').value,dur:$('#xdur').value,zona:$('#xz').value,prev:$('#xprev').value,prov:$('#xprov').value,note:$('#xnote').value};
+    if(G){d.cap=$('#xcap').value.trim();d.ver=$('#xver').checked}
+    if($('#xsaldo')){d.tot=$('#xsaldo').value.trim();d.rit=$('#xrit').checked}
+    try{const r=await busy(call('modificaAppuntamento',token,a.id,d));close();toast(r.rifirma?'Lavoro cambiato: il consenso va rifirmato':r.cambiato?'Appuntamento aggiornato':'Nessuna modifica');render()}
+    catch(e){$('#xerr').textContent=e.message;b.disabled=false}};
+}
+
+/* ---------- nuovo appuntamento ---------- */
+/* Gestori: prima si sceglie se è un tattoo o un piercing; il piercing ha il suo modulo, con la piercer già indicata. */
+function nuovo(preCli,pre={}){
+  const ar=pre.a&&B.artisti.find(x=>x.id===pre.a);if(ar)pre.tipo=ar.tipo;
+  const pierc=act().filter(x=>x.tipo==='Piercing');
+  if(!B.me.gestore||pre.tipo||!pierc.length){oNew(preCli,pre);return}
+  open(`<div class="shead"><h3>Nuovo appuntamento</h3><button class="ib" data-close aria-label="Chiudi">✕</button></div><p class="mute" style="margin:0 0 4px">Che appuntamento è?</p>
+  <div class="acts"><button class="btn gold" id="qt">Tattoo</button><button class="btn" id="qp">Piercing · ${esc(pierc.map(x=>x.nome).join(', '))}</button></div>`);
+  $('#qt').onclick=()=>oNew(preCli,{...pre,tipo:'Tattoo'});$('#qp').onclick=()=>oNew(preCli,{...pre,tipo:'Piercing'});
+}
+function oNew(preCli,pre={}){
+  const G=B.me.gestore,TIPO=G?(pre.tipo||'Tattoo'):((B.artisti.find(x=>x.id===B.me.id)||{}).tipo||'Tattoo');
+  open(`<div class="shead"><h3>${TIPO==='Piercing'?'Nuovo piercing':'Nuovo tattoo'}</h3><button class="ib" data-close aria-label="Chiudi">✕</button></div>
+  <fieldset class="box"><legend>Cliente</legend>
+   <div id="cpicked" hidden></div>
+   <div id="cform">
+    <p class="mute" style="margin:0 0 8px">Parti dal telefono: se il cliente esiste già, compare subito.</p>
+    <div class="rowtel"><div class="f"><label for="cpref">Prefisso</label><input id="cpref" value="+39" inputmode="tel"></div><div class="f"><label for="ct">Telefono</label><input id="ct" inputmode="tel" autocomplete="off"></div></div>
+    <div id="nsug"></div>
+    <div class="row2"><div class="f"><label for="cnome">Nome</label><input id="cnome" autocomplete="off"></div><div class="f"><label for="ccog">Cognome</label><input id="ccog" autocomplete="off"></div></div>
+    <div class="f"><label for="ce">Email${LIBERA()?facolt():' (obbligatoria)'}</label><input id="ce" type="email" autocomplete="off"></div>
+    <input type="checkbox" id="cstr" hidden><input type="hidden" id="cf" value=""><input type="hidden" id="cnasc" value="">
+    <div class="row2"><div class="f"><label for="clang">Lingua</label><select id="clang"><option value="it">Italiano</option><option value="en">English</option></select></div><div class="f"><label for="cnick">Nick social</label><input id="cnick" placeholder="@" autocomplete="off"></div></div>
+   </div>
+   <div id="minor"></div>
+   <div id="nbuono"></div>
+   <label class="chk" style="margin-top:6px"><input type="checkbox" id="nwalk"> Walk-in: adesso, senza caparra</label>
+  </fieldset>
+  <fieldset class="box"><legend>Appuntamento</legend>
+   ${G?(()=>{const l=act().filter(x=>x.tipo===TIPO);
+     if(TIPO==='Piercing'&&l.length===1)return `<input type="hidden" id="na" value="${l[0].id}"><p style="margin:4px 0 10px">Piercer: <b>${esc(l[0].nome)}</b></p>`;
+     return `<div class="f"><label for="na">${TIPO==='Piercing'?'Piercer':'Tatuatore'}</label><select id="na"><option value="">Scegli…</option>${l.map(x=>`<option value="${x.id}" ${x.id===(pre.a||'')?'selected':''}>${esc(x.nome)}</option>`).join('')}</select></div>`})():''}
+   <div class="f" id="fpt" hidden><span class="lbl">Piercing della seduta (anche più di uno)</span><div id="npp"></div></div>
+   <div class="f"><label for="ndesc">Descrizione del lavoro</label><textarea id="ndesc" rows="2" placeholder="es. cuoricino con zampina e nome"></textarea></div>
+   <div class="row2" id="fdt"><div class="f"><label for="nd">Data</label><input id="nd" type="date" value="${pre.d||B.oggi}"></div><div class="f"><label for="ns">Ora</label><select id="ns">${times('11:00')}</select></div></div>
+   <div class="row2"><div class="f"><label for="ndur">Durata</label><select id="ndur">${[30,60,90,120,150,180,240,300,360].map(m=>`<option value="${m}" ${m===120?'selected':''}>${m} min</option>`).join('')}</select></div><div class="f" id="fz"><label for="nz">Zona del corpo</label><input id="nz"></div></div>
+   <div class="row2"><div class="f"><label for="np">Preventivo €</label><input id="np" inputmode="decimal"></div><div class="f" id="fprov"><label for="nprov">Provenienza</label><select id="nprov"><option value="">Scegli…</option>${B.prov.map(p=>`<option>${p}</option>`).join('')}</select></div></div>
+   <div class="f"><label for="nnote">Note</label><textarea id="nnote" rows="2"></textarea></div>
+  </fieldset>
+  <fieldset class="box" id="fcap"><legend>Caparra</legend>
+   <div class="f"><label for="ncap">Importo concordato € (0 = nessuna caparra)</label><input id="ncap" inputmode="decimal"></div>
+   <div class="f"><span class="mute">Il cliente l'ha già pagata?</span><div class="seg"><label><input type="radio" name="nver" value="0" checked> No, la paga dopo</label><label><input type="radio" name="nver" value="1"> Sì, pagata ora</label></div></div>
+  </fieldset>
+  ${G?`<fieldset class="box" id="fext"><legend>Prenota anche per altri</legend><p class="mute" style="margin:0 0 8px">Stesso giorno. Basta il nome: la scheda si completa quando arrivano. La conferma arriva a chi prenota.</p><div id="extras"></div><button type="button" class="btn" id="xadd">+ Aggiungi persona</button></fieldset>`:''}
+  <div class="err" id="nerr"></div><div class="acts"><button class="btn gold" id="nsave">Salva</button></div>`);
+  let sel=null,fam=null,forza=false,forzaOra=false,forzaNoShow=false,forzaFerie=false,lt;
+  const XP=new Map();
+  if(G)$('#xadd').onclick=()=>{const n=$('#extras').children.length+2,el=document.createElement('div');el.className='box xp';el.style.marginBottom='10px';
+    el.innerHTML=`<div class="t" style="margin-bottom:6px"><b>Persona ${n}</b><button type="button" class="btn" data-xdel="1" style="min-height:32px">Togli</button></div>
+     <div class="f"><label>Nome</label><input class="xn" placeholder="es. Maria" autocomplete="off"></div>
+     <div class="row2"><div class="f"><label>Tatuatore / piercer</label><select class="xa"><option value="">Scegli…</option>${act().map(x=>`<option value="${x.id}">${esc(x.nome)}</option>`).join('')}</select></div><div class="f"><label>Ora</label><select class="xo">${times($('#ns').value||'11:00')}</select></div></div>
+     <div class="row2"><div class="f"><label>Durata</label><select class="xd">${[30,60,90,120,150,180,240,300,360].map(m=>`<option value="${m}" ${m===120?'selected':''}>${m} min</option>`).join('')}</select></div><div class="f xzw"><label>Zona del corpo</label><input class="xz" autocomplete="off"></div></div>
+     <div class="f xpw" hidden><span class="lbl">Piercing</span><div class="xpp"></div></div>
+     <div class="f"><label>Lavoro</label><input class="xdesc" autocomplete="off"></div>
+     <div class="row2"><div class="f"><label>Caparra € (0 = nessuna)</label><input class="xc" inputmode="decimal"></div><div class="f"><label class="chk" style="margin-top:26px"><input type="checkbox" class="xv"> Già pagata</label></div></div>`;
+    $('#extras').appendChild(el);XP.set(el,pierPick(el.querySelector('.xpp'),[]));
+    el.querySelector('.xa').onchange=e=>{const ar=B.artisti.find(x=>x.id===e.target.value),p=ar&&ar.tipo==='Piercing';el.querySelector('.xpw').hidden=!p;el.querySelector('.xzw').hidden=p;el.querySelector('.xd').value=p?'30':'120';forzaOra=false};
+    el.querySelector('.xo').onchange=()=>{forzaOra=false};
+    el.querySelector('[data-xdel]').onclick=()=>{XP.delete(el);el.remove();[...$('#extras').children].forEach((x,i)=>x.querySelector('b').textContent='Persona '+(i+2))};
+    el.querySelector('.xn').focus()};
+  const extra=()=>G?[...$('#extras').children].map(el=>({nome:el.querySelector('.xn').value,artista:el.querySelector('.xa').value,ora:el.querySelector('.xo').value,dur:el.querySelector('.xd').value,zona:el.querySelector('.xz').value,pts:XP.get(el)(),desc:el.querySelector('.xdesc').value,cap:el.querySelector('.xc').value.trim(),ver:el.querySelector('.xv').checked})):[];
+  const adesso=()=>{const n=new Date();return toT(Math.floor((n.getHours()*60+n.getMinutes())/15)*15)};
+  $('#nwalk').onchange=e=>{const w=e.target.checked;$('#fcap').hidden=w;$('#fprov').hidden=w;$('#fdt').hidden=w;if($('#fext'))$('#fext').hidden=w;if(w){$('#nd').value=B.oggi;const t=adesso();if(![...$('#ns').options].some(o=>o.value===t))$('#ns').insertAdjacentHTML('beforeend',`<option>${t}</option>`);$('#ns').value=t;minor()}};
+  ['nd','ns','na','ndur'].forEach(i=>{const el=$('#'+i);if(el)el.addEventListener('change',()=>{forzaOra=false;forzaFerie=false})});
+  const sug=$('#nsug');
+  const minor=()=>{const n=sel?sel.nascita:($('#cstr').checked?$('#cnasc').value:'');const d=$('#nd').value||B.oggi;
+    $('#minor').innerHTML=n&&eta(n,d)<18?`<div class="alert orange"><b>Minorenne (${eta(n,d)} anni)</b>Il consenso lo firma il genitore, presente in studio.</div>`:''};
+  const pick=c=>{sel=c;fam=null;$('#cform').hidden=true;const p=$('#cpicked');p.hidden=false;p.innerHTML=`${c.noShow?`<div class="alert red"><b>Attenzione: ${c.noShow} no-show${c.ultimoNoShow?' (ultimo il '+itDate(c.ultimoNoShow)+')':''}</b>Chiedi la caparra prima di fissare.</div>`:''}<div class="card">${sugCard(c)}<div class="acts"><button type="button" class="btn" id="unpick">Cambia cliente</button></div></div>`;$('#unpick').onclick=()=>{sel=null;p.hidden=true;$('#cform').hidden=false;minor();chkBuono()};minor();chkBuono()};
+  const show=l=>{const N=5,tot=l.length,more=tot>N;l=l.slice(0,N);sug.innerHTML=l.length?`<div class="alert orange" style="margin:0 0 10px"><b>${tot===1?'Forse è già in archivio:':(tot>=40?'Molti':tot)+' possibili corrispondenze'+(more?', ecco le '+N+' più probabili':'')+'. Controlla data di nascita e telefono.'}</b>${l.map(c=>`<div class="sgi">${sugCard(c)}<div class="acts"><button type="button" class="btn gold" data-pick="${c.id}">È lui/lei</button><button type="button" class="btn" data-fam="${c.id}">È un familiare</button></div></div>`).join('')}${more?`<p class="mute" style="margin:8px 0 0">Non lo vedi? Scrivi anche cognome o telefono per restringere.</p>`:''}</div>`:'';
+    sug.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>pick(l.find(x=>x.id===b.dataset.pick)));
+    sug.querySelectorAll('[data-fam]').forEach(b=>b.onclick=()=>{fam=l.find(x=>x.id===b.dataset.fam);sug.innerHTML=`<div class="alert blue" style="margin:0 0 10px"><b>Cliente nuovo, familiare di ${esc(fam.nome+' '+fam.cognome)}</b>Stesso telefono o mail ammessi.</div>`})};
+  const look=()=>{clearTimeout(lt);lt=setTimeout(async()=>{const q={nome:$('#cnome').value,cognome:$('#ccog').value,tel:$('#ct').value,cf:$('#cf').value,email:$('#ce').value};
+    try{const l=await call('cercaClienti',token,q);if(!fam)show(l)}catch(e){}chkBuono()},400)};
+  let buono=null,bseq=0;
+  const togliBuono=()=>{buono=null;$('#ncap').readOnly=false;$('#ncap').value='';document.querySelector('input[name=nver][value="0"]').checked=true};
+  const chkBuono=async()=>{if(!G)return;const box=$('#nbuono'),my=++bseq;
+    const q=sel?{id:sel.id,tipo:ntipo}:{tel:$('#ct').value,nome:$('#cnome').value,cognome:$('#ccog').value,tipo:ntipo};
+    if(!q.id&&String(q.tel||'').replace(/\D/g,'').length<6&&!(q.nome.trim()&&q.cognome.trim())){if(buono)togliBuono();box.innerHTML='';return}
+    let l=[];try{l=await call('buoniDelCliente',token,q)}catch(e){}if(my!==bseq)return;
+    if(buono&&!l.some(x=>x.id===buono))togliBuono();
+    box.innerHTML=l.map(x=>`<div class="alert ${buono===x.id?'':'blue'}" style="margin:8px 0"><b>🎁 ${buono===x.id?'Buono usato come caparra':'Ha un buono regalo '+(x.tipo==='Piercing'?'piercing ':'')+'attivo'}: ${EUR(x.importo)}</b>
+      <div class="mute">Regalo di ${esc(x.da)} · scade il ${esc(itDate(x.scadenza))}</div>
+      <div class="acts"><button type="button" class="btn ${buono===x.id?'':'gold'}" data-ubuono="${x.id}" data-imp="${x.importo}">${buono===x.id?'Non usarlo':'Usa come caparra'}</button></div></div>`).join('');
+    box.querySelectorAll('[data-ubuono]').forEach(b=>b.onclick=()=>{if(buono===b.dataset.ubuono)togliBuono();
+      else{buono=b.dataset.ubuono;$('#ncap').value=b.dataset.imp;$('#ncap').readOnly=true;document.querySelector('input[name=nver][value="1"]').checked=true}chkBuono()})};
+  ['cnome','ccog','ct','cf','ce'].forEach(i=>$('#'+i).oninput=look);
+    $('#nd').onchange=minor;
+  const npts=pierPick($('#npp'),[]);let ntipo='Tattoo';
+  const syncTipo=()=>{const ar=B.artisti.find(x=>x.id===(G?$('#na').value:B.me.id)),t=ar?ar.tipo:TIPO;if(t===ntipo)return;ntipo=t;const p=t==='Piercing';$('#fpt').hidden=!p;$('#fz').hidden=p;$('#ndur').value=p?'30':'120';$('#ndesc').placeholder=p?'facoltativa: se vuota uso i piercing scelti':'es. cuoricino con zampina e nome';if(buono)togliBuono();chkBuono()};
+  if(G)$('#na').addEventListener('change',syncTipo);syncTipo();
+  $('#nsave').onclick=async()=>{const er=t=>$('#nerr').textContent=t;er('');
+    let cliente;
+    if(sel)cliente={id:sel.id,nick:G?'':''};
+    else{
+      cliente={nome:$('#cnome').value,cognome:$('#ccog').value,pref:$('#cpref').value,tel:$('#ct').value,mail:$('#ce').value,str:$('#cstr').checked,cf:$('#cf').value,nasc:$('#cnasc').value,lang:$('#clang').value,nick:$('#cnick').value,fam:fam?fam.id:''}}
+    const d={cliente,artista:G?$('#na').value:B.me.id,pts:npts(),desc:$('#ndesc').value,data:$('#nd').value,ora:$('#ns').value,dur:$('#ndur').value,zona:$('#nz').value,prev:$('#np').value,prov:$('#nprov').value,note:$('#nnote').value,cap:$('#ncap').value.trim(),ver:document.querySelector('input[name=nver]:checked').value==='1',forza,forzaOra,forzaNoShow,forzaFerie,extra:extra(),walkin:$('#nwalk').checked,buono:buono||'',contatto:pre.contatto||''};
+    $('#nsave').disabled=true;
+    try{const rs=await busy(call('salvaAppuntamento',token,d));close();toast(pre.contatto?'Appuntamento salvato e tolto da "Da contattare"':rs&&rs.gruppo?`Salvati ${rs.gruppo+1} appuntamenti`:'Appuntamento salvato');day=day||B.oggi;view='agenda';render()}
+    catch(e){let m=e.message;if(m.startsWith('DOPPIONE:')){m=m.slice(9)+' Se sei sicuro che sia una persona diversa, premi di nuovo Salva.';forza=true;look()}
+       else if(m.startsWith('NOSHOW:')){m=m.slice(7)+' Se va bene lo stesso, premi di nuovo Salva.';forzaNoShow=true}
+       else if(m.startsWith('SOVRAPPOSTO:')){m=m.slice(12)+' Se va bene lo stesso, premi di nuovo Salva.';forzaOra=true}
+       else if(m.startsWith('FERIE:')){m=m.slice(6)+' Se va bene lo stesso, premi di nuovo Salva.';forzaFerie=true}er(m);$('#nsave').disabled=false}};
+  if(preCli)pick(preCli);
+  if(pre.contatto){$('#cpref').value='+'+String(pre.pref||'39').replace(/^\+/,'');$('#ct').value=pre.tel||'';$('#cnome').value=pre.nome||'';$('#ccog').value=pre.cognome||'';
+    $('#ndesc').value=pre.desc||'';$('#np').value=pre.prev===''||pre.prev===undefined?'':pre.prev;$('#ncap').value=pre.cap===''||pre.cap===undefined?'':pre.cap;look()}
+}
+
+/* ---------- menu, registro, report, no-show ---------- */
+const TUTTE=()=>B.me.ruolo==='Proprietario'||B.me.ruolo==='Ufficio';
+function oMenu(){
+  open(`<div class="shead"><h3>Altro<br><span class="mute">${esc(B.me.nome)} · ${esc(B.me.ruolo)}</span></h3><button class="ib" data-close aria-label="Chiudi">✕</button></div><div class="list">
+  ${TELEFONO?'':`<button class="btn" style="width:100%" data-wamodo="1">WhatsApp su questo computer: <b>&nbsp;${waModo()==='app'?'App WhatsApp':'Sito web'}&nbsp;</b> · cambia</button>`}
+  ${B.me.gestore||B.me.ruolo==='Tatuatore'||B.me.ruolo==='Piercer'?'<button class="btn" style="width:100%" data-ferie="1">🏖 Ferie'+(B.me.gestore?'':' (le mie)')+'</button>':''}
+  <button class="btn" style="width:100%" data-reg="1">Registro operazioni${TUTTE()?' e "torna a un orario"':' (annulla le tue)'}</button>
+  ${B.me.ruolo==='Proprietario'||B.me.ruolo==='Ufficio'?'<button class="btn gold" style="width:100%" data-rgio="1">Chiusura giornata (quote tatuatori)</button>':B.me.ruolo==='Tatuatore'?'<button class="btn gold" style="width:100%" data-rgio="1">La mia chiusura giornata</button>':''}
+  ${B.me.gestore?'<button class="btn gold" style="width:100%" data-buoni="1">🎁 Buoni regalo</button>':''}
+  ${B.me.ruolo==='Proprietario'?'<button class="btn gold" style="width:100%" data-sbuoni="1">Statistiche buoni regalo</button>':''}
+  ${B.me.ruolo==='Proprietario'?'<button class="btn gold" style="width:100%" data-rinc="1">Report incassi e percentuali</button>':''}
+  ${B.me.gestore?'<button class="btn" style="width:100%" data-rprod="1">Produttività tatuatori</button><button class="btn" style="width:100%" data-rcli="1">Report clienti e fedeltà</button><button class="btn" style="width:100%" data-rpie="1">Report piercing</button><button class="btn" style="width:100%" data-rep="1">Report del mese (conteggi)</button><button class="btn" style="width:100%" data-nsl="1">Registro no-show</button>':''}</div>`);
+}
+let REG=[];
+const quandoIt=q=>`${itDate(q.slice(0,10))} ${q.slice(11,16)}`;
+const regCard=(x,btn)=>`<div class="card"><div class="mute">${esc(quandoIt(x.q))} · ${esc(x.chi)}</div><div style="margin:4px 0">${esc(x.desc)}</div>${x.ann?`<span class="p grey">${esc(x.ann)}</span>`:''}${btn&&x.ok?`<div class="acts"><button class="btn" data-undo="${x.r}">Annulla questa</button></div>`:''}${btn&&x.perche?`<div class="mute">${esc(x.perche)}</div>`:''}</div>`;
+async function oRegistro(){
+  open('<p class="mute">Caricamento…</p>');
+  try{REG=await call('registro',token)}catch(e){open(`<p class="err">${esc(e.message)}</p>`);return}
+  const n=new Date(),ora=`${pad(n.getHours())}:${pad(Math.floor(n.getMinutes()/15)*15)}`;
+  open(`<div class="shead"><h3>Registro operazioni</h3><button class="ib" data-close aria-label="Chiudi">✕</button></div>
+  ${TUTTE()?`<fieldset class="box"><legend>Torna a un orario</legend><p class="mute" style="margin:0 0 8px">Annulla tutto quello che si può fatto <b>dopo</b> l'orario scelto (massimo 7 giorni). Prima ti mostro l'elenco; prima di eseguire viene fatto un backup.</p>
+   <div class="row2"><div class="f"><label for="tgd">Giorno</label><input id="tgd" type="date" value="${B.oggi}" max="${B.oggi}"></div><div class="f"><label for="tgo">Ora</label><select id="tgo">${(()=>{let o='';for(let m=0;m<24*60;m+=15)o+=`<option ${toT(m)===ora?'selected':''}>${toT(m)}</option>`;return o})()}</select></div></div>
+   <div id="tgres"></div><div class="acts"><button class="btn" id="tgprev">Vedi cosa verrebbe annullato</button></div></fieldset>`:`<p class="mute">Puoi annullare le tue operazioni delle ultime 24 ore. Per il resto chiedi all'ufficio.</p>`}
+  <div id="undomsg"></div>
+  <div class="list">${REG.length?REG.map(x=>regCard(x,true)).join(''):'<div class="empty">Nessuna operazione.</div>'}</div>`);
+  if(TUTTE())$('#tgprev').onclick=anteprimaTorna;
+}
+async function anteprimaTorna(){
+  const q=$('#tgd').value+'T'+$('#tgo').value,box=$('#tgres');box.innerHTML='';
+  let r;try{r=await busy(call('anteprimaTorna',token,q))}catch(e){box.innerHTML=`<p class="err">${esc(e.message)}</p>`;return}
+  if(!r.si.length&&!r.no.length){box.innerHTML='<p class="mute">Dopo quell\'orario non c\'è niente da annullare.</p>';return}
+  box.innerHTML=`${r.si.length?`<div class="alert orange"><b>Verranno annullate ${r.si.length} operazioni, dalla più recente:</b></div>${r.si.map(x=>regCard(x,false)).join('')}`:''}
+   ${r.no.length?`<div class="alert"><b>Queste NON tornano indietro (${r.no.length}):</b>${r.no.map(x=>`<div style="margin-top:6px">${esc(quandoIt(x.q))} · ${esc(x.desc)}<br><span class="mute">${esc(x.perche)}</span></div>`).join('')}</div>`:''}
+   <p class="mute">Le mail già partite ai clienti non si possono ritirare.</p>
+   ${r.si.length?`<div class="acts"><button class="btn red" id="tggo">Torna alle ${esc($('#tgo').value)} del ${esc(itDate($('#tgd').value))}</button></div>`:''}`;
+  if($('#tggo'))$('#tggo').onclick=async e=>{const b=e.target;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Sicuro? Tocca di nuovo';return}
+    let x;try{x=await busy(call('tornaA',token,q))}catch(er){box.innerHTML=`<p class="err">${esc(er.message)}</p>`;return}
+    await oRegistro();
+    $('#undomsg').innerHTML=`<div class="alert ${x.saltate.length?'orange':''}"><b>Annullate ${x.fatte} operazioni.</b>${x.backup?'<div class="mute">Backup di sicurezza: '+esc(x.backup)+'</div>':''}${x.avvisi.map(a=>`<div style="margin-top:6px">• ${esc(a)}</div>`).join('')}${x.saltate.length?`<div style="margin-top:8px"><b>Non annullate:</b></div>`+x.saltate.map(s=>`<div style="margin-top:4px">• ${esc(s.desc)}<br><span class="mute">${esc(s.perche)}</span></div>`).join(''):''}</div>`;
+    sheet.scrollTop=0;render()};
+}
+async function annullaUna(b){
+  const x=REG.find(r=>String(r.r)===b.dataset.undo);
+  if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Sicuro? Tocca di nuovo';return}
+  let r;try{r=await busy(call('annullaOperazione',token,x.r,x.q))}catch(e){toast(e.message);b.textContent=e.message.length<60?e.message:'Non annullata';b.disabled=true;return}
+  await oRegistro();
+  $('#undomsg').innerHTML=`<div class="alert"><b>Annullata: ${esc(x.desc)}</b>${r.avvisi.map(a=>`<div style="margin-top:6px">• ${esc(a)}</div>`).join('')}</div>`;
+  sheet.scrollTop=0;render();
+}
+async function oReport(ym){
+  ym=ym||B.oggi.slice(0,7);
+  open('<p class="mute">Caricamento…</p>');
+  let r;try{r=await call('reportMese',token,ym)}catch(e){open(`<p class="err">${esc(e.message)}</p>`);return}
+  const mesi=[];{const d=parse(B.oggi.slice(0,7)+'-01');d.setMonth(d.getMonth()+2);for(let i=0;i<15;i++){mesi.push(fmt(d).slice(0,7));d.setMonth(d.getMonth()-1)}}
+  const nomeM=m=>MM[+m.slice(5)-1]+' '+m.slice(0,4);
+  const eur=n=>Math.round(n).toLocaleString('it-IT')+' €';
+  const riga=(k,v,cls)=>`<div class="t"${cls?` style="${cls}"`:''}><span>${k}</span><b>${v}</b></div>`;
+  open(`<div class="shead"><h3>Report del mese</h3><button class="ib" data-close aria-label="Chiudi">✕</button></div>
+  <div class="f"><label for="rpm">Mese</label><select id="rpm">${mesi.map(m=>`<option value="${m}" ${m===ym?'selected':''}>${nomeM(m)}</option>`).join('')}</select></div>
+  ${r.righe.length<2?'<div class="empty">Nessun appuntamento in questo mese.</div>':`<div class="list">${r.righe.map(x=>`<div class="card"${x.id?'':' style="border-color:var(--gold)"'}><div class="t"><strong>${esc(x.nome)}</strong></div>
+   ${riga('Lavori eseguiti',`${x.completati} <span class="mute">(${x.tattoo} tattoo · ${x.piercing} piercing)</span>`)}
+   ${x.ritocchi?riga('di cui ritocchi',x.ritocchi):''}
+   ${r.soldi?riga('Pagato (tattoo)',eur(x.incassato))+riga('Preventivi dei tattoo eseguiti',eur(x.preventivi)):''}
+   ${x.senzaInc?riga('⚠︎ Tattoo chiusi senza totale',x.senzaInc,'color:var(--red)'):''}
+   ${riga('No-show',x.noShow+(r.soldi&&x.capTrattenute?` <span class="mute">· caparre trattenute ${eur(x.capTrattenute)}</span>`:''))}
+   ${riga('Annullati',x.annullati)}
+   ${x.prenotati?riga('Ancora da fare',x.prenotati):''}
+   ${x.daChiudere?riga('⚠︎ Passati ma non chiusi',x.daChiudere,'color:var(--red)'):''}
+   ${Object.keys(x.prov).length?`<div class="mute" style="margin-top:6px">Provenienza: ${Object.entries(x.prov).sort((a,b)=>b[1]-a[1]).map(([k,v])=>esc(k)+' '+v).join(' · ')}</div>`:''}</div>`).join('')}</div>
+   <p class="mute">"Passati ma non chiusi" sono appuntamenti con data passata ancora "prenotato": finché non li segni completati o no-show, il report non è completo.${r.soldi?' I conti con le percentuali sono nel "Report incassi".':''} La provenienza conta tutti gli appuntamenti del mese tranne gli annullati.</p>`}`);
+  $('#rpm').onchange=e=>oReport(e.target.value);
+}
+async function oNoShow(){
+  open('<p class="mute">Caricamento…</p>');
+  let l;try{l=await call('elencoNoShow',token)}catch(e){open(`<p class="err">${esc(e.message)}</p>`);return}
+  open(`<div class="shead"><h3>Registro no-show</h3><button class="ib" data-close aria-label="Chiudi">✕</button></div>
+  <p class="mute">Ultimi 12 mesi. In rosso chi ha già un nuovo appuntamento.</p>
+  <div class="list">${l.length?l.map(x=>`<div class="card"${x.pross?' style="border-color:var(--red)"':''}><div class="t"><strong>${esc(x.nome)}</strong>${x.volte>1?`<span class="p red">${x.volte} volte</span>`:''}</div>
+   <div class="mute">${esc(itDate(x.data))} ${esc(x.ora)} · ${esc(x.artista)} · ${x.cap?(x.ver?'caparra '+x.cap+'€ trattenuta':'caparra '+x.cap+'€ mai versata'):'senza caparra'} · +${esc(x.pref)} ${esc(x.tel)}</div>
+   ${x.pross?`<div class="alert red" style="margin:8px 0 0"><b>Ha già un nuovo appuntamento: ${esc(itDate(x.pross.data))} ${esc(x.pross.ora)} con ${esc(x.pross.artista)}</b>${x.pross.cap?(x.pross.ver?'Caparra '+x.pross.cap+'€ versata.':'Caparra '+x.pross.cap+'€ NON ancora versata.'):'Nessuna caparra.'}</div>`:''}
+   <div class="acts"><button class="btn" data-c="${esc(x.cliente)}">Scheda cliente</button>${x.pross?`<button class="btn" data-goapp="${esc(x.pross.id)}" data-day="${esc(x.pross.data)}">Apri il nuovo appuntamento</button>`:''}</div></div>`).join(''):'<div class="empty">Nessun no-show negli ultimi 12 mesi.</div>'}</div>`);
+}
+
+/* ---------- report con periodo ---------- */
+let PER=null;
+function presets(){const o=B.oggi,y=+o.slice(0,4),d=parse(o.slice(0,7)+'-01');const ini=fmt(d);d.setMonth(d.getMonth()-1);const pi=fmt(d);const pf=add(ini,-1);
+  const y12=parse(o);y12.setFullYear(y12.getFullYear()-1);
+  return [['anno',"Quest'anno",y+'-01-01',o],['mese','Questo mese',ini,o],['mesep','Mese scorso',pi,pf],['12m','Ultimi 12 mesi',add(fmt(y12),1),o],['annop','Anno scorso',(y-1)+'-01-01',(y-1)+'-12-31'],['annop2',(y-2)+'',(y-2)+'-01-01',(y-2)+'-12-31'],['custom','Scegli date…']]}
+function perHtml(){if(!PER){const p=presets()[0];PER={k:p[0],da:p[2],al:p[3]}}
+  return `<div class="f"><label for="pk">Periodo</label><select id="pk">${presets().map(p=>`<option value="${p[0]}" ${p[0]===PER.k?'selected':''}>${p[1]}</option>`).join('')}</select></div>
+  <div class="row2" id="pcust" ${PER.k==='custom'?'':'hidden'}><div class="f"><label for="pda">Dal</label><input id="pda" type="date" value="${PER.da}"></div><div class="f"><label for="pal">Al</label><input id="pal" type="date" value="${PER.al}"></div></div>
+  <p class="mute" style="margin:-4px 0 10px">${itDate(PER.da)} – ${itDate(PER.al)}</p>`}
+function perBind(rifai){$('#pk').onchange=e=>{const p=presets().find(x=>x[0]===e.target.value);if(p[0]==='custom'){PER.k='custom';$('#pcust').hidden=false;return}PER={k:p[0],da:p[2],al:p[3]};rifai()};
+  ['pda','pal'].forEach(i=>$('#'+i).onchange=()=>{if($('#pda').value&&$('#pal').value){PER={k:'custom',da:$('#pda').value,al:$('#pal').value};rifai()}})}
+const EUR=n=>(Math.round(n*100)/100).toLocaleString('it-IT',{minimumFractionDigits:0,maximumFractionDigits:2})+' €';
+async function oGiorno(g){
+  let r;try{r=await busy(call('chiusuraGiorno',token,g))}catch(e){toast(e.message);return}
+  const sp=n=>{const d=new Date(r.data+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+  const voce=(x,extra)=>`<div class="t"><span>${esc(x.ora)} · ${esc(x.cliente)}${x.ritocco?' · ritocco':''}</span>${extra}</div>`;
+  open(`<div class="shead"><h3>Chiusura giornata<br><span class="mute">${esc(itDate(r.data))}</span></h3><button class="ib" data-close aria-label="Chiudi">✕</button></div>
+  <div class="acts" style="margin:0 0 10px"><button class="btn" data-rgio="${sp(-1)}">‹ Giorno prima</button><button class="btn" data-rgio="${B.oggi}">Oggi</button><button class="btn" data-rgio="${sp(1)}">Giorno dopo ›</button></div>
+  ${r.totale&&r.righe.length>1?`<div class="sec"><h4>Totale giornata</h4><div class="card">${kv('Totale pagato dai clienti',EUR(r.totale.pagato),'font-size:17px')}${kv('Quote tatuatori',EUR(r.totale.quotaTat))}${kv('Quota studio',EUR(r.totale.quotaStudio),'font-size:17px')}${r.totale.capTrattenute?kv('Caparre trattenute · allo studio',EUR(r.totale.capTrattenute)):''}${r.totale.senzaPerc.length?kv('⚠︎ Senza percentuale',esc(r.totale.senzaPerc.join(', ')),'color:var(--red)'):''}</div></div>`:''}
+  ${r.righe.length?r.righe.map(x=>`<div class="sec"><h4>${esc(x.nome)}${x.pct!==null?` · ${x.pct}%`:''}</h4><div class="card">
+    ${x.lavori.map(v=>voce(v,`<b style="white-space:nowrap">${EUR(v.totale)}</b>`)).join('')||'<div class="mute">Nessun lavoro chiuso.</div>'}
+    <hr style="border:0;border-top:1px solid var(--line);margin:8px 0">
+    ${kv('Totale pagato dai clienti',EUR(x.totale))}
+    ${x.pct!==null?kv(`Quota ${esc(x.nome)} (${x.pct}%)`,EUR(x.quotaTat),'font-size:17px')+kv(`Quota studio (${100-x.pct}%)`,EUR(x.quotaStudio)):kv('⚠︎ Manca la percentuale','impostala in Staff','color:var(--red)')}
+    ${x.capTrattenute?kv('Caparre trattenute (no-show/annullati) · allo studio',EUR(x.capTrattenute)):''}
+    ${x.senzaTotale.length?`<div style="color:var(--red);margin-top:8px"><b>⚠︎ Chiusi senza totale: scrivilo prima di fare i conti</b></div>${x.senzaTotale.map(v=>`<button class="btn" style="width:100%;margin-top:6px" data-goapp="${v.id}" data-day="${r.data}">${esc(v.ora)} · ${esc(v.cliente)} → scrivi il totale</button>`).join('')}`:''}
+    ${x.daChiudere.length?`<div style="color:var(--red);margin-top:8px"><b>⚠︎ Ancora da chiudere</b></div>${x.daChiudere.map(v=>`<button class="btn" style="width:100%;margin-top:6px" data-goapp="${v.id}" data-day="${r.data}">${esc(v.ora)} · ${esc(v.cliente)} → segna completato</button>`).join('')}`:''}
+  </div></div>`).join(''):(r.soloMio?'<p class="mute">Nessun tuo tattoo in questo giorno.</p>':'<p class="mute">Nessun tattoo in questo giorno.</p>')}`);
+}
+const kv=(k,v,st)=>`<div class="t"${st?` style="${st}"`:''}><span>${k}</span><b style="white-space:nowrap">${v}</b></div>`;
+async function apriReport(titolo,fn,args,disegna){
+  open('<p class="mute">Caricamento…</p>');perHtml();
+  let r;try{r=await call(fn,token,PER.da,PER.al,...(args||[]))}catch(e){open(`<div class="shead"><h3>${titolo}</h3><button class="ib" data-close aria-label="Chiudi">✕</button></div>${perHtml()}<p class="err">${esc(e.message)}</p>`);perBind(()=>apriReport(titolo,fn,args,disegna));return}
+  open(`<div class="shead"><h3>${titolo}</h3><button class="ib" data-close aria-label="Chiudi">✕</button></div>${perHtml()}${disegna(r)}`);
+  perBind(()=>apriReport(titolo,fn,args,disegna));
+}
+function oProd(ord){ord=ord||'lavori';
+  apriReport('Produttività tatuatori','reportTatuatori',[],r=>{
+    const l=r.righe.slice().sort((a,b)=>b[ord]-a[ord]||b.lavori-a.lavori);
+    const med=['🥇','🥈','🥉'];
+    return `<div class="f"><label for="pord">Classifica per</label><select id="pord">${[['lavori','Lavori eseguiti'],['clienti','Clienti diversi'],['giorni','Giorni lavorati'],['nuovi','Clienti nuovi portati']].map(([k,t])=>`<option value="${k}" ${k===ord?'selected':''}>${t}</option>`).join('')}</select></div>
+    ${l.length?`<div class="list">${l.map((x,i)=>`<div class="card"><div class="t"><strong>${med[i]||(i+1)+'.'} ${esc(x.nome)}</strong>${x.attivo?'':'<span class="p grey">non attivo</span>'}</div>
+     ${kv('Lavori eseguiti',x.lavori+(x.ritocchi?` <span class="mute">+ ${x.ritocchi} ritocchi</span>`:''))}${kv('Giorni lavorati',x.giorni)}${kv('Clienti diversi',x.clienti)}
+     ${kv('Clienti nuovi per lo studio',x.nuovi)}${kv('Tornati da lui/lei',x.tornatiDaLui)}${kv('Arrivati da un collega',x.daCollega)}${kv('No-show',x.noShow+` <span class="mute">(${x.pctNoShow}%)</span>`)}${kv('Annullati',x.annullati)}</div>`).join('')}</div>`:'<div class="empty">Nessun tattoo in questo periodo.</div>'}
+    <p class="mute">Solo tattoo. I ritocchi non contano come lavori.</p>`});
+  setTimeout(()=>{const s=$('#pord');if(s)s.onchange=e=>oProd(e.target.value)},400);
+}
+/* ---------- buoni regalo ---------- */
+let BUONI=[],BF='attivi';
+const STB={attivo:['ok','attivo'],usato:['grey','usato'],scaduto:['red','scaduto'],annullato:['grey','annullato']};
+const mailSt=t=>!t?'<span class="mute">da inviare</span>':/^inviata/.test(t)?'✓ '+esc(t.replace('inviata ','').split(' ')[0].split('-').reverse().join('/')):esc(t);
+function cardBuono(x){
+  const st=STB[x.stato]||['grey',x.stato],presto=x.stato==='attivo'&&x.giorni<=30;
+  const tel=p=>p.tel?`<a href="tel:+${esc(p.pref||'39')}${esc(p.tel)}">${esc(p.tel)}</a>`:'';
+  return `<div class="card"><div class="t"><strong>${esc(x.ben.nome)}</strong><span class="p ${presto?'orange':st[0]}">${presto?'scade tra '+x.giorni+' gg':st[1]}</span></div>
+   ${kv('Tipo',x.tipo)}${kv('Importo',EUR(x.importo))}${kv('Regalo di',esc(x.acq.nome))}${kv('Scade il',esc(itDate(x.scadenza)))}
+   <details style="margin-top:6px"><summary class="mute">Dettagli</summary>
+    ${kv('Codice',esc(x.codice))}${kv('Emesso il',esc(itDate(x.emesso)))}${kv('Consegna al beneficiario',esc(itDate(x.consegna)))}${kv('Pagato con',esc(x.pag||'—'))}
+    ${kv('Chi riceve',tel(x.ben)+(x.ben.mail?'<br>'+esc(x.ben.mail):''))}${kv('Chi acquista',tel(x.acq)+(x.acq.mail?'<br>'+esc(x.acq.mail):''))}
+    ${kv('Mail acquirente',mailSt(x.mailAcq))}${x.senzaMail?kv('WhatsApp consegna',x.waConsegna?esc(x.waConsegna):'<span class="mute">da inviare</span>')+kv('WhatsApp scadenza',x.waScadenza?esc(x.waScadenza):'<span class="mute">—</span>'):kv('Mail al beneficiario',mailSt(x.mailBen))}${kv('Avviso scadenza',mailSt(x.mailScad))}
+    ${x.stato==='usato'?kv('Usato il',esc(itDate(x.usatoIl))+' · '+esc(x.usatoDa||'')+(x.app?' · come caparra':'')):''}
+    ${x.note?`<p class="mute">${esc(x.note)}</p>`:''}${storicoHtml(x)}</details>${incassoHtml(x)}
+   <div class="acts">${x.stato==='attivo'?`<button class="btn" data-busato="${x.id}">Segna come usato</button>`:''}
+    ${B.me.ruolo==='Proprietario'&&x.stato==='usato'?`<button class="btn" data-briatt="${x.id}">Rimetti attivo</button>`:''}
+    ${B.me.ruolo==='Proprietario'&&x.stato==='attivo'?`<button class="btn red" data-bann="${x.id}">Annulla buono</button>`:''}</div></div>`}
+async function oBuoni(){
+  open('<p class="mute">Caricamento…</p>');
+  try{BUONI=await call('elencoBuoni',token)}catch(e){open(`<p class="err">${esc(e.message)}</p>`);return}
+  const n=f=>BUONI.filter(f).length,att=x=>x.stato==='attivo',pre=x=>att(x)&&x.giorni<=30;
+  const F={attivi:['Attivi',att],presto:['In scadenza',pre],usati:['Usati',x=>x.stato==='usato'],pierc:['Piercing',x=>x.tipo==='Piercing'&&x.stato!=='annullato'],dacons:['Da consegnare',x=>x.stato==='attivo'&&x.senzaMail&&!x.importato&&!x.waConsegna],scaduti:['Scaduti',x=>x.stato==='scaduto'],tutti:['Tutti',x=>true]};
+  const sosp=BUONI.filter(att).reduce((s,x)=>s+x.importo,0);
+  open(`<div class="shead"><h3>Buoni regalo<br><span class="mute">${n(att)} attivi · ${EUR(sosp)} da usare</span></h3><button class="ib" data-close aria-label="Chiudi">✕</button></div>
+   <div class="acts" style="margin:0 0 10px"><button class="btn gold" id="bnew">+ Nuovo buono</button></div>
+   <div class="chips">${Object.entries(F).map(([k,[t,f]])=>`<button data-bf="${k}" aria-pressed="${BF===k}">${t} <span class="cn">${n(f)}</span></button>`).join('')}</div>
+   <div class="f"><input id="bq" placeholder="Cerca nome, telefono o codice" autocomplete="off"></div><div id="blist" class="list"></div>`);
+  const draw=()=>{const q=$('#bq').value.trim().toLowerCase(),qn=q.replace(/\D/g,'');
+    const l=BUONI.filter(F[BF][1]).filter(x=>!q||[x.ben.nome,x.acq.nome,x.codice].join(' ').toLowerCase().includes(q)||(qn.length>3&&(x.ben.tel+' '+x.acq.tel).includes(qn)));
+    if(BF==='attivi'||BF==='presto')l.sort((a,b)=>String(a.scadenza).localeCompare(String(b.scadenza)));
+    $('#blist').innerHTML=l.length?l.map(cardBuono).join(''):'<div class="empty">Nessun buono.</div>';
+    $('#blist').querySelectorAll('[data-busato]').forEach(b=>b.onclick=async()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Sicuro? Tocca di nuovo';return}
+      try{await busy(call('segnaBuonoUsato',token,b.dataset.busato,''))}catch(e){toast(e.message);return}toast('Buono segnato come usato');oBuoni()});
+    $('#blist').querySelectorAll('[data-briatt]').forEach(b=>b.onclick=async()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Sicuro? Tocca di nuovo';return}
+      try{await busy(call('riattivaBuono',token,b.dataset.briatt))}catch(e){toast(e.message);return}toast('Buono di nuovo attivo');oBuoni()});
+    $('#blist').querySelectorAll('[data-bann]').forEach(b=>b.onclick=async()=>{const m=prompt('Motivo dell\'annullamento (es. emesso per errore):');if(!m)return;
+      try{await busy(call('annullaBuono',token,b.dataset.bann,m))}catch(e){toast(e.message);return}toast('Buono annullato');oBuoni()})};
+  document.querySelectorAll('[data-bf]').forEach(b=>b.onclick=()=>{BF=b.dataset.bf;document.querySelectorAll('[data-bf]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+  $('#bq').oninput=draw;$('#bnew').onclick=()=>oNewBuono(false);draw();
+}
+function oNewBuono(solo){
+  const scad=(()=>{const d=new Date(B.oggi+'T12:00'),g=d.getDate();d.setMonth(d.getMonth()+6);if(d.getDate()!==g)d.setDate(0);return d.toISOString().slice(0,10)})();
+  const pers=(k,t)=>`<fieldset class="box"><legend>${t}</legend><input type="hidden" id="${k}id">
+    <div class="rowtel"><div class="f"><label for="${k}p">Prefisso</label><input id="${k}p" value="+39" inputmode="tel"></div><div class="f"><label for="${k}t">Cellulare</label><input id="${k}t" inputmode="tel" autocomplete="off"></div></div>
+    <div id="${k}s"></div>
+    <div class="row2"><div class="f"><label for="${k}n">Nome</label><input id="${k}n" autocomplete="off"></div><div class="f"><label for="${k}c">Cognome</label><input id="${k}c" autocomplete="off"></div></div>
+    <div class="f"><label for="${k}m">Email${k==='bb'?' <span class="mute">(facoltativa: senza mail il buono si manda su WhatsApp)</span>':''}</label><input id="${k}m" type="email" autocomplete="off"></div></fieldset>`;
+  open(`<div class="shead"><h3>Nuovo buono regalo</h3><button class="ib" data-close aria-label="Chiudi">✕</button></div>
+   <fieldset class="box"><legend>Tipo di buono</legend><div class="seg" style="margin-bottom:10px"><label><input type="radio" name="btipo" value="Tattoo"> Tattoo</label><label><input type="radio" name="btipo" value="Piercing"> Piercing</label></div></fieldset>
+   ${pers('ba','Chi lo acquista')}${pers('bb','Chi lo riceve')}
+   <label class="chk" style="margin:-4px 0 12px"><input type="checkbox" id="bsame"> Stessa email di chi acquista</label>
+   <fieldset class="box"><legend>Buono</legend>
+    <div class="row2"><div class="f"><label for="bimp">Importo €</label><input id="bimp" inputmode="decimal"></div><div class="f"><label for="bpag">Pagato con</label><select id="bpag"><option value="">Scegli…</option><option>Contanti</option><option>POS</option><option>Bonifico</option><option>Altro</option></select></div></div>
+    <div class="f"><label for="bcons">Quando lo riceve (mail al beneficiario)</label><input id="bcons" type="date" value="${B.oggi}" min="${B.oggi}" max="${scad}"></div>
+    <div class="f"><label for="bnote">Note</label><input id="bnote" autocomplete="off"></div>
+    <p class="mute" style="margin:0">Scade il <b>${itDate(scad)}</b> (6 mesi). A chi acquista arriva subito la mail con le regole; 30 giorni prima della scadenza parte l'avviso a entrambi.</p></fieldset>
+   <div class="err" id="berr"></div><div class="acts"><button class="btn gold" id="bsave">Emetti buono</button></div>`);
+  const cerca=k=>{let lt;const box=$('#'+k+'s');
+    const go=()=>{clearTimeout(lt);if($('#'+k+'id').value)return;lt=setTimeout(async()=>{
+      const q={nome:$('#'+k+'n').value,cognome:$('#'+k+'c').value,tel:$('#'+k+'t').value,email:$('#'+k+'m').value};
+      let l=[];try{l=await call('cercaClienti',token,q)}catch(e){}
+      if($('#'+k+'id').value)return;l=l.slice(0,3);
+      box.innerHTML=l.length?`<div class="alert orange" style="margin:0 0 10px"><b>È già in archivio?</b>${l.map(c=>`<div class="sgi">${sugCard(c)}<div class="acts"><button type="button" class="btn gold" data-bpick="${c.id}">Usa questo</button></div></div>`).join('')}</div>`:'';
+      box.querySelectorAll('[data-bpick]').forEach(b=>b.onclick=async()=>{let c;try{c=await busy(call('schedaCliente',token,b.dataset.bpick))}catch(e){toast(e.message);return}
+        $('#'+k+'id').value=c.id;$('#'+k+'n').value=c.nome||'';$('#'+k+'c').value=c.cognome||'';$('#'+k+'p').value='+'+String(c.pref||'39').replace(/^\+/,'');$('#'+k+'t').value=c.tel||'';$('#'+k+'m').value=c.mail||'';
+        box.innerHTML=`<div class="alert blue" style="margin:0 0 10px"><b>Dati presi dall'anagrafica</b><div class="acts"><button type="button" class="btn" data-bun="1">Non è lui/lei</button></div></div>`;
+        box.querySelector('[data-bun]').onclick=()=>{$('#'+k+'id').value='';box.innerHTML=''};
+        if(k==='ba'&&$('#bsame').checked)$('#bbm').value=$('#bam').value})},400)};
+    ['n','c','t','m'].forEach(x=>$('#'+k+x).addEventListener('input',()=>{if($('#'+k+'id').value){$('#'+k+'id').value='';box.innerHTML=''}go()}))};
+  cerca('ba');cerca('bb');
+  $('#bsame').onchange=e=>{$('#bbm').value=e.target.checked?$('#bam').value:'';$('#bbm').readOnly=e.target.checked};
+  $('#bam').addEventListener('input',()=>{if($('#bsame').checked)$('#bbm').value=$('#bam').value});
+  const p=k=>({id:$('#'+k+'id').value,nome:$('#'+k+'n').value,cognome:$('#'+k+'c').value,pref:$('#'+k+'p').value,tel:$('#'+k+'t').value,mail:$('#'+k+'m').value});
+  $('#bsave').onclick=async()=>{$('#berr').textContent='';$('#bsave').disabled=true;
+    try{const r=await busy(call('nuovoBuono',token,{tipo:(document.querySelector('input[name=btipo]:checked')||{}).value||'',acq:p('ba'),ben:p('bb'),importo:$('#bimp').value,pag:$('#bpag').value,consegna:$('#bcons').value,note:$('#bnote').value}));
+      toast('Buono emesso, scade il '+itDate(r.scadenza));if(solo)close();else{BF='attivi';oBuoni()}}
+    catch(e){$('#berr').textContent=e.message;$('#bsave').disabled=false}};
+}
+async function oStatBuoni(anno){
+  open('<p class="mute">Caricamento…</p>');
+  let r;try{r=await call('statisticheBuoni',token,anno||'')}catch(e){open(`<p class="err">${esc(e.message)}</p>`);return}
+  const T=r.tot,MS=['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
+  const max=Math.max(1,...r.mesi.map(m=>Math.max(m.emessiE,m.usatiE,m.scadutiE)));
+  const bar=(v,c)=>`<div style="height:6px;border-radius:3px;background:${c};width:${Math.max(v?3:0,v/max*100)}%;margin:2px 0"></div>`;
+  open(`<div class="shead"><h3>Statistiche buoni regalo</h3><button class="ib" data-close aria-label="Chiudi">✕</button></div>
+   <div class="f"><label for="sban">Anno</label><select id="sban">${r.anni.map(y=>`<option ${y===r.anno?'selected':''}>${y}</option>`).join('')}</select></div>
+   <div class="card" style="border-color:var(--gold)"><div class="t"><strong>Anno ${esc(r.anno)}</strong></div>
+    ${kv('Emessi',T.emessiN+' · '+EUR(T.emessiE))}${kv('Usati',T.usatiN+' · '+EUR(T.usatiE))}${kv('Scaduti senza uso',T.scadutiN+' · '+EUR(T.scadutiE))}
+    ${kv('Usati sul totale emessi nell\'anno',r.tassoUso+'%')}
+    ${r.perTipo?kv('di cui buoni tattoo',r.perTipo.Tattoo.emessiN+' · '+EUR(r.perTipo.Tattoo.emessiE))+kv('di cui buoni piercing',r.perTipo.Piercing.emessiN+' · '+EUR(r.perTipo.Piercing.emessiE))+kv('Buoni piercing non ancora incassati dalla piercer',r.pzDaIncassareN+' · '+EUR(r.pzDaIncassareE),r.pzDaIncassareN?'color:var(--red)':''):''}
+    ${r.pagamenti.map(p=>kv('Incassato con '+esc(p.pag),EUR(p.euro))).join('')}</div>
+   <div class="card"><div class="t"><strong>Oggi in sospeso</strong></div>${kv('Buoni attivi',r.attiviN+' · '+EUR(r.attiviE))}${kv('Di cui scadono entro 30 giorni',r.in30N+' · '+EUR(r.in30E))}</div>
+   <div class="sec"><h4>Mese per mese</h4><p class="mute" style="margin:0 0 8px"><span style="color:var(--gold)">■</span> emessi · <span style="color:#9eeec1">■</span> usati · <span style="color:#ffc4c4">■</span> scaduti</p>
+    ${r.mesi.map((m,i)=>m.emessiN||m.usatiN||m.scadutiN?`<div style="margin-bottom:10px"><div class="t"><b>${MS[i]}</b><span class="mute">${m.emessiN} emessi ${EUR(m.emessiE)} · ${m.usatiN} usati ${EUR(m.usatiE)}${m.scadutiN?' · '+m.scadutiN+' scaduti '+EUR(m.scadutiE):''}</span></div>${bar(m.emessiE,'var(--gold)')}${bar(m.usatiE,'#9eeec1')}${m.scadutiE?bar(m.scadutiE,'#ffc4c4'):''}</div>`:'').join('')||'<div class="empty">Nessun buono in questo anno.</div>'}</div>
+   <p class="mute">Emessi: per data di emissione. Usati: per data d'uso. Scaduti: per data di scadenza (soldi incassati senza servizio). I buoni annullati non contano.</p>`);
+  $('#sban').onchange=e=>oStatBuoni(e.target.value);
+}
+function oIncassi(){
+  apriReport('Incassi e percentuali','reportIncassi',[],r=>{
+    const T=r.tot;
+    return `<div class="card" style="border-color:var(--gold)"><div class="t"><strong>Totale studio</strong></div>
+     ${kv('Pagato dai clienti (tattoo)',EUR(T.pagato))}${kv('Quote ai tatuatori',EUR(T.quotaTat))}${kv('Quota studio sui lavori',EUR(T.quotaStudio))}${kv('Caparre trattenute (no-show e annullati)',EUR(T.capTrattenute))}
+     ${kv('Incasso dello studio',EUR(T.incassoStudio),'font-size:17px')}${T.senzaPercEuro?kv('⚠︎ Da ripartire (manca la percentuale)',EUR(T.senzaPercEuro),'color:var(--red)'):''}
+     <div class="mute" style="margin-top:6px">${T.lavori} lavori · ${T.ritocchi} ritocchi</div></div>
+    ${r.nMancanti?`<div class="alert red"><b>${r.nMancanti} lavori non contati bene</b>${r.mancanti.slice(0,20).map(m=>`<div style="margin-top:4px">${esc(itDate(m.data))} · ${esc(m.cliente)} · ${esc(m.artista)} · <b>${esc(m.motivo)}</b></div>`).join('')}</div>`:''}
+    <div class="list">${r.righe.map(x=>`<div class="card"><div class="t"><strong>${esc(x.nome)}</strong><span class="p">${x.pct.length?x.pct.join('% → ')+'%':'% mancante'}</span></div>
+     ${kv('Lavori',x.lavori+(x.ritocchi?` <span class="mute">+ ${x.ritocchi} ritocchi</span>`:''))}${kv('Pagato dai clienti',EUR(x.pagato))}${kv('Quota tatuatore',EUR(x.quotaTat))}${kv('Quota studio',EUR(x.quotaStudio))}
+     ${x.capTrattenute?kv('Caparre trattenute allo studio',EUR(x.capTrattenute)):''}
+     ${x.senzaSaldo?kv('⚠︎ Lavori senza totale',x.senzaSaldo,'color:var(--red)'):''}${x.senzaPerc?kv('⚠︎ Senza percentuale',EUR(x.senzaPercEuro),'color:var(--red)'):''}</div>`).join('')||'<div class="empty">Nessun tattoo in questo periodo.</div>'}</div>
+    <div class="sec"><h4>Percentuali in vigore oggi</h4>${r.attuali.map(a=>`<div class="t"><span>${esc(a.nome)}</span><b>${a.pct===null?'<span style="color:var(--red)">non impostata</span>':a.pct+'%'}</b></div>`).join('')}<p class="mute">Si cambiano da ⚙︎ Staff. Ogni lavoro usa la percentuale valida nel giorno in cui è stato fatto.</p></div>
+    <p class="mute">Totale pagato = quello scritto a fine lavoro (caparra compresa). Piercing esclusi. Le caparre di no-show e annullati restano allo studio: se una caparra è stata restituita, togli la spunta "versata" dall'appuntamento.</p>`});
+}
+function oCliRep(tipo,minL,mesi){tipo=tipo||'Tutti';minL=minL||2;mesi=mesi||12;
+  apriReport('Clienti e fedeltà','reportClienti',[minL,mesi,tipo],r=>{const S=r.sintesi;
+    const card=x=>`<div class="card"><div class="t"><strong>${esc(x.nome)}</strong><span class="p ok">${x.tot} lavori</span></div>
+      <div class="mute">${x.tattoo} tattoo · ${x.piercing} piercing · nel periodo ${x.periodo} · cliente dal ${esc(itDate(x.primo))} · ultimo ${esc(itDate(x.ultimo))}${x.prossimo?' · prossimo '+esc(itDate(x.prossimo)):''}</div>
+      <div class="mute">Con: ${esc(x.artisti)}${r.soldi&&x.spesa!==undefined?' · speso '+EUR(x.spesa):''}</div><div class="acts"><button class="btn" data-c="${esc(x.id)}">Scheda cliente</button></div></div>`;
+    return `<div class="row2"><div class="f"><label for="ctipo">Lavori</label><select id="ctipo">${['Tutti','Tattoo','Piercing'].map(t=>`<option ${t===r.tipo?'selected':''}>${t}</option>`).join('')}</select></div><div class="f"><label for="cmin">Fedele da (lavori)</label><select id="cmin">${[2,3,4,5,6,8,10].map(n=>`<option ${n===r.minLavori?'selected':''}>${n}</option>`).join('')}</select></div></div>
+     <div class="card"><div class="t"><strong>Nel periodo</strong></div>${kv('Clienti che hanno fatto almeno un lavoro',S.attivi)}${kv('Nuovi',S.nuovi)}${kv('Già clienti (tornati)',S.ritorno+` <span class="mute">(${S.pctRitorno}%)</span>`)}${kv('Con 2 o più lavori nel periodo',S.piuDiUno+` <span class="mute">(${S.pctPiuDiUno}%)</span>`)}${kv('Lavori eseguiti',S.lavori)}</div>
+     <div class="sec"><h4>Chi sono</h4><div class="f"><label for="cnel">Mostra</label><select id="cnel"><option value="tutti">Tutti i clienti del periodo (${S.attivi})</option><option value="nuovi">Nuovi (${S.nuovi})</option><option value="tornati">Già clienti, tornati (${S.ritorno})</option><option value="piu">Con 2 o più lavori nel periodo (${S.piuDiUno})</option></select></div>
+      <div class="list" id="nellist">${(r.nel||[]).map(x=>`<div class="card" data-nel="${x.nuovo?'nuovi':'tornati'}${x.periodo>=2?' piu':''}"><div class="t"><strong>${esc(x.nome)}</strong><span class="p ${x.nuovo?'ok':'grey'}">${x.nuovo?'Nuovo':'Tornato'}</span></div><div class="mute">${x.periodo} ${x.periodo===1?'lavoro':'lavori'} nel periodo · con ${esc(x.artisti)} · ultimo ${esc(itDate(x.ultimo))}</div><div class="acts"><button class="btn" data-c="${esc(x.id)}">Scheda cliente</button></div></div>`).join('')||'<div class="empty">Nessuno.</div>'}</div>${(r.nel||[]).length>=300?'<p class="mute">Mostrati i primi 300.</p>':''}</div>
+     <div class="sec"><h4>Clienti fedeli: ${r.nFedeli} (da ${r.minLavori} lavori in su, da sempre)</h4><div class="list">${r.fedeli.map(card).join('')||'<div class="empty">Nessuno.</div>'}</div>${r.nFedeli>100?'<p class="mute">Mostrati i primi 100.</p>':''}</div>
+     <div class="sec"><h4>Fedeli che non vengono da ${r.mesiAssenza} mesi: ${r.nRisentire}</h4><div class="f"><label for="cmes">Assenti da</label><select id="cmes">${[6,9,12,18,24].map(n=>`<option value="${n}" ${n===r.mesiAssenza?'selected':''}>${n} mesi</option>`).join('')}</select></div><div class="list">${r.risentire.map(card).join('')||'<div class="empty">Nessuno.</div>'}</div></div>
+     <p class="mute">"Fedele" lo decidete voi con il numero di lavori. Lavori = appuntamenti completati, ritocchi compresi.${r.soldi?' La spesa la vedi solo tu (tattoo, totale pagato).':''}</p>`});
+  setTimeout(()=>{const go=()=>oCliRep($('#ctipo').value,+$('#cmin').value,+$('#cmes').value);['ctipo','cmin','cmes'].forEach(i=>{const e=$('#'+i);if(e)e.onchange=go});
+    const n=$('#cnel');if(n)n.onchange=()=>{const v=n.value;document.querySelectorAll('#nellist [data-nel]').forEach(c=>{c.hidden=v!=='tutti'&&!c.dataset.nel.split(' ').includes(v)})}},400);
+}
+function oPierc(){
+  apriReport('Report piercing','reportPiercing',[],r=>`<div class="card">${kv('Sedute di piercing',r.fatti)}${kv('Piercing applicati in tutto',r.applicazioni)}${kv('Clienti diversi',r.clienti)}${kv('Clienti nuovi (primo piercing qui)',r.nuovi)}${kv('No-show',r.noShow)}${kv('Annullati',r.annullati)}</div>
+   <div class="sec"><h4>Per tipo</h4>${r.perTipo.map(x=>kv(esc(x.nome),x.n)).join('')||'<p class="mute">Nessuno.</p>'}</div>
+   ${r.perPiercer.length>1?`<div class="sec"><h4>Per piercer</h4>${r.perPiercer.map(x=>kv(esc(x.nome),x.n)).join('')}</div>`:''}
+   <div class="sec"><h4>Clienti più fedeli (2 o più piercing, da sempre)</h4><div class="list">${r.fedeli.map(x=>`<div class="card"><div class="t"><strong>${esc(x.nome)}</strong><span class="p ok">${x.tot} piercing</span></div><div class="mute">${esc(x.tipi)} · nel periodo ${x.periodo} · ultimo ${esc(itDate(x.ultimo))}</div><div class="acts"><button class="btn" data-c="${esc(x.id)}">Scheda cliente</button></div></div>`).join('')||'<div class="empty">Nessuno.</div>'}</div></div>
+   <p class="mute">Nessun importo: il piercing è fuori dai conti dello studio.</p>`);
+}
+
+/* ---------- staff ---------- */
+async function oBackup(){
+  open('<p class="mute">Caricamento…</p>');
+  let r;try{r=await call('elencoBackup',token)}catch(e){open(`<p class="err">${esc(e.message)}</p>`);return}
+  open(`<div class="shead"><h3>Backup</h3><button class="ib" data-close aria-label="Chiudi">✕</button></div>
+  <p>${r.attivo?'<span class="p ok">Backup notturno attivo</span> ogni notte alle 3':'<span class="p red">Backup notturno NON attivo</span>: esegui attivaBackup dall\'editor'}</p>
+  <div class="acts" style="margin-bottom:10px"><button class="btn gold" id="bnow">Fai un backup adesso</button><button class="btn" data-staff="1">Indietro</button></div>
+  <p class="mute">Ripristinare riporta <b>tutto</b> il gestionale com'era in quel momento: ciò che è stato fatto dopo sparisce dal foglio. Prima del ripristino viene salvato in automatico un backup di sicurezza dello stato attuale.</p>
+  <div class="list">${r.backup.length?r.backup.map(b=>`<div class="card"><div class="t"><span>${esc(itDate(b.quando.slice(0,10)))} alle ${esc(b.quando.slice(11))}</span><button class="btn red" data-rip="${esc(b.id)}">Ripristina</button></div><div class="mute">${esc(b.nome)}</div></div>`).join(''):'<div class="empty">Nessun backup ancora.</div>'}</div>`);
+  $('#bnow').onclick=async()=>{try{const x=await busy(call('backupOra',token));toast('Backup fatto');oBackup()}catch(e){toast(e.message)}};
+}
+async function oStaff(){
+  open('<p class="mute">Caricamento…</p>');
+  let l;try{l=await call('elencoStaff',token)}catch(e){open(`<p class="err">${esc(e.message)}</p>`);return}
+  const cardS=s=>`<div class="card"><div class="t"><strong>${esc(s.nome)}</strong><span class="p ${s.attivo?'ok':'grey'}">${s.attivo?'Attivo':'Disattivato'}</span></div><div class="mute">${esc(s.ruolo)}${(s.ruolo==='Tatuatore'||s.ruolo==='Piercer')?' · '+s.futuri+' appuntamenti futuri':''}${s.email?' · '+esc(s.email):''}</div>
+  ${s.ruolo==='Tatuatore'?`<div style="margin-top:6px">${(()=>{const c=s.perc.filter(p=>p.dal<=B.oggi).pop(),f=s.perc.filter(p=>p.dal>B.oggi);return `Percentuale: <b>${c?c.pct+'%':'<span style="color:var(--red)">non impostata</span>'}</b>${c?` <span class="mute">dal ${esc(itDate(c.dal))}</span>`:''}${f.map(p=>` <span class="mute">· ${p.pct}% dal ${esc(itDate(p.dal))}</span>`).join('')}`})()}${s.perc.length>1?`<div class="mute">Storico: ${s.perc.map(p=>p.pct+'% dal '+esc(itDate(p.dal))).join(' → ')}</div>`:''}
+   <div class="row2" id="pf${s.id}" hidden style="margin-top:6px"><div class="f"><label for="pp${s.id}">Nuova %</label><input id="pp${s.id}" inputmode="numeric" placeholder="es. 60"></div><div class="f"><label for="pd${s.id}">Valida dal</label><input id="pd${s.id}" type="date" value="${B.oggi}"></div></div>
+   <p class="err" id="pe${s.id}"></p></div>`:''}
+  <div class="acts">${s.ruolo==='Tatuatore'?`<button class="btn gold" data-perc="${s.id}">Cambia %</button>`:''}${s.ruolo!=='Proprietario'?`<select data-role="${s.id}" aria-label="Ruolo" style="width:auto">${['Tatuatore','Piercer','Ufficio','Shop manager'].map(r=>`<option ${r===s.ruolo?'selected':''}>${r}</option>`).join('')}</select>`:''}<button class="btn" data-pin="${s.id}">Nuovo PIN</button>${s.ruolo!=='Proprietario'?(s.attivo?`<button class="btn red" data-off="${s.id}">Disattiva</button>`:`<button class="btn" data-on="${s.id}">Riattiva</button>${s.eliminabile?`<button class="btn red" data-sdel="${s.id}">Elimina</button>`:''}`):''}</div></div>`;
+  const att=l.filter(s=>s.attivo),dis=l.filter(s=>!s.attivo);
+  open(`<div class="shead"><h3>Staff</h3><button class="ib" data-close aria-label="Chiudi">✕</button></div>
+  <div class="acts" style="margin-bottom:10px"><button class="btn" data-bkp="1">Backup e ripristino</button></div>
+  <div class="list">${att.map(cardS).join('')}</div>${dis.length?`<details style="margin-top:10px"><summary class="mute">Disattivati (${dis.length})</summary><div class="list" style="margin-top:8px">${dis.map(cardS).join('')}</div></details>`:''}
+
+  <div class="sec"><h4>Aggiungi persona</h4><div class="row2"><div class="f"><label for="sn">Nome</label><input id="sn"></div><div class="f"><label for="sr">Ruolo</label><select id="sr"><option value="">Scegli…</option><option>Tatuatore</option><option>Piercer</option><option>Ufficio</option><option>Shop manager</option></select></div></div>
+  <div class="row2" id="spf" hidden><div class="f"><label for="spct">Percentuale al tatuatore</label><input id="spct" inputmode="numeric" placeholder="es. 60"></div><div class="f"><label for="sdal">Valida dal</label><input id="sdal" type="date" value="${B.oggi}"></div></div>
+  <div class="f"><label for="sm">Email di contatto (facoltativa)</label><input id="sm" type="email"></div><div class="err" id="serr"></div><button class="btn gold" id="sadd">Aggiungi e crea PIN</button></div>
+  <p class="mute">Disattivare non cancella nulla: l'agenda sparisce ma lo storico resta. Il PIN compare una sola volta: comunicalo a voce.</p>`);
+  sbody.querySelectorAll('[data-sdel]').forEach(b=>b.onclick=async()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Sicuro? Tocca di nuovo';return}
+    try{await busy(call('eliminaStaff',token,b.dataset.sdel));toast('Eliminato');B=await call('avvio',token);oStaff()}catch(e){toast(e.message);oStaff()}});
+  sbody.querySelectorAll('[data-role]').forEach(el=>el.onchange=async()=>{try{await busy(call('cambiaRuolo',token,el.dataset.role,el.value));toast('Ruolo cambiato: rientrerà con il nuovo ruolo');oStaff()}catch(e){toast(e.message);oStaff()}});
+  $('#sr').onchange=e=>{$('#spf').hidden=e.target.value!=='Tatuatore'};
+  sbody.querySelectorAll('[data-perc]').forEach(b=>b.onclick=async()=>{const id=b.dataset.perc,f=$('#pf'+id);
+    if(f.hidden){f.hidden=false;b.textContent='Salva %';$('#pp'+id).focus();return}
+    try{await busy(call('salvaPercentuale',token,id,$('#pp'+id).value.trim(),$('#pd'+id).value));toast('Percentuale salvata');oStaff()}catch(e){$('#pe'+id).textContent=e.message}});
+  $('#sadd').onclick=async()=>{try{const r=await busy(call('aggiungiStaff',token,$('#sn').value,$('#sr').value,$('#sm').value,$('#sr').value==='Tatuatore'?$('#spct').value.trim():'',$('#sdal').value));showPin($('#sn').value,r.pin);B=await call('avvio',token)}catch(e){$('#serr').textContent=e.message}};
+}
+function showPin(nome,pin){open(`<div class="shead"><h3>PIN di ${esc(nome)}</h3><button class="ib" data-close aria-label="Chiudi">✕</button></div><p style="font-size:40px;letter-spacing:.3em;text-align:center;margin:20px 0">${esc(pin)}</p><p class="mute">Comunicalo a voce. Non verrà mostrato di nuovo: se si perde, crea un nuovo PIN.</p><button class="btn gold" id="pinok">Fatto</button>`);$('#pinok').onclick=()=>{close();render()}}
+
+/* ---------- clic ---------- */
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='dfz'){$('#dfzbox').hidden=!t.checked}
+  if(t.id==='dfzm'){$('#dfzab').hidden=t.value!=='altro';if(t.value==='altro')$('#dfza').focus()}
+});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  try{
+  if(d.v){view=d.v;close();render();return}
+  if('close' in d){close();return}
+  if(d.art){artSel=d.art;if(d.giorno)VAIG=d.giorno;render();return}
+  if(d.wamodo){store.set('tt_wa',waModo()==='app'?'web':'app');toast(waModo()==='app'?'WhatsApp: si apre l\'app installata su questo computer':'WhatsApp: si apre il sito di WhatsApp');oMenu();return}
+  if(d.bwa){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confermi: mandato?';return}
+    try{await busy(call('segnaWhatsAppBuono',token,d.bwa,d.bwat))}catch(er){toast(er.message);return}toast('Segnato: resta scritto chi l\'ha mandato');bannerBuoniWa();if($('#blist'))oBuoni();return}
+  if(d.pbuoni){oPBuoni();return}
+  if(d.ferie){oFerie();return}
+  if(d.fgiorno){oFerie({art:artSel,dal:d.fgiorno,al:d.fgiorno,parte:'giorno'});return}
+  if(d.rior){oRior();return}
+  if(d.fertogli){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confermi?';return}try{const r=await busy(call('togliFerie',token,d.fertogli));toast(r.appuntamenti?'Ferie tolte: gli appuntamenti tornano normali':'Ferie tolte');if(sheet.classList.contains('on'))oFerie();render()}catch(e){toast(e.message)}return}
+  if(d.rioend){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confermi: resta com\'è?';return}const inLista=!b.closest('.alert');try{await busy(call('chiudiRiorganizza',token,d.rioend));toast('Fatto');await bannerRior();if(inLista&&RIOR.length)oRior();else close();render()}catch(e){toast(e.message)}return}
+  if(d.binc){let m='';if(d.binv==='0'){m=prompt('Motivo per togliere la spunta (resta scritto nello storico):');if(m===null)return;if(m.trim().length<3){toast('Scrivi il motivo.');return}}
+    else if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confermi: importo incassato?';return}
+    try{await busy(call('segnaIncassoBuono',token,d.binc,d.binv==='1',m))}catch(er){toast(er.message);return}
+    toast(d.binv==='1'?'Segnato incassato':'Spunta tolta (resta nello storico)');if($('#blist'))oBuoni();if($('#pbuoni'))caricaPBuoni();return}
+  if(d.jump!==undefined){day=d.jump==='0'?B.oggi:add(day,+d.jump);render();window.scrollTo({top:0});return}
+  if(d.mese!==undefined){if(d.mese==='0'){day=B.oggi;VAIOGGI=true}else{const y=+day.slice(0,4),mm=+day.slice(5,7)-1+(+d.mese),dt=new Date(y,mm,1);day=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-01'}render();if(d.mese!=='0')window.scrollTo({top:0});return}
+  if(d.add){nuovo(null,{d:d.add,a:artSel==='all'?'':artSel});return}
+  if(d.a){oAppt(d.a);return}
+  if(d.c){oClient(d.c);return}
+  if(d.newfor){nuovo(JSON.parse(sheet.dataset.cli||'null'));return}
+  if(d.edit){oEdit(JSON.parse(sheet.dataset.cli||'null'));return}
+  if(d.move){oMove(d.move);return}
+  if(d.pay){if(b.disabled)return;b.disabled=true;try{await busy(call('segnaCaparra',token,d.pay))}catch(er){b.disabled=false;throw er}close();toast('Caparra segnata come versata');render();return}
+  if(d.done){$('#donebox').hidden=false;$('#cancelbox')&&($('#cancelbox').hidden=true);$('#dinc')&&$('#dinc').focus();return}
+  if(d.doneok){const v=$('#dinc')?$('#dinc').value.trim():'';if($('#dinc')&&v===''){$('#derr').textContent='Scrivi il totale pagato (0 se niente).';return}
+    {const ap=cache.find(x=>x.id===d.doneok),cv=ap&&ap.ver?ap.cap:0,n=Number(v.replace(',','.'));
+     if($('#dinc')&&!isNaN(n)&&n<cv&&b.dataset.okb!==v){b.dataset.okb=v;$('#derr').textContent=`Il totale (${n}€) è più basso della caparra versata (${cv}€). Se è giusto premi di nuovo Conferma.`;return}}
+    let fz='';if($('#dfz')&&$('#dfz').checked){fz=$('#dfzm').value==='altro'?$('#dfza').value.trim():$('#dfzm').value;if(fz.length<3){$('#derr').textContent='Scegli o scrivi il motivo della chiusura senza consenso.';return}}
+    try{await busy(call('impostaStato',token,d.doneok,'completato','',v,$('#drit')?$('#drit').checked:false,fz))}catch(e){$('#derr').textContent=e.message;return}close();toast('Completato');render();return}
+  if(d.chiudi){oChiudere();return}
+  if(d.delapp){if(!b.dataset.ok){const ap=cache.find(x=>x.id===d.delapp);b.dataset.ok=1;b.textContent=ap&&ap.cons&&ap.cons.stato==='firmato'?'Sicuro? Il consenso firmato resta in Drive. Tocca di nuovo':'Sicuro? Tocca di nuovo per eliminare';return}
+    let rr;try{rr=await busy(call('eliminaAppuntamento',token,d.delapp))}catch(er){toast(er.message);b.textContent=er.message.length<50?er.message:'Non eliminato';b.disabled=true;return}
+    close();toast(rr&&rr.buono?'Appuntamento eliminato: il buono '+rr.buono+' è tornato attivo':'Appuntamento eliminato (recuperabile dal registro)');render();return}
+  if(d.refresh){b.disabled=true;try{await aggiornaVista();toast('Aggiornato')}finally{b.disabled=false}return}
+  if(d.edita){oEditAppt(d.edita);return}
+  if(d.bkp){oBackup();return}
+  if(d.reg){oRegistro();return}
+  if(d.rep){oReport();return}
+  if(d.nsl){oNoShow();return}
+  if(d.rprod){oProd();return}
+  if(d.rinc){oIncassi();return}
+  if(d.buoni){oBuoni();return}
+  if(d.sbuoni){oStatBuoni();return}
+  if(d.cnew){oNewCli();return}
+  if(d.qranag){let r;try{r=await busy(call('creaLinkAnagrafica',token))}catch(e){toast(e.message);return}
+    open(`<div class="shead"><h3>QR anagrafica</h3><button class="ib" data-close aria-label="Chiudi">✕</button></div><p class="mute">Fai inquadrare il QR al cliente: compila i suoi dati dal telefono. Valido fino alle ${esc(String(r.scade).slice(11,16))}, una sola volta.</p><div id="qra" style="background:#fff;padding:12px;border-radius:12px;width:max-content;margin:10px auto"></div><div class="acts"><button class="btn" data-copialink="${esc(r.url)}">Copia link</button>${''}</div><p class="mute">Le schede arrivano in Clienti › Da verificare.</p>`);
+    try{new QRCode($('#qra'),{text:r.url,width:230,height:230,correctLevel:QRCode.CorrectLevel.M})}catch(e){$('#qra').outerHTML='<p class="err">QR non disponibile: usa Copia link.</p>'}return}
+  if(d.copialink){try{await navigator.clipboard.writeText(d.copialink);toast('Link copiato')}catch(e){toast(d.copialink)}return}
+  if(d.verif){try{await busy(call('verificaClienteDati',token,d.verif));toast('Scheda verificata');oClient(d.verif)}catch(e){toast(e.message)}return}
+  if(d.applica){const c=JSON.parse(sheet.dataset.cli||'null');if(!c||!c.proposta)return;const p=c.proposta;
+    oEdit(Object.assign({},c,{nome:p.nome||c.nome,cognome:p.cognome||c.cognome,pref:p.pref||c.pref,tel:p.tel||c.tel,mail:p.mail||c.mail,str:!!p.str,cf:p.cf||c.cf,nascita:p.nascita||c.nascita,lang:p.lang||c.lang}),false,true);return}
+  if(d.completa){await oClient(d.completa);const c=JSON.parse(sheet.dataset.cli||'null');if(c)oEdit(c,true);return}
+  if(d.rgio){oGiorno(d.rgio==='1'?B.oggi:d.rgio);return}
+  if(d.rcli){oCliRep();return}
+  if(d.rpie){oPierc();return}
+  if(d.undo){annullaUna(b);return}
+  if(d.goapp){view='agenda';day=d.day;close();document.querySelectorAll('.nav button').forEach(x=>x.dataset.v==='agenda'?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));await rAgenda();oAppt(d.goapp);return}
+  if(d.staff){oStaff();return}
+  if(d.rip){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Sicuro? Tocca di nuovo';return}
+    try{const r=await busy(call('ripristinaBackup',token,d.rip));close();toast('Ripristinato. Backup di sicurezza: '+r.sicurezza);render()}catch(e){toast(e.message)}return}
+  if(d.lnew){oContatto(null);return}
+  if(d.ledit){oContatto(contatti.find(x=>x.id===d.ledit));return}
+  if(d.lfix){const c=contatti.find(x=>x.id===d.lfix);nuovo(null,{d:B.oggi,a:c.artista,desc:c.progetto,prev:c.prev,cap:c.cap,contatto:c.id,pref:c.pref,tel:c.tel,nome:c.nome,cognome:c.cognome});return}
+  if(d.llost){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Conferma: togli dalla lista';return}try{await busy(call('chiudiContatto',token,d.llost,'perso'));toast('Tolto dalla lista');render()}catch(e){toast(e.message)}return}
+  if((d.clink||d.carta)&&!b.dataset.okcf){const id=d.clink||d.carta;let v;try{v=await busy(call('verificaDatiConsenso',token,id))}catch(e){toast(e.message);return}
+    if(!v.ok){if(v.provvisorio){toast('Prima completa la scheda di '+v.nome);return}datiCf(v,id,b);return}}
+  delete b.dataset.okcf;
+  if(d.clink){const a=cache.find(x=>x.id===d.clink);try{const r=await busy(call('creaLinkConsenso',token,d.clink));mostraLink(a,r)}catch(e){toast(e.message)}return}
+  if(d.cannul){try{await busy(call('annullaLinkConsenso',token,d.cannul));toast('Link annullato');riapri(sheet.dataset.app)}catch(e){toast(e.message)}return}
+  if(d.carta){formCarta(cache.find(x=>x.id===d.carta));return}
+  if(d.letto){try{await busy(call('segnaLettoSalute',token,d.letto));toast('Segnato come letto');riapri(sheet.dataset.app)}catch(e){toast(e.message)}return}
+  if(d.docver){try{await busy(call('verificaDocumento',token,d.docver));toast('Documento verificato');riapri(sheet.dataset.app)}catch(e){toast(e.message)}return}
+  if(d.apri){try{mostraDoc(await busy(call('apriDocumentoConsenso',token,d.apri)))}catch(e){toast(e.message)}return}
+  if(d.copia){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Conferma invio copia';return}try{await busy(call('inviaCopiaConsenso',token,d.copia));toast('Copia inviata al cliente')}catch(e){toast(e.message)}return}
+  if(d.cancel){$('#donebox')&&($('#donebox').hidden=true);$('#cancelbox').hidden=false;$('#cmot').focus();return}
+  if(d.cancelok){const m=$('#cmot').value.trim();if(m.length<3){$('#cerr').textContent='Scrivi il motivo.';return}
+    const rs=document.querySelector('input[name=crest]'),rest=(document.querySelector('input[name=crest]:checked')||{}).value||'';if(rs&&!rest){$('#cerr').textContent='Scegli se la caparra è stata restituita o trattenuta.';return}
+    const ap=cache.find(x=>x.id===d.cancelok),tutti=$('#cgrp')&&$('#cgrp').checked&&ap&&ap.gruppo?ap.gruppo.membri.filter(x=>x.id!==ap.id&&x.stato==='prenotato').map(x=>x.id):[];
+    const capErr=e=>/^CAPARRA:/.test(e.message)?'Ha una caparra versata: annullalo da solo e scegli se restituirla.':e.message;
+    try{await busy(call('impostaStato',token,d.cancelok,'annullato',m,'',false,'',rest))}catch(e){$('#cerr').textContent=capErr(e);return}
+    const ko=[];for(const id of tutti){try{await busy(call('impostaStato',token,id,'annullato',m+' (gruppo)'))}catch(e){const x=ap.gruppo.membri.find(y=>y.id===id);ko.push((x?x.nome:id)+' ('+capErr(e)+')')}}
+    close();toast(ko.length?'Annullato, ma NON annullati: '+ko.join(', '):tutti.length?'Annullati '+(tutti.length+1)+' appuntamenti':'Appuntamento annullato');render();return}
+  if(d.st){if(d.st==='no-show'&&!b.dataset.ok){b.dataset.ok=1;b.textContent='Conferma no-show';return}
+    await busy(call('impostaStato',token,d.id,d.st));close();toast('Aggiornato');render();return}
+  if(d.del){if(!b.dataset.ok){b.dataset.ok=1;b.textContent=+d.n?`Conferma: elimina anche ${d.n} appuntament${d.n==1?'o':'i'}`:'Conferma eliminazione';return}
+    let r;try{r=await busy(call('eliminaCliente',token,d.del,!!b.dataset.forza))}catch(er){if(/^CONFERMA:/.test(er.message)){b.dataset.forza=1;b.textContent='Elimina comunque';toast(er.message.slice(9));return}throw er}close();toast('Cliente eliminato'+(r.appuntamenti?' con '+r.appuntamenti+' appuntament'+(r.appuntamenti==1?'o':'i'):''));render();return}
+  if(d.pin){const r=await busy(call('nuovoPin',token,d.pin));showPin('questa persona',r.pin);return}
+  if(d.off){await busy(call('attivaStaff',token,d.off,false));B=await call('avvio',token);oStaff();toast('Disattivato');return}
+  if(d.on){await busy(call('attivaStaff',token,d.on,true));B=await call('avvio',token);oStaff();toast('Riattivato');return}
+  }catch(err){toast(err.message)}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+token?avvia():login();
 }
 </script>
 </body>
